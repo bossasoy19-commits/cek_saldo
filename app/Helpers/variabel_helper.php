@@ -177,3 +177,15 @@ function th_no_alert($th, $text = '<h4>Terjadi kesalahan saat memproses.</h4> Co
 
     return alert($title  . (db_connect()->getLastQuery() ?? '') . '<br><br>' . nl2br($text));
 }
+
+function formatRupiahSmart($angka)
+{
+    // Cek apakah angka memiliki nilai desimal di belakang koma
+    $hasDecimal = (fmod($angka, 1) !== 0.0);
+
+    // Jika ada desimal, tampilkan 2 digit. Jika bulat, 0 digit desimal.
+    $decimals = $hasDecimal ? 2 : 0;
+
+    // Format menggunakan standar Indonesia (titik sebagai ribuan, koma sebagai desimal)
+    return  number_format($angka, $decimals, ',', '.');
+}

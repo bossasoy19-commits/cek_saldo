@@ -8,12 +8,28 @@ function option_wallet($wallets): string
     }
 
     $html = '';
+
     foreach ($wallets as $w) {
         $value = encrypt_url($w['account_id']);
         $nama = htmlspecialchars($w['nama_akun'], ENT_QUOTES, 'UTF-8');
         $jenis = htmlspecialchars($w['jenis_wallet'], ENT_QUOTES, 'UTF-8');
 
-        $html .= "<option value=\"{$value}\">{$nama} ({$jenis})</option>";
+        $saldoRaw = (float)($w['saldo'] ?? 0);
+
+        // Format saldo menggunakan logika desimal otomatis
+        $decimals = ($saldoRaw == floor($saldoRaw)) ? 0 : 2;
+        $saldoFormatted = number_format($saldoRaw, $decimals, ',', '.');
+
+        // Indikator visual profesional jika saldo minus / kurang dari 0
+        if ($saldoRaw < 0) {
+            // Gunakan format kurung siku atau label khusus untuk minus agar menonjol
+            $saldoText = "Rp " . $saldoFormatted . " (Minus)";
+        } else {
+            $saldoText = "Rp " . $saldoFormatted;
+        }
+
+        // Susun layout teks agar rapi: Nama Akun | Jenis (Saldo)
+        $html .= "<option value=\"{$value}\">{$nama} — [{$jenis}] Saldo: {$saldoText}</option>";
     }
 
     return $html;
@@ -90,6 +106,7 @@ function option_wallet($wallets): string
                     'value' => date('Y-m-d\TH:i'),
                     'class_div' => 'col-12'
                 ], 'required');
+
                 ?>
 
                 <!-- 3A. DOMPET ASAL (Muncul pada Pengeluaran & Transfer) -->
@@ -118,16 +135,26 @@ function option_wallet($wallets): string
 
                 <!-- 4. KATEGORI (Hanya Pemasukan & Pengeluaran) -->
                 <div class="col-12" x-show="type !== 'transfer'">
-                    <label class="form-label fw-semibold text-dark small mb-1">Kategori Transaksi <span class="text-danger">*</span></label>
+                    <!-- LABEL KATEGORI PENGELUARAN -->
+                    <label class="form-label fw-semibold text-dark small mb-1" x-show="type == 'pengeluaran'">
+                        Kategori Pengeluaran <span class="text-danger">*</span>
+                    </label>
+
+                    <!-- LABEL PEMASUKAN YANG LEBIH NATURAL -->
+                    <label class="form-label fw-semibold text-dark small mb-1" x-show="type == 'pemasukan'">
+                        Sumber Pendapatan <span class="text-danger">*</span>
+                    </label>
                     <select name="category_id" class="form-select form-select-lg rounded-3 fs-6" :required="type !== 'transfer'">
-                        <option value="" disabled selected>-- Pilih Kategori --</option>
+                        <option value="" disabled selected>-- Pilih --</option>
 
                         <!-- Optgroup Pemasukan -->
                         <template x-if="type === 'pemasukan'">
                             <g>
-                                <?php if ($akun_pemasukan) : ?>
+                                <?php
+                                $no = 1;
+                                if ($akun_pemasukan) : ?>
                                     <?php foreach ($akun_pemasukan as $akun) : ?>
-                                        <option value="<?= encrypt_url($akun['account_id']) ?>"><?= $akun['nama_akun'] ?></option>
+                                        <option value="<?= encrypt_url($akun['account_id']) ?>"><?= $no++ . '. ' . $akun['nama_akun'] ?></option>
                                     <?php endforeach ?>
                                 <?php endif ?>
                             </g>
@@ -136,9 +163,11 @@ function option_wallet($wallets): string
                         <!-- Optgroup Pengeluaran -->
                         <template x-if="type === 'pengeluaran'">
                             <g>
-                                <?php if ($akun_pengeluaran) : ?>
+                                <?php
+                                $no = 1;
+                                if ($akun_pengeluaran) : ?>
                                     <?php foreach ($akun_pengeluaran as $akun) : ?>
-                                        <option value="<?= encrypt_url($akun['account_id']) ?>"><?= $akun['nama_akun'] ?></option>
+                                        <option value="<?= encrypt_url($akun['account_id']) ?>"><?= $no++ . '. ' .  $akun['nama_akun'] ?></option>
                                     <?php endforeach ?>
                                 <?php endif ?>
                             </g>

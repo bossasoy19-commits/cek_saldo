@@ -152,7 +152,7 @@ function render_wallet_list($dompet): string
                 </div>
             </div>
         </div>
-        <?php if ($dompet_pending) : ?>
+        <?php if ($total_dompet_pending) : ?>
             <!-- LIST SALDO GANTUNG-->
             <div class="d-flex justify-content-between align-items-center mb-2">
                 <h6 class="fw-bold text-dark mb-0">Saldo Gantung per Dompet</h6>
@@ -176,10 +176,9 @@ function render_wallet_list($dompet): string
                     <i class="bi bi-exclamation-triangle-fill"></i>
                 </div>
                 <div>
-                    <h5 class="alert-heading mb-1 fw-bold">Setup Keuangan Belum Selesai!</h5>
+                    <h5 class="alert-heading mb-1 fw-bold">Bikin catatan rapi mulai dari sini ✨</h5>
                     <p class="mb-2 text-secondary">
-                        Anda belum menyelesaikan konfigurasi akun kas/rekening atau saldo awal.
-                        Silakan lakukan setup sederhana terlebih dahulu agar dapat mulai mencatat transaksi harian.
+                        Biar pencatatannya beres, yuk tentukan saldo awal atau rekening utamanya sebentar. Habis itu langsung siap dipakai!
                     </p>
                     <a href="<?= base_url('setup') ?>" class="btn btn-warning btn-sm fw-semibold text-dark rounded-2">
                         <i class="bi bi-gear-fill me-1"></i> Mulai Setup Sederhana

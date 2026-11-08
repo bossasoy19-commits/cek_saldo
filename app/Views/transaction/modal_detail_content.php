@@ -14,7 +14,7 @@
         </div>
 
         <h6 class="fw-bold text-dark mb-1"><?= esc($trx['deskripsi'] ?: 'Tanpa Keterangan') ?></h6>
-        <span class="text-muted fs-8"><i class="bi bi-calendar-event me-1"></i> <?= date('d M Y, H:i', strtotime($trx['tanggal_transaksi'])) ?></span>
+        <span class="text-muted fs-8"><i class="bi bi-calendar-event me-1"></i> <?= date('d M Y', strtotime($trx['tanggal_transaksi'])) ?></span>
     </div>
 
     <!-- TABEL RINCIAN AKUN (DOUBLE ENTRY DETAILS) -->

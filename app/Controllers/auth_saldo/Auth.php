@@ -79,6 +79,11 @@ class Auth extends BaseController
     public function setup(): string|\CodeIgniter\HTTP\RedirectResponse
     {
         $user_id = session()->get('user_id');
+        $user = $this->UserModel->find($user_id);
+
+        if (!$user) {
+            return redirect()->to('logout');
+        }
         $room = $this->RoomModel->where('owner_user_id', $user_id)->first();
         if ($room) {
             // hanya boleh sekali setup;
@@ -182,8 +187,8 @@ class Auth extends BaseController
 
     public function save_first_time(): string
     {
-        $user_id = session()->get('user_id');
-        $room = $this->RoomModel->where('owner_user_id', $user_id)->first();
+        $userId = session()->get('user_id');
+        $room = $this->RoomModel->where('owner_user_id', $userId)->first();
         if ($room) {
             return alert('Sepertinya kamu sudah pernah melakukan setup sebelumnya. Yuk, langsung lanjut ke <a href="' . base_url() . '">dashboard</a> !');
         }
@@ -197,9 +202,6 @@ class Auth extends BaseController
         if (!$wallets) {
             return alert('Tentukan dompet minimal 1 !',  ['color' => 'alert-danger', 'second' => '5']);
         }
-
-        // Mock user_id (atau sesuaikan dengan session: session()->get('user_id'))
-        $userId = 20;
 
         $db = \Config\Database::connect();
 
@@ -310,7 +312,8 @@ class Auth extends BaseController
 
             $db->transCommit();
             $pesan = '';
-            return alert($pesan ?: 'Sukses diproses !',  ['color' => 'alert-success', 'second' => '5']);
+            return alert($pesan ?: 'Sukses diproses !',  ['color' => 'alert-success', 'second' => '5']) .
+                '<script>window.location.href="' . base_url() . '"</script>';
         } catch (\Throwable $th) {
             $db->transRollback();
             return th_no_alert($th);

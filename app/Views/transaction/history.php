@@ -119,15 +119,15 @@
                                     url: '<?= base_url('transaction/detail') ?>',
                                     title: 'Detail Transaksi',
                                     size: 'md',
-                                    id: item.id
+                                    id: item.tr_id
                                 })">
                                     <i class="bi bi-info-circle"></i> Detail
                                 </button>
 
                                 <span class="text-muted">|</span>
 
-                                <!-- TOMBOL HAPUS (Menggunakan kelas btn_confirm agar otomatis memicu SweetAlert dari htmx_custom.js) -->
-                                <button type="button" class="btn btn-link text-danger p-0 fs-8 text-decoration-none d-flex align-items-center gap-1 fw-semibold btn_confirm" hx-delete="<?= base_url('transaction/delete') ?>" data-title="Hapus transaksi ini?" data-text="Data transaksi yang sudah dihapus tidak dapat dikembalikan." :hx-vals="JSON.stringify({ id: item.id })" hx-target="closest .transaction-card" hx-swap="outerHTML swap:0.2s" @click.stop="">
+                                <!-- TOMBOL HAPUS -->
+                                <button type="button" class="btn btn-link text-danger p-0 fs-8 text-decoration-none d-flex align-items-center gap-1 fw-semibold" @click.stop="confirmAndDelete(item.tr_id)">
                                     <i class="bi bi-trash"></i> Hapus
                                 </button>
                             </div>
@@ -296,10 +296,58 @@
                 alert('Detail transaksi ID: ' + item.id + '\nKeterangan: ' + item.keterangan);
             },
 
-            deleteTransaction(item) {
-                if (confirm('Yakin ingin menghapus transaksi ini?')) {
-                    this.items = this.items.filter(i => i.id !== item.id);
-                }
+            confirmAndDelete(trId) {
+                Swal.fire({
+                    title: 'Hapus transaksi ini?',
+                    text: 'Data transaksi yang sudah dihapus tidak dapat dikembalikan.',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#6c757d',
+                    confirmButtonText: 'Ya, Hapus!',
+                    cancelButtonText: 'Batal'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        fetch(`<?= base_url('transaction/delete_transaksi') ?>`, {
+                                method: 'DELETE',
+                                headers: {
+                                    'X-Requested-With': 'XMLHttpRequest',
+                                    'HX-Request': 'true',
+                                    'Content-Type': 'application/json'
+                                },
+                                body: JSON.stringify({
+                                    id: trId
+                                }) // Mengirim tr_id ke backend
+                            })
+                            .then(response => {
+                                if (response.ok) {
+                                    // 🔴 Ubah filter agar menghapus SEMUA card yang memiliki tr_id yang sama 
+                                    // (Mengatasi kasus transaksi multi-wallet yang punya banyak baris card dengan tr_id yang sama)
+                                    this.items = this.items.filter(i => i.tr_id !== trId);
+
+                                    if (this.activeCardId === trId) {
+                                        this.activeCardId = null;
+                                    }
+
+                                    Swal.fire({
+                                        title: 'Terhapus!',
+                                        // text: 'Transaksi berhasil dihapus.',
+                                        icon: 'success',
+                                        timer: 700,
+                                        showConfirmButton: false
+                                    });
+                                } else {
+                                    response.text().then(err => {
+                                        Swal.fire('Gagal!', err || 'Terjadi kesalahan.', 'error');
+                                    });
+                                }
+                            })
+                            .catch(error => {
+                                console.error('Error:', error);
+                                Swal.fire('Gagal!', 'Koneksi ke server bermasalah.', 'error');
+                            });
+                    }
+                });
             },
 
             init() {

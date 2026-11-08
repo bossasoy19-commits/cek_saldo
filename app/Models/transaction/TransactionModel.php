@@ -44,16 +44,55 @@ class transactionModel extends Model
     protected $cleanValidationRules = true;
 
     // Callbacks
-    protected $allowCallbacks = true;
     protected $beforeInsert   = [];
     protected $afterInsert    = [];
     protected $beforeUpdate   = [];
     protected $afterUpdate    = [];
     protected $beforeFind     = [];
     protected $afterFind      = [];
-    protected $beforeDelete   = [];
     protected $afterDelete    = [];
+    // 1. AKTIFKAN CALLBACKS
+    protected $allowCallbacks = true;
+    protected $beforeDelete   = ['deleteAttachmentFile']; // Daftarkan fungsi pembersih file di sini
 
+    /**
+     * 2. FUNGSI OTOMATIS PEMBERSIH FILE SAAT DATA DIHAPUS
+     */
+    protected function deleteAttachmentFile(array $data)
+    {
+        // $data['id'] bisa berupa array (jika delete batch) atau single ID
+        $ids = $data['id'] ?? [];
+        if (!is_array($ids)) {
+            $ids = [$ids];
+        }
+
+        foreach ($ids as $id) {
+            // Ambil data transaksi yang mau dihapus
+            $transaction = $this->find($id);
+
+            if ($transaction && !empty($transaction['attachment_url'])) {
+                $attachments = json_decode((string)$transaction['attachment_url'], true);
+
+                if (is_string($attachments)) {
+                    $attachments = [$attachments];
+                }
+
+                if (is_array($attachments)) {
+                    foreach ($attachments as $file) {
+                        // $file berisi path relatif, misal: 'uploads/transactions/1/5/file.jpg'
+                        $absolutePath = FCPATH . $file;
+
+                        // Hapus file fisik dari folder server jika ada
+                        if (file_exists($absolutePath)) {
+                            @unlink($absolutePath);
+                        }
+                    }
+                }
+            }
+        }
+
+        return $data;
+    }
 
     public function XgetHistoryByRoom($room_id, $is_wallet = null, $limit = 5, $offset = 0)
     {
@@ -196,6 +235,7 @@ class transactionModel extends Model
 
                 $formatted_transactions[] = [
                     'id'         => $tx['transaction_id'],
+                    'tr_id'      => $tx['transaction_id'],
                     'type'       => 'transfer',
                     'keterangan' => $tx['keterangan'] ?: 'Pindah Saldo',
                     'category'   => 'Transfer',
@@ -218,7 +258,8 @@ class transactionModel extends Model
                     $categoryName = !empty($nonWalletRows) ? reset($nonWalletRows)['category'] : $w['category'];
 
                     $formatted_transactions[] = [
-                        'id'         => $tx['transaction_id'], // Unik per baris detail
+                        'id'         => $w['td_id'], // Unik per baris detail
+                        'tr_id'      => $tx['transaction_id'], // Unik per baris detail
                         'type'       => $type,
                         'keterangan' => $keteranganItem,
                         'category'   => $categoryName,

@@ -51,13 +51,19 @@ class Transaction extends BaseCrudController
             ->groupEnd()
             ->findAll();
         $wallets = [];
+        $dompet = [];
         $akun_pemasukan = [];
         $akun_pengeluaran = [];
+
         if ($akun) {
+            $room_id = session()->get('room_id');
             $wallets = array_filter($akun, function ($item) {
                 return $item['is_wallet'] == 1; // Ubah ke format array
             });
             $wallets = array_values($wallets);
+
+            $dompet = $this->AccountModel->getWalletBalances($room_id);
+
 
             $akun_pemasukan = array_filter($akun, function ($item) {
                 return $item['kelompok_akun'] == 4 && !empty($item['parent_id']);
@@ -72,7 +78,8 @@ class Transaction extends BaseCrudController
 
         $data['data2'] = $data2;
         $data['type'] = $type;
-        $data['wallets'] = $wallets;
+        $data['wallets'] = $dompet;
+        $data['dompet'] = $dompet;
         $data['akun_pemasukan'] = $akun_pemasukan;
         $data['akun_pengeluaran'] = $akun_pengeluaran;
         $data['file_view'] = $this->controller . '/form';
@@ -422,5 +429,32 @@ class Transaction extends BaseCrudController
 
         // Return view khusus partial untuk isi modal
         return view('transaction/modal_detail_content', $data);
+    }
+
+    public function delete_transaksi()
+    {
+        // Pastikan request datang dari AJAX/HTMX
+        if (!$this->request->isAJAX() && !$this->request->hasHeader('HX-Request')) {
+            throw new \CodeIgniter\Exceptions\PageNotFoundException();
+        }
+
+        $id = $this->request->getJSON()->id;
+
+        if (!$id) {
+            return $this->response->setStatusCode(400)->setBody('ID Transaksi tidak valid.');
+        }
+
+        // Cek apakah data ada
+        $transaction = $this->TransactionModel->find($id);
+        if (!$transaction) {
+            return $this->response->setStatusCode(404)->setBody('Data transaksi tidak ditemukan.');
+        }
+
+        // Cukup panggil delete model. 
+        // Otomatis callback 'deleteAttachmentFile' akan membersihkan file fisiknya lebih dulu!
+        $this->TransactionModel->delete($id);
+
+        // Kirim response kosong 200 agar kartu otomatis lenyap dari layar via HTMX
+        return $this->response->setStatusCode(200)->setBody('');
     }
 }

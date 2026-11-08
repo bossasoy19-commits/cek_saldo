@@ -163,10 +163,10 @@ const Render = {
 };
 
 function hapus_semua_select_table() {
-  init_table
-    .rows(".selected")
-    .nodes()
-    .each((row) => row.classList.remove("selected"));
+  // init_table
+  //   .rows(".selected")
+  //   .nodes()
+  //   .each((row) => row.classList.remove("selected"));
 }
 
 const DT_OPTIONS = {
