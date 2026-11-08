@@ -23,13 +23,13 @@ function option_wallet($wallets): string
         // Indikator visual profesional jika saldo minus / kurang dari 0
         if ($saldoRaw < 0) {
             // Gunakan format kurung siku atau label khusus untuk minus agar menonjol
-            $saldoText = "Rp " . $saldoFormatted . " (Minus)";
+            $saldoText =  $saldoFormatted . " (Minus)";
         } else {
-            $saldoText = "Rp " . $saldoFormatted;
+            $saldoText =  $saldoFormatted;
         }
 
         // Susun layout teks agar rapi: Nama Akun | Jenis (Saldo)
-        $html .= "<option value=\"{$value}\">{$nama} — [{$jenis}] Saldo: {$saldoText}</option>";
+        $html .= "<option value=\"{$value}\">{$nama} — [{$jenis}] Rp. {$saldoText}</option>";
     }
 
     return $html;
