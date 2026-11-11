@@ -163,7 +163,7 @@ function th_alert($th, $text_swall = 'Terjadi kesalahan saat memproses data. Cob
 function th_no_alert($th, $text = '<h4>Terjadi kesalahan saat memproses.</h4> Coba refresh halaman dan ulangi lagi.', $title = '<h2 class="text text-danger">⚠ Error</h2>'): string
 {
     if (ENVIRONMENT == 'production') {
-        return alert($title  . $text, ['color' => 'alert-danger']);
+        return alert($title  .   $text, ['color' => 'alert-danger']);
     }
 
     // Development

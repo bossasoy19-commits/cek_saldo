@@ -75,4 +75,25 @@ class UserModel extends Model
         }
         return '';
     }
+    public function cek_email_or_nowa_exist($email, $no_wa): string
+    {
+        $cek_user = $this
+            ->groupStart()
+            ->where('email', $email)
+            ->orWhere('no_wa', $no_wa)
+            ->groupEnd()
+            ->first();
+
+        if ($cek_user) {
+            if ($cek_user['email'] == $email) {
+                return alert('Email sudah digunakan!');
+            }
+
+            if ($cek_user['no_wa'] == $no_wa) {
+                return alert('Nomor WhatsApp sudah digunakan!');
+            }
+        }
+
+        return '';
+    }
 }

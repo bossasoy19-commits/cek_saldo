@@ -375,12 +375,12 @@ class Transaction extends BaseCrudController
 
             $pesanSukses = $isPending ? 'menyimpan transaksi gantung (pending)' : 'menyimpan transaksi ' . $type;
 
-            return swall(
+            return  swall(
                 $title ?? 'Sukses',
                 $text ?? $pesanSukses,
                 $icon ?? 'success',
-                ['position' => 'top-end', 'showConfirmButton' => false, 'timer' => 2000]
-            ) . '<script>resetForm();</script>';
+                ['position' => 'top-end', 'showConfirmButton' => false, 'timer' => 2000, 'reload' => true]
+            );
         } catch (\Throwable $th) {
             // Jika ada error, rollback database agar data tidak parsial/setengah-setengah
             if (isset($db) && $db->transStatus() === false) {

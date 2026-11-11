@@ -17,6 +17,8 @@ $routes->group('auth', function ($routes) {
     $routes->get('setup', $controller . '::setup');
     $routes->get('login', $controller . '::login');
     $routes->get('logout', $controller . '::logout');
+    $routes->get('send_wa/(:segment)', $controller . '::send_wa/$1');
+    $routes->get('test_momor_wa/(:segment)', $controller . '::test_momor_wa/$1');
     $routes->post('save', $controller . '::save');
     $routes->post('save_first_time', $controller . '::save_first_time', ['filter' => 'auth']);
     $routes->post('proccess', $controller . '::proccess'); // /login/proccess

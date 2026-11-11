@@ -186,11 +186,28 @@ if (!function_exists('swall')) {
         $title = json_encode($title, JSON_UNESCAPED_UNICODE);
         $text  = json_encode($text, JSON_UNESCAPED_UNICODE);
         $icon  = json_encode($icon);
-        $opsi  = json_encode($opsi, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+
+        $reload = $opsi['reload'] ?? false;
+        $redirect = $opsi['redirect'] ?? null;
+
+        unset($opsi['reload'], $opsi['redirect']);
+
+        $opsi = json_encode($opsi, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+
+        if ($redirect) {
+            $redirect = json_encode($redirect, JSON_UNESCAPED_SLASHES);
+            $action = "window.location.href = $redirect;";
+        } elseif ($reload) {
+            $action = 'window.location.reload();';
+        } else {
+            $action = '';
+        }
 
         return <<<HTML
         <script>
-        swall($title, $text, $icon, $opsi);
+        swall($title, $text, $icon, $opsi).then(() => {
+            $action
+        });
         </script>
         HTML;
     }
