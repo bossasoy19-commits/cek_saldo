@@ -35,19 +35,26 @@ class Home extends BaseCrudController
         // cari account rekening
         $room = $this->RoomModel->where('owner_user_id', $user_id)->first();
         $data['title'] = $this->title;
+        $dompet = [];
+        $hanyaDompet = [];
         if ($room) {
             $room_id = $room['room_id'];
             session()->set('room_id', $room_id);
             $dompet = $this->AccountModel->getWalletBalances($room_id);
-            $data['dompet'] = $dompet;
             $dompet_pending = $this->AccountModel->getWalletBalances($room_id, 'PENDING');
             $data['dompet_pending'] = $dompet_pending;
-            // 2. Hitung total keseluruhan saldo dari semua dompet
-            $data['total_saldo'] = array_sum(array_column($dompet, 'saldo'));
+            // Saring hanya ambil akun yang is_wallet == 1
+            $hanyaDompet = array_filter($dompet, function ($item) {
+                return isset($item['is_wallet']) && $item['is_wallet'] == 1;
+            });
+
+            // Hitung total saldo murni dari dompet saja
+            $data['total_saldo'] = array_sum(array_column($hanyaDompet, 'saldo'));
             $data['total_dompet_pending'] = array_sum(array_column($dompet_pending, 'saldo'));
         }
         $data['room'] = $room;
-
+        $data['dompet'] = $dompet;
+        $data['hanyaDompet'] = $hanyaDompet;
         // dd($data['dompet']);
         $data2 = [];
         $data['data2'] = $data2;

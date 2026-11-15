@@ -37,7 +37,7 @@ class Login extends BaseController
         $username = (string)$this->request->getPost('username');
         $password = (string)$this->request->getPost('password');
         if (empty(trim($username)) || empty(trim($password))) {
-            $html = 'Lengkapi Username & Password !';
+            $html = 'Lengkapi No. WhatsApp/Email & Password !';
             return '<div class="alert alert-danger">' . $html . '</div>';
         }
         try {
@@ -54,7 +54,7 @@ class Login extends BaseController
 
         // ❌ user tidak ada
         if (!$user) {
-            return '<div class="alert alert-danger">Username tidak ditemukan</div>';
+            return '<div class="alert alert-danger">No. WhatsApp/Email tidak ditemukan</div>';
         }
 
         // ❌ password salah

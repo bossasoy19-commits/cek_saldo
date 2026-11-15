@@ -57,27 +57,13 @@ CREATE TABLE `tbl_account` (
   `deleted_at` datetime DEFAULT NULL,
   `deleted_by` bigint(20) unsigned DEFAULT NULL,
   PRIMARY KEY (`account_id`),
-  KEY `tbl_account_room_id_foreign` (`room_id`),
+  UNIQUE KEY `room_id` (`room_id`,`kode_akun`),
   KEY `tbl_account_parent_id_foreign` (`parent_id`),
   CONSTRAINT `tbl_account_parent_id_foreign` FOREIGN KEY (`parent_id`) REFERENCES `tbl_account` (`account_id`) ON DELETE CASCADE ON UPDATE SET NULL,
   CONSTRAINT `tbl_account_room_id_foreign` FOREIGN KEY (`room_id`) REFERENCES `tbl_room` (`room_id`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=44 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=685 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 /*Data for the table `tbl_account` */
-
-insert  into `tbl_account`(`account_id`,`room_id`,`kode_akun`,`nama_akun`,`parent_id`,`kelompok_akun`,`saldo_normal`,`is_wallet`,`jenis_wallet`,`created_at`,`created_by`,`updated_at`,`updated_by`,`deleted_at`,`deleted_by`) values 
-(32,4,'1-1000','Aset Lancar',NULL,1,'DEBIT',0,NULL,'2026-10-22 05:59:30',20,NULL,NULL,NULL,NULL),
-(33,4,'2-1000','Kewajiban / Utang',NULL,2,'KREDIT',0,NULL,'2026-10-22 05:59:30',20,NULL,NULL,NULL,NULL),
-(34,4,'3-1000','Ekuitas / Modal',NULL,3,'KREDIT',0,NULL,'2026-10-22 05:59:30',20,NULL,NULL,NULL,NULL),
-(35,4,'4-1000','Pendapatan',NULL,4,'KREDIT',0,NULL,'2026-10-22 05:59:30',20,NULL,NULL,NULL,NULL),
-(36,4,'5-1000','Beban / Pengeluaran',NULL,5,'DEBIT',0,NULL,'2026-10-22 05:59:30',20,NULL,NULL,NULL,NULL),
-(37,4,'3-9000','Modal / Saldo Awal',34,3,'KREDIT',0,NULL,'2026-10-22 05:59:30',20,NULL,NULL,NULL,NULL),
-(38,4,'4-1001','Pendapatan Lain-lain',35,4,'KREDIT',0,NULL,'2026-10-22 05:59:30',20,NULL,NULL,NULL,NULL),
-(39,4,'5-1001','Beban Operasional / Harian',36,5,'DEBIT',0,NULL,'2026-10-22 05:59:30',20,NULL,NULL,NULL,NULL),
-(40,4,'1-1001','Tunai',32,1,'DEBIT',1,'CASH','2026-10-22 05:59:30',20,NULL,NULL,NULL,NULL),
-(41,4,'1-1002','BRI',32,1,'DEBIT',1,'BANK','2026-10-22 05:59:30',20,NULL,NULL,NULL,NULL),
-(42,4,'1-1003','OVO',32,1,'DEBIT',1,'EWALLET','2026-10-22 05:59:30',20,NULL,NULL,NULL,NULL),
-(43,4,'1-1004','Dompet Lemari',32,1,'DEBIT',1,'CASH','2026-10-22 05:59:30',20,NULL,NULL,NULL,NULL);
 
 /*Table structure for table `tbl_account_snapshot` */
 
@@ -113,7 +99,7 @@ CREATE TABLE `tbl_log` (
   `user_agent` text DEFAULT NULL,
   `created_at` datetime DEFAULT current_timestamp(),
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=286 DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=327 DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 /*Data for the table `tbl_log` */
 
@@ -138,7 +124,48 @@ insert  into `tbl_log`(`id`,`user_id`,`aktivitas`,`modul`,`ip_address`,`user_age
 (282,NULL,'logout nama:','auth/logout','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36','2026-10-22 06:22:08'),
 (283,20,'Login Berhasil, username :085296071772','auth/proccess','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36','2026-10-22 06:27:12'),
 (284,20,'Login Berhasil, username :085296071772','auth/proccess','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36','2026-10-31 07:37:20'),
-(285,20,'Login Berhasil, username :085296071772','auth/proccess','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36','2026-11-06 08:21:49');
+(285,20,'Login Berhasil, username :085296071772','auth/proccess','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36','2026-11-06 08:21:49'),
+(286,20,'Login Berhasil, username :085296071772','auth/proccess','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36','2026-11-06 20:45:26'),
+(287,20,'Login Berhasil, username :085296071772','auth/proccess','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36','2026-11-07 05:30:29'),
+(288,20,'Login Berhasil, username :085296071772','auth/proccess','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36','2026-11-07 13:27:51'),
+(289,20,'Login Berhasil, username :085296071772','auth/proccess','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36','2026-11-07 17:38:35'),
+(290,20,'Login Berhasil, username :085296071772','auth/proccess','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36','2026-11-08 07:37:44'),
+(291,20,'logout nama:William Johnson','auth/logout','::1','Mozilla/5.0 (Linux; Android 14; SM-A556B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36','2026-11-08 09:48:59'),
+(292,NULL,'logout nama:','auth/logout','::1','Mozilla/5.0 (Linux; Android 14; SM-A556B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36','2026-11-08 09:51:14'),
+(293,NULL,'Register Jhoni Bambang Sutejo / 085296071772 / jhonibambangsutejo@gmail.com- berhasil','auth/save','::1','Mozilla/5.0 (Linux; Android 14; SM-A556B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36','2026-11-08 09:51:50'),
+(294,27,'Login Berhasil, username :085296071772','auth/proccess','::1','Mozilla/5.0 (Linux; Android 14; SM-A556B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36','2026-11-08 09:52:14'),
+(295,27,'Login Berhasil, username :085296071772','auth/proccess','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36','2026-11-11 20:40:20'),
+(296,27,'logout nama:Jhoni Bambang Sutejo','auth/logout','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36','2026-11-11 20:59:11'),
+(297,NULL,'Register Jhoni Bambang Sutejo / 085296071772 / jhonibambangsutejo@gmail.com- berhasil','auth/save','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36','2026-11-11 20:59:57'),
+(298,NULL,'Register Jhoni Bambang Sutejo / 085296071772 / jhonibambangsutejo1@gmail.com- berhasil','auth/save','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36','2026-11-11 21:24:14'),
+(299,38,'Login Berhasil, username :085296071772','auth/proccess','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36','2026-11-11 21:24:28'),
+(300,38,'logout nama:Jhoni Bambang Sutejo','auth/logout','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36','2026-11-11 21:24:45'),
+(301,NULL,'Register Jhoni Bambang Sutejo / 085296071772 / jhonibambangsutejo@gmail.com- berhasil','auth/save','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36','2026-11-11 21:27:59'),
+(302,NULL,'Register Jhoni Bambang Sutejo / 085296071772 / jhonibambangsutejo@gmail.com- berhasil','auth/save','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36','2026-11-11 21:28:50'),
+(303,NULL,'Register Jhoni Bambang Sutejo / 085296071772 / jhonibambangsutejo@gmail.com- berhasil','auth/save','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36','2026-11-11 21:29:33'),
+(304,NULL,'Register Jhoni Bambang Sutejo / 085296071772 / jhonibambangsutejo@gmail.com- berhasil','auth/save','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36','2026-11-11 21:30:00'),
+(305,NULL,'Register Jhoni Bambang Sutejo / 085296071772 / jhonibambangsutejo@gmail.com- berhasil','auth/save','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36','2026-11-11 21:31:23'),
+(306,NULL,'Register Jhoni Bambang Sutejo / 085296071772 / jhonibambangsutejo@gmail.com- berhasil','auth/save','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36','2026-11-11 21:37:52'),
+(307,NULL,'Register Jhoni Bambang Sutejo / 085296071772 / jhonibambangsutejo@gmail.com- berhasil','auth/save','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36','2026-11-11 21:39:59'),
+(308,NULL,'Register Jhoni Bambang Sutejo / 085296071772 / jhonibambangsutejo@gmail.com- berhasil','auth/save','::1','Mozilla/5.0 (Linux; Android 14; SM-A556B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36','2026-11-11 21:40:36'),
+(309,NULL,'Register Jhoni Bambang Sutejo / 08596071772 / jhonibambangsutejo@gmail.com- berhasil','auth/save','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36','2026-11-11 21:44:02'),
+(310,NULL,'Register Jhoni Bambang Sutejo / 085296071772 / jhonibambangsutejo@gmail.com- berhasil','auth/save','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36','2026-11-11 21:44:46'),
+(311,NULL,'Register Jhoni Bambang Sutejo / 085296071772 / jhonibambangsutejo@gmail.com- berhasil','auth/save','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36','2026-11-11 21:46:23'),
+(312,49,'Login Berhasil, username :085296071772','auth/proccess','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36','2026-11-11 21:47:05'),
+(313,49,'logout nama:Jhoni Bambang Sutejo','auth/logout','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36','2026-11-11 21:51:02'),
+(314,NULL,'Register Jhoni Bambang Sutejo / 085296071772 / jhonibambangsutejo@gmail.com- berhasil','auth/save','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36','2026-11-11 21:51:23'),
+(315,50,'Login Berhasil, username :085296071772','auth/proccess','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36','2026-11-14 10:24:40'),
+(316,NULL,'logout nama:','auth/logout','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36','2026-11-15 08:41:15'),
+(317,NULL,'Register Jhoni Bambang Sutejo / 085296071772 / jhonibambangsutejo@gmail.com- berhasil','auth/save','::1','Mozilla/5.0 (Linux; Android 14; SM-A556B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Mobile Safari/537.36','2026-11-15 08:52:58'),
+(318,NULL,'Register Jhoni Bambang Sutejo / 085296071772 / jhonibambangsutejo@gmail.com- berhasil','auth/save','::1','Mozilla/5.0 (Linux; Android 14; SM-A556B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Mobile Safari/537.36','2026-11-15 09:02:49'),
+(319,NULL,'Register Jhoni Bambang Sutejo / 085296071772 / jhonibambangsutejo@gmail.com- berhasil','auth/save','::1','Mozilla/5.0 (Linux; Android 14; SM-A556B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Mobile Safari/537.36','2026-11-15 09:05:10'),
+(320,NULL,'Register Jhoni Bambang Sutejo / 085296071772 / jhonibambangsutejo@gmail.com- berhasil','auth/save','::1','Mozilla/5.0 (Linux; Android 14; SM-A556B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Mobile Safari/537.36','2026-11-15 09:18:29'),
+(321,NULL,'Register Jhoni Bambang Sutejo / 085296071772 / jhonibambangsutejo@gmail.com- berhasil','auth/save','::1','Mozilla/5.0 (Linux; Android 14; SM-A556B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Mobile Safari/537.36','2026-11-15 09:21:36'),
+(322,NULL,'Register Jhoni Bambang Sutejo / 085296071772 / jhonibambangsutejo@gmail.com- berhasil','auth/save','::1','Mozilla/5.0 (Linux; Android 14; SM-A556B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Mobile Safari/537.36','2026-11-15 09:23:10'),
+(323,56,'Login Berhasil, username :085296071772','auth/proccess','::1','Mozilla/5.0 (Linux; Android 14; SM-A556B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Mobile Safari/537.36','2026-11-15 09:24:31'),
+(324,56,'logout nama:Jhoni Bambang Sutejo','auth/logout','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36','2026-11-15 09:31:56'),
+(325,NULL,'Register Jhoni Bambang Sutejo / 085296071772 / jhonibambangsutejo@gmail.com- berhasil','auth/save','::1','Mozilla/5.0 (Linux; Android 14; SM-A556B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Mobile Safari/537.36','2026-11-15 09:51:00'),
+(326,57,'Login Berhasil, username :085296071772','auth/proccess','::1','Mozilla/5.0 (Linux; Android 14; SM-A556B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Mobile Safari/537.36','2026-11-15 09:52:44');
 
 /*Table structure for table `tbl_package` */
 
@@ -218,12 +245,9 @@ CREATE TABLE `tbl_room` (
   PRIMARY KEY (`room_id`),
   KEY `tbl_room_owner_user_id_foreign` (`owner_user_id`),
   CONSTRAINT `tbl_room_owner_user_id_foreign` FOREIGN KEY (`owner_user_id`) REFERENCES `tbl_users` (`user_id`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=32 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 /*Data for the table `tbl_room` */
-
-insert  into `tbl_room`(`room_id`,`nama_room`,`jenis_room`,`owner_user_id`,`status_room`,`created_at`,`created_by`,`updated_at`,`updated_by`,`deleted_at`,`deleted_by`) values 
-(4,'Keuangan Pribadi Ane',1,20,1,'2026-10-22 05:59:30',20,NULL,NULL,NULL,NULL);
 
 /*Table structure for table `tbl_room_member` */
 
@@ -243,12 +267,9 @@ CREATE TABLE `tbl_room_member` (
   KEY `tbl_room_member_user_id_foreign` (`user_id`),
   CONSTRAINT `tbl_room_member_room_id_foreign` FOREIGN KEY (`room_id`) REFERENCES `tbl_room` (`room_id`) ON DELETE CASCADE ON UPDATE CASCADE,
   CONSTRAINT `tbl_room_member_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `tbl_users` (`user_id`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=32 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 /*Data for the table `tbl_room_member` */
-
-insert  into `tbl_room_member`(`room_member_id`,`room_id`,`user_id`,`role`,`status_akses`,`joined_at`,`created_at`,`created_by`) values 
-(4,4,20,'OWNER',1,'2026-10-22 05:59:30','2026-10-22 05:59:30',20);
 
 /*Table structure for table `tbl_room_member_permission` */
 
@@ -295,12 +316,9 @@ CREATE TABLE `tbl_transaction` (
   PRIMARY KEY (`transaction_id`),
   KEY `room_id_tanggal_transaksi` (`room_id`,`tanggal_transaksi`),
   CONSTRAINT `tbl_transaction_room_id_foreign` FOREIGN KEY (`room_id`) REFERENCES `tbl_room` (`room_id`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=118 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 /*Data for the table `tbl_transaction` */
-
-insert  into `tbl_transaction`(`transaction_id`,`room_id`,`no_referensi`,`tanggal_transaksi`,`deskripsi`,`status_transaksi`,`attachment_url`,`created_at`,`created_by`,`updated_at`,`updated_by`,`deleted_at`,`deleted_by`) values 
-(6,4,'INIT-20261022055930','2026-10-22','Pencatatan Saldo Awal Dompet','POSTED',NULL,'2026-10-22 05:59:30',20,NULL,NULL,NULL,NULL);
 
 /*Table structure for table `tbl_transaction_detail` */
 
@@ -320,20 +338,13 @@ CREATE TABLE `tbl_transaction_detail` (
   `deleted_at` datetime DEFAULT NULL,
   `deleted_by` bigint(20) unsigned DEFAULT NULL,
   PRIMARY KEY (`transaction_detail_id`),
-  KEY `tbl_transaction_detail_account_id_foreign` (`account_id`),
   KEY `transaction_id_account_id` (`transaction_id`,`account_id`),
+  KEY `tbl_transaction_detail_account_id_foreign` (`account_id`),
   CONSTRAINT `tbl_transaction_detail_account_id_foreign` FOREIGN KEY (`account_id`) REFERENCES `tbl_account` (`account_id`) ON DELETE CASCADE,
   CONSTRAINT `tbl_transaction_detail_transaction_id_foreign` FOREIGN KEY (`transaction_id`) REFERENCES `tbl_transaction` (`transaction_id`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=20 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=272 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 /*Data for the table `tbl_transaction_detail` */
-
-insert  into `tbl_transaction_detail`(`transaction_detail_id`,`transaction_id`,`account_id`,`debet`,`kredit`,`keterangan`,`created_at`,`created_by`,`updated_at`,`updated_by`,`deleted_at`,`deleted_by`) values 
-(15,6,40,1000.00,0.00,'Saldo Awal Tunai','2026-10-22 05:59:30',20,NULL,NULL,NULL,NULL),
-(16,6,41,25000.00,0.00,'Saldo Awal BRI','2026-10-22 05:59:30',20,NULL,NULL,NULL,NULL),
-(17,6,42,10000.00,0.00,'Saldo Awal OVO','2026-10-22 05:59:30',20,NULL,NULL,NULL,NULL),
-(18,6,43,1500.00,0.00,'Saldo Awal Dompet Lemari','2026-10-22 05:59:30',20,NULL,NULL,NULL,NULL),
-(19,6,37,0.00,37500.00,'Total Kontribusi Saldo Awal','2026-10-22 05:59:30',20,NULL,NULL,NULL,NULL);
 
 /*Table structure for table `tbl_user_subscription` */
 
@@ -383,13 +394,36 @@ CREATE TABLE `tbl_users` (
   PRIMARY KEY (`user_id`),
   UNIQUE KEY `email` (`email`),
   UNIQUE KEY `no_wa` (`no_wa`)
-) ENGINE=InnoDB AUTO_INCREMENT=27 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=58 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 /*Data for the table `tbl_users` */
 
 insert  into `tbl_users`(`user_id`,`nama`,`email`,`no_wa`,`password`,`status_akun`,`email_verified_at`,`wa_verified_at`,`created_at`,`created_by`,`updated_at`,`updated_by`,`deleted_at`,`deleted_by`) values 
-(20,'William Johnson','jhonibambangsutejo@gmail.com','085296071772','$2y$10$JpTddUE5f9hFwxQg9xUg9elAEitfAn.vMjj6d1OmdupP55dYw0n72',1,NULL,NULL,'0000-00-00 00:00:00',159753,NULL,NULL,NULL,NULL),
-(21,'William Jones','bossasoy19@gmail.com','08123456789','$2y$10$ReRtZQL.PuyrMYpprbJuG.FuKos8.RuG0voA8SZDwo/wgJDxX.3vC',1,NULL,NULL,'0000-00-00 00:00:00',159753,NULL,NULL,NULL,NULL);
+(57,'Jhoni Bambang Sutejo','jhonibambangsutejo@gmail.com','085296071772','$2y$10$o4t.jxrSWwevm0Bq8O11AeqjQgq4SRYthLQYwL1l13b5Urm2ea/1.',1,NULL,NULL,'0000-00-00 00:00:00',159753,NULL,NULL,NULL,NULL);
+
+/*Table structure for table `tbl_wa_report` */
+
+DROP TABLE IF EXISTS `tbl_wa_report`;
+
+CREATE TABLE `tbl_wa_report` (
+  `id` varchar(50) NOT NULL,
+  `target` varchar(30) NOT NULL,
+  `message` text DEFAULT NULL,
+  `status` varchar(30) DEFAULT 'pending',
+  `state` varchar(50) DEFAULT NULL,
+  `stateid` varchar(100) DEFAULT NULL,
+  `created_at` datetime DEFAULT current_timestamp(),
+  `updated_at` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+/*Data for the table `tbl_wa_report` */
+
+insert  into `tbl_wa_report`(`id`,`target`,`message`,`status`,`state`,`stateid`,`created_at`,`updated_at`) values 
+('193038719','6285296071772','test message php','pending',NULL,NULL,'2026-11-14 18:24:29',NULL),
+('193039033','6285296071772','test message php','pending',NULL,NULL,'2026-11-14 18:27:35',NULL),
+('193039182','6285296071772','test message php','pending',NULL,NULL,'2026-11-14 18:28:53',NULL),
+('193039621','6285296071772','test message php','pending',NULL,NULL,'2026-11-14 18:31:56',NULL);
 
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
 /*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;

@@ -1,20 +1,38 @@
-document.body.addEventListener("htmx:afterSwap", function (evt) {
-  // Aktifkan semua tombol
-  // $(".btn_action").removeClass("disabled").prop("disabled", false);
-  // if (evt.target.id === "content_htmx") {
-  //   // cari semua table di dalam content HTMX
-  //   initTables(evt.target);
-  // }
-});
+// document.body.addEventListener("submit", function (evt) {
+//   const form = evt.target;
 
-// document.body.addEventListener('htmx:responseError', function (e) {
+//   if (form.id !== "form_datas") return;
 
-//     if (e.detail.xhr.status === 404) {
-//         console.log('Halaman tidak ditemukan');
-//         return;
-//     }
+//   evt.preventDefault(); // stop submit normal
 
+//   // 1. Bootstrap validation
+//   if (!form.checkValidity()) {
+//     form.classList.add("was-validated");
 //     return;
+//   }
+
+//   // 🔥 ambil semua data form
+//   const formData = new FormData(form);
+
+//   // 🔥 convert ke object biar enak dibaca
+//   const data = Object.fromEntries(formData.entries());
+
+//   console.log("DATA FORM:", data);
+
+//   // 2. Confirm
+//   swall(form.dataset.title, form.dataset.text, form.dataset.icon, {
+//     showCancelButton: true,
+//     confirmButtonText: form.dataset.confirm,
+//     cancelButtonText: form.dataset.cancel,
+//   }).then((result) => {
+//     if (!result.isConfirmed) return;
+
+//     htmx.ajax(form.dataset.method || "POST", form.action, {
+//       source: form,
+//       target: form.dataset.target || "#respon_htmx",
+//       swap: "innerHTML",
+//     });
+//   });
 // });
 
 document.body.addEventListener("submit", function (evt) {
@@ -22,23 +40,15 @@ document.body.addEventListener("submit", function (evt) {
 
   if (form.id !== "form_datas") return;
 
-  evt.preventDefault(); // stop submit normal
+  evt.preventDefault();
 
-  // 1. Bootstrap validation
   if (!form.checkValidity()) {
     form.classList.add("was-validated");
     return;
   }
 
-  // 🔥 ambil semua data form
   const formData = new FormData(form);
 
-  // 🔥 convert ke object biar enak dibaca
-  const data = Object.fromEntries(formData.entries());
-
-  console.log("DATA FORM:", data);
-
-  // 2. Confirm
   swall(form.dataset.title, form.dataset.text, form.dataset.icon, {
     showCancelButton: true,
     confirmButtonText: form.dataset.confirm,
@@ -46,12 +56,29 @@ document.body.addEventListener("submit", function (evt) {
   }).then((result) => {
     if (!result.isConfirmed) return;
 
+    const button = form.querySelector('[type="submit"]');
+
+    // Disable tombol
+    button.disabled = true;
+
     htmx.ajax(form.dataset.method || "POST", form.action, {
       source: form,
+      values: Object.fromEntries(formData.entries()),
       target: form.dataset.target || "#respon_htmx",
       swap: "innerHTML",
     });
   });
+});
+
+// Aktifkan kembali setelah request selesai
+document.body.addEventListener("htmx:afterRequest", function (evt) {
+  const form = evt.detail.elt;
+
+  if (form?.id !== "form_datas") return;
+
+  const button = form.querySelector('[type="submit"]');
+
+  if (button) button.disabled = false;
 });
 
 document.body.addEventListener("htmx:confirm", function (e) {

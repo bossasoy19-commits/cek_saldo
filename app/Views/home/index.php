@@ -17,7 +17,10 @@ function render_wallet_list($dompet): string
     }
 
     $html = '';
-    foreach ($dompet as $row_dom) {
+    $dompet_wallet = array_filter($dompet, function ($row) {
+        return $row['is_wallet'] == 1;
+    });
+    foreach ($dompet_wallet as $row_dom) {
         // Tentukan icon berdasarkan jenis wallet menggunakan match expression PHP
         $jenis = $row_dom['jenis_wallet'] ?? null;
         $icon = match ($jenis) {
@@ -53,6 +56,17 @@ function render_wallet_list($dompet): string
 
     return $html;
 }
+$data_hutang = [];
+$data_piutang = [];
+if ($dompet) {
+    $data_hutang = array_values(array_filter($dompet, function ($row) {
+        return str_starts_with($row['kode_akun'], '2-10');
+    }));
+    $data_piutang = array_values(array_filter($dompet, function ($row) {
+        return str_starts_with($row['kode_akun'], '1-20');
+    }));
+}
+
 ?>
 
 <div class="container-fluid min-vh-100 pb-5 px-3 bg-body-tertiary">
@@ -97,18 +111,40 @@ function render_wallet_list($dompet): string
             <h2 class="fw-bold mb-3"><?= number_to_currency($total_saldo ?? 0, 'IDR', 'id_ID', 0) ?></h2>
 
             <div class="row g-2 pt-2 border-top border-white-10">
-                <div class="col-6">
-                    <div class="p-2 bg-white bg-opacity-10 rounded-3">
-                        <span class="text-white-50 fs-7 d-block">Piutang</span>
-                        <span class="fw-semibold text-white small"><?= number_to_currency($total_piutang ?? 0, 'IDR', 'id_ID', 0) ?></span>
-                    </div>
-                </div>
-                <div class="col-6">
-                    <div class="p-2 bg-white bg-opacity-10 rounded-3">
-                        <span class="text-white-50 fs-7 d-block">Hutang</span>
-                        <span class="fw-semibold text-white small"><?= number_to_currency($total_hutang ?? 0, 'IDR', 'id_ID', 0) ?></span>
-                    </div>
-                </div>
+                <?php if ($data_piutang) : ?>
+                    <?php foreach ($data_piutang as $row_piutang) : ?>
+                        <div class="col-6">
+                            <div class="p-2 bg-white bg-opacity-10 rounded-3">
+                                <span class="text-white-50 fs-7 d-block"><?= $row_piutang['nama_akun'] ?></span>
+                                <?php if ($row_piutang['saldo'] >= 0) : ?>
+                                    <span class="fw-semibold text-white small"><?= number_to_currency($row_piutang['saldo'] ?? 0, 'IDR', 'id_ID', 0) ?></span>
+                                <?php else : ?>
+                                    <span class="text text-warning">salah catat / ada kurang <?= number_to_currency(($row_piutang['saldo'] ?? 0), 'IDR', 'id_ID', 0) ?></span>
+                                <?php endif ?>
+                            </div>
+                        </div>
+                    <?php endforeach ?>
+                <?php endif ?>
+                <?php if ($data_hutang) : ?>
+
+                    <?php foreach ($data_hutang as $row_hutang) : ?>
+                        <div class="col-6">
+                            <div class="p-2 bg-white bg-opacity-10 rounded-3">
+                                <span class="text-white-50 fs-7 d-block"><?= $row_hutang['nama_akun'] ?></span>
+                                <!-- Gunakan abs() agar nilainya selalu positif saat ditampilkan -->
+                                <span class="fw-semibold text-white small">
+                                    <?php if ($row_hutang['saldo'] <= 0) : ?>
+                                        <?= number_to_currency(abs($row_hutang['saldo'] ?? 0), 'IDR', 'id_ID', 0) ?>
+                                    <?php else : ?>
+                                        <span class="text text-warning">salah catat / ada kelebihan <?= number_to_currency(($row_hutang['saldo'] ?? 0), 'IDR', 'id_ID', 0) ?></span>
+                                    <?php endif ?>
+
+                                </span>
+                            </div>
+                        </div>
+                    <?php endforeach ?>
+                <?php endif ?>
+
             </div>
         </div>
         <!-- Decorative Background Circle -->
@@ -140,15 +176,88 @@ function render_wallet_list($dompet): string
                 </a>
             </div>
         </div>
+        <!-- Bagian Kontainer Menu Tambahan (Contoh ditaruh di sebelah tulisan "Saldo per Dompet" atau di area atas) -->
+        <div x-data="{ openMenu: false }" class="position-relative">
+
+            <!-- Tombol Pemicu (Bisa disesuaikan posisinya, misal teks "Kelola" atau tombol titik tiga) -->
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <h6 class="fw-bold text-dark m-0">Saldo per Dompet</h6>
+
+                <!-- Tombol Trigger -->
+                <button @click="openMenu = !openMenu" class="btn btn-sm btn-light text-primary fw-semibold px-2 py-1 rounded-pill shadow-sm d-flex align-items-center gap-1">
+                    <span>Menu Lainnya</span>
+                    <i class="bi" :class="openMenu ? 'bi-chevron-up' : 'bi-chevron-down'"></i>
+                </button>
+            </div>
+
+            <!-- Kotak Menu Kecil (Awalnya disembunyikan pakai x-show & x-transition) -->
+            <div x-show="openMenu" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 transform scale-95" x-transition:enter-end="opacity-100 transform scale-100" x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 transform scale-100" x-transition:leave-end="opacity-0 transform scale-95" class="card border-0 shadow-lg rounded-4 p-3 mb-3 bg-white position-absolute w-100 z-3" style="display: none;"> <!-- display: none mencegah kedip sebelum alpine load -->
+
+                <div class="text-muted small fw-bold text-uppercase mb-2 px-1" style="font-size: 0.7rem;">Menu Navigasi Cepat</div>
+
+                <!-- Grid Menu Kecil (Icon + Teks) -->
+                <div class="row g-2">
+
+                    <!-- 1. Kelola Akun -->
+                    <div class="col-4">
+                        <a href="<?= base_url('account') ?>" class="text-decoration-none text-dark d-flex flex-column align-items-center justify-content-center p-2 rounded-3 bg-body-tertiary hover-bg-light h-100">
+                            <div class="text-primary fs-5 mb-1"><i class="bi bi-wallet2"></i></div>
+                            <span class="text-center fw-medium" style="font-size: 0.75rem;">Kelola Dompet & Kategori</span>
+                        </a>
+                    </div>
+
+                    <!-- 2. Riwayat / History Transaksi -->
+                    <div class="col-4">
+                        <a href="<?= base_url('history') ?>" class="text-decoration-none text-dark d-flex flex-column align-items-center justify-content-center p-2 rounded-3 bg-body-tertiary hover-bg-light h-100">
+                            <div class="text-success fs-5 mb-1"><i class="bi bi-clock-history"></i></div>
+                            <span class="text-center fw-medium" style="font-size: 0.75rem;">Riwayat</span>
+                        </a>
+                    </div>
+
+                    <!-- 3. Laporan Keuangan -->
+                    <div class="col-4">
+                        <a href="<?= base_url('report') ?>" class="text-decoration-none text-dark d-flex flex-column align-items-center justify-content-center p-2 rounded-3 bg-body-tertiary hover-bg-light h-100">
+                            <div class="text-info fs-5 mb-1"><i class="bi bi-file-earmark-bar-graph"></i></div>
+                            <span class="text-center fw-medium" style="font-size: 0.75rem;">Laporan</span>
+                        </a>
+                    </div>
+
+                    <!-- 4. Anggaran / Budgeting -->
+                    <div class="col-4">
+                        <a href="<?= base_url('budget') ?>" class="text-decoration-none text-dark d-flex flex-column align-items-center justify-content-center p-2 rounded-3 bg-body-tertiary hover-bg-light h-100">
+                            <div class="text-warning fs-5 mb-1"><i class="bi bi-pie-chart"></i></div>
+                            <span class="text-center fw-medium" style="font-size: 0.75rem;">Anggaran</span>
+                        </a>
+                    </div>
+
+                    <!-- 5. Target Menabung / Goals -->
+                    <div class="col-4">
+                        <a href="<?= base_url('savings') ?>" class="text-decoration-none text-dark d-flex flex-column align-items-center justify-content-center p-2 rounded-3 bg-body-tertiary hover-bg-light h-100">
+                            <div class="text-danger fs-5 mb-1"><i class="bi bi-bullseye"></i></div>
+                            <span class="text-center fw-medium" style="font-size: 0.75rem;">Target Dana</span>
+                        </a>
+                    </div>
+
+                    <!-- 6. Ekspor Data Excel/PDF -->
+                    <div class="col-4">
+                        <a href="<?= base_url('export') ?>" class="text-decoration-none text-dark d-flex flex-column align-items-center justify-content-center p-2 rounded-3 bg-body-tertiary hover-bg-light h-100">
+                            <div class="text-secondary fs-5 mb-1"><i class="bi bi-file-earmark-arrow-down"></i></div>
+                            <span class="text-center fw-medium" style="font-size: 0.75rem;">Ekspor Data</span>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
         <!-- LIST SALDO PER DOMPET -->
-        <div class="d-flex justify-content-between align-items-center mb-2">
+        <!-- <div class="d-flex justify-content-between align-items-center mb-2">
             <h6 class="fw-bold text-dark mb-0">Saldo per Dompet</h6>
             <a href="<?= base_url('') ?>" class="text-primary text-decoration-none small fw-semibold">Kelola</a>
-        </div>
+        </div> -->
         <div class="card border-0 shadow-sm rounded-4 mb-4">
             <div class="card-body p-2">
                 <div class="d-flex flex-column gap-1">
-                    <?= render_wallet_list($dompet) ?>
+                    <?= render_wallet_list($hanyaDompet) ?>
                 </div>
             </div>
         </div>

@@ -103,7 +103,12 @@
                                     <label class="form-label fw-bold small text-secondary mb-1" x-text="wallet.nama || ('Dompet ' + (index + 1))"></label>
                                     <div class="input-group">
                                         <span class="input-group-text bg-light border-0">Rp</span>
-                                        <input type="number" :name="'wallets[' + index + '][saldo]'" x-model.number="wallet.saldo" class="form-control border-0 bg-light" placeholder="0" min="0" required>
+
+                                        <!-- 1. Input Tampilan (Tanpa atribut 'name', menampilkan titik 3.000) -->
+                                        <input type="text" :value="formatRibuan(wallet.saldo)" @input="formatInputSaldo(index, $event)" class="form-control border-0 bg-light" placeholder="0" autocomplete="off">
+
+                                        <!-- 2. Input Hidden (Memiliki atribut 'name', mengirim angka murni 3000 ke PHP) -->
+                                        <input type="hidden" :name="'wallets[' + index + '][saldo]'" :value="wallet.saldo">
                                     </div>
                                 </div>
                             </template>
@@ -132,7 +137,12 @@
                                     <input type="text" :name="'piutang[' + index + '][nama]'" x-model="item.nama" class="form-control mb-2" placeholder="Nama Peminjam (misal: Budi)">
                                     <div class="input-group">
                                         <span class="input-group-text bg-light border-0">Rp</span>
-                                        <input type="number" :name="'piutang[' + index + '][nominal]'" x-model.number="item.nominal" class="form-control border-0 bg-light" placeholder="0" min="0">
+
+                                        <!-- Input Tampilan (berformat titik) -->
+                                        <input type="text" :value="formatRibuan(item.nominal)" @input="formatInputPiutang(index, $event)" class="form-control border-0 bg-light" placeholder="0" autocomplete="off">
+
+                                        <!-- Input Hidden (mengirim angka murni ke PHP) -->
+                                        <input type="hidden" :name="'piutang[' + index + '][nominal]'" :value="item.nominal">
                                     </div>
                                 </div>
                             </template>
@@ -165,7 +175,12 @@
                                     <input type="text" :name="'hutang[' + index + '][nama]'" x-model="item.nama" class="form-control mb-2" placeholder="Hutang Kepada (misal: Andi)">
                                     <div class="input-group">
                                         <span class="input-group-text bg-light border-0">Rp</span>
-                                        <input type="number" :name="'hutang[' + index + '][nominal]'" x-model.number="item.nominal" class="form-control border-0 bg-light" placeholder="0" min="0">
+
+                                        <!-- Input Tampilan (berformat titik) -->
+                                        <input type="text" :value="formatRibuan(item.nominal)" @input="formatInputHutang(index, $event)" class="form-control border-0 bg-light" placeholder="0" autocomplete="off">
+
+                                        <!-- Input Hidden (mengirim angka murni ke PHP) -->
+                                        <input type="hidden" :name="'hutang[' + index + '][nominal]'" :value="item.nominal">
                                     </div>
                                 </div>
                             </template>
@@ -209,21 +224,29 @@
                                 </div>
                             </div>
                         </div>
+                        <div class="d-flex gap-2 w-100" role="group" aria-label="Basic example" x-show="step === 6">
+                            <!-- Tombol Kembali (Lebar otomatis/proporsional) -->
+                            <button type="button" class="btn btn-outline-secondary btn-lg px-4 py-3 rounded-3" @click="prevStep()" x-show="step > 1">
+                                Kembali
+                            </button>
 
-                        <button type="submit" class="btn btn-primary btn-lg w-100 py-3 rounded-3 fw-semibold shadow-sm">
-                            Mulai Gunakan Aplikasi
-                        </button>
+                            <!-- Tombol Submit Utama (Mengisi sisa ruang / penuh) -->
+                            <button type="submit" class="btn btn-primary btn-lg flex-grow-1 py-3 rounded-3 fw-semibold shadow-sm">
+                                Mulai Gunakan Aplikasi
+                            </button>
+                        </div>
+
                     </div>
 
                     <?php echo form_close(); ?>
 
                     <!-- Controller Navigation Buttons -->
-                    <div class="d-flex justify-content-between mt-4" x-show="step < 6">
-                        <button type="button" class="btn btn-outline-secondary px-4 py-2 rounded-3" @click="prevStep()" x-show="step > 1">
+                    <div class="d-flex justify-content-between mt-4" x-show="step > 1">
+                        <button type="button" class="btn btn-outline-secondary px-4 py-2 rounded-3" @click="prevStep()" x-show="step < 6">
                             Kembali
                         </button>
                         <div class="ms-auto">
-                            <button type="button" class="btn btn-primary px-4 py-2 rounded-3 fw-semibold" @click="nextStep()">
+                            <button type="button" class="btn btn-primary px-4 py-2 rounded-3 fw-semibold" @click="nextStep()" x-show="step < 6">
                                 <span x-text="step === 5 ? 'Lanjut ke Ringkasan' : 'Lanjut'"></span>
                                 <i class="bi bi-arrow-right ms-1"></i>
                             </button>
@@ -238,6 +261,19 @@
 </div>
 
 <script>
+    function updateButton(step, totalStep) {
+        const btnLanjut = document.getElementById('btn_lanjut');
+        const btnSimpan = document.getElementById('btn_simpan');
+
+        if (step === totalStep) {
+            btnLanjut.style.display = 'none';
+            btnSimpan.style.display = 'inline-block';
+        } else {
+            btnLanjut.style.display = 'inline-block';
+            btnSimpan.style.display = 'none';
+        }
+    }
+
     function setupWizard() {
         return {
             step: 1,
@@ -267,7 +303,7 @@
                 if (this.step === 1) {
                     const roomInput = document.getElementById('nama_room');
                     if (roomInput && !roomInput.value.trim()) {
-                        alert('Mohon isi nama ruang keuangan!');
+                        swall(title = "Perhatian", text = 'Mohon isi nama ruang keuangan!', icon = "warning", options = {})
                         return;
                     }
                 }
@@ -275,8 +311,47 @@
                 if (this.step === 2) {
                     const hasValidWallet = this.wallets.some(w => w.nama.trim() !== '');
                     if (!hasValidWallet) {
-                        alert('Mohon isi minimal satu nama dompet!');
+                        swall(title = "Perhatian", text = 'Mohon isi minimal satu nama dompet!', icon = "warning", options = {})
                         return;
+                    }
+
+                    // Cek apakah ada dompet yang namanya kosong (blank / hanya spasi)
+                    if (this.wallets.length === 0) {
+
+                        swall(title = "Perhatian", text = 'Tentukan dompet minimal 1!', icon = "warning", options = {})
+                        return;
+                    }
+
+                    for (let i = 0; i < this.wallets.length; i++) {
+                        if (!this.wallets[i].nama || this.wallets[i].nama.trim() === '') {
+
+                            swall(title = "Perhatian", text = 'Nama dompet pada baris ke-' + (i + 1) + ' tidak boleh kosong!', icon = "warning", options = {})
+                            return;
+                        }
+                    }
+
+                    // 2. Cek apakah ada nama dompet yang sama (duplikat)
+                    const namaSet = new Set();
+                    for (let i = 0; i < this.wallets.length; i++) {
+                        // Ubah ke lowercase & trim agar "Tunai" dan "tunai" atau "Tunai " dianggap sama
+                        let namaBersih = this.wallets[i].nama.trim().toLowerCase();
+
+                        if (namaSet.has(namaBersih)) {
+                            swall(title = "Perhatian", text = 'Nama dompet "' + this.wallets[i].nama.trim() + '" tidak boleh sama/duplikat!', icon = "warning", options = {})
+
+                            return;
+                        }
+                        namaSet.add(namaBersih);
+                    }
+                }
+
+                if (this.step === 3) {
+                    for (let i = 0; i < this.wallets.length; i++) {
+                        let saldo = Number(this.wallets[i].saldo);
+                        if (isNaN(saldo) || saldo < 0) {
+                            alert('Saldo awal untuk dompet "' + this.wallets[i].nama + '" tidak boleh bernilai negatif (< 0)!');
+                            return;
+                        }
                     }
                 }
 
@@ -331,7 +406,57 @@
             },
             formatRupiah(number) {
                 return 'Rp ' + new Intl.NumberFormat('id-ID').format(number);
-            }
+            },
+            // Helper untuk menampilkan format titik di input visual
+            formatRibuan(angka) {
+                if (!angka || angka === 0) return '';
+                return new Intl.NumberFormat('id-ID').format(angka);
+            },
+
+            // Fungsi saat user mengetik nominal
+            formatInputSaldo(index, event) {
+                let input = event.target;
+                // Hapus semua karakter selain angka (termasuk titik dan minus)
+                let rawValue = input.value.replace(/\D/g, '');
+
+                // Simpan angka murni ke state Alpine (otomatis ter-bind ke input hidden)
+                let numericValue = rawValue === '' ? 0 : parseInt(rawValue, 10);
+                this.wallets[index].saldo = numericValue;
+
+                // Update tampilan input visual agar selalu ber-titik
+                input.value = numericValue === 0 ? '' : new Intl.NumberFormat('id-ID').format(numericValue);
+            },
+            // Format input khusus Piutang
+            formatInputPiutang(index, event) {
+                let input = event.target;
+                let rawValue = input.value.replace(/\D/g, '');
+
+                if (rawValue === '') {
+                    this.piutang[index].nominal = 0;
+                    input.value = '';
+                    return;
+                }
+
+                let numericValue = parseInt(rawValue, 10);
+                this.piutang[index].nominal = numericValue;
+                input.value = new Intl.NumberFormat('id-ID').format(numericValue);
+            },
+
+            // Format input khusus Hutang
+            formatInputHutang(index, event) {
+                let input = event.target;
+                let rawValue = input.value.replace(/\D/g, '');
+
+                if (rawValue === '') {
+                    this.hutang[index].nominal = 0;
+                    input.value = '';
+                    return;
+                }
+
+                let numericValue = parseInt(rawValue, 10);
+                this.hutang[index].nominal = numericValue;
+                input.value = new Intl.NumberFormat('id-ID').format(numericValue);
+            },
         }
     }
 </script>

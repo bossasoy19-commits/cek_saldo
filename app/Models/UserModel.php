@@ -96,4 +96,40 @@ class UserModel extends Model
 
         return '';
     }
+
+    public function pesan_wa(array $info = []): string
+    {
+        $nama = $info['nama'] ?? 'Bapak/ibu';
+        $no_wa = $info['no_wa'] ?? '';
+        $email = $info['email'] ?? '';
+        $password = $info['password'] ?? '';
+
+        $pesan = "
+📢 *INFORMASI AKUN*
+
+Halo, " . $nama . ".
+
+Kami informasikan bahwa akun Anda telah berhasil dibuat dan sudah dapat digunakan untuk mengakses aplikasi.
+
+Berikut informasi login akun Anda:
+
+🔹 *no. whatsapp:* {$no_wa}
+🔹 *email:* {$email}
+🔹 *Password:* {$password}
+
+Silakan gunakan username atau email untuk login ke aplikasi.
+
+Catatan:
+- Simpan informasi login dengan baik.
+- Demi keamanan, segera ubah password setelah login.
+- Jangan membagikan informasi login kepada orang lain.
+
+Terima kasih.
+
+Salam,
+*Administrator*
+";
+
+        return trim($pesan);
+    }
 }

@@ -17,7 +17,7 @@ $routes->group('auth', function ($routes) {
     $routes->get('setup', $controller . '::setup');
     $routes->get('login', $controller . '::login');
     $routes->get('logout', $controller . '::logout');
-    $routes->get('send_wa/(:segment)', $controller . '::send_wa/$1');
+    $routes->get('send_wa', $controller . '::send_wa');
     $routes->get('test_momor_wa/(:segment)', $controller . '::test_momor_wa/$1');
     $routes->post('save', $controller . '::save');
     $routes->post('save_first_time', $controller . '::save_first_time', ['filter' => 'auth']);
@@ -29,8 +29,14 @@ $routes->group('auth', function ($routes) {
 $routes->get('/', 'home\home::index', ['filter' => 'auth']);
 $routes->get('/dashboard', 'home\home::index', ['filter' => 'auth']);
 $routes->get('logout', 'auth_saldo\Auth::logout');
+$routes->get('history', 'transaction\transaction::history');
 $routes->get('login', 'auth_saldo\Auth::login');
 $routes->get('setup', 'auth_saldo\Auth::setup');
+$routes->post('webhook/fonnte-status', 'Webhook::fonnteStatus');
+$routes->get(
+    'webhook/fonnte-status',
+    'Webhook::fonnteStatus'
+);
 
 $routes->get('adminLTE', 'adminLTE::index', ['filter' => 'auth']);
 // $routes->get('adminLTE', 'adminLTE::index');
@@ -40,6 +46,10 @@ $routes->get('adminLTE', 'adminLTE::index', ['filter' => 'auth']);
 
 $routes->group('home', ['filter' => 'auth'], function ($routes) {
     $controller = 'home\home';
+    $routes->get('/', $controller . '::index');        // /login
+});
+$routes->group('account', ['filter' => 'auth'], function ($routes) {
+    $controller = 'coa\account';
     $routes->get('/', $controller . '::index');        // /login
 });
 $routes->group('transaction', ['filter' => 'auth'], function ($routes) {

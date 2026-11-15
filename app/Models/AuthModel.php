@@ -63,14 +63,14 @@ class AuthModel extends Model
             'created_by'    => $userId,
         ];
     }
-    public function dataTxHeader($roomId, $userId, $now = null): array
+    public function dataTxHeader($roomId, $userId, $now = null, $deskripsi = 'Pencatatan Saldo Awal Dompet'): array
     {
         $now = $now ?? date('Y-m-d H:i:s');
         return [
             'room_id'           => $roomId,
             'no_referensi'      => 'INIT-' . date('YmdHis'),
             'tanggal_transaksi' => date('Y-m-d'),
-            'deskripsi'         => 'Pencatatan Saldo Awal Dompet',
+            'deskripsi'         => $deskripsi,
             'status_transaksi'  => 'POSTED',
             'created_at'        => $now,
             'created_by'        => $userId,
@@ -80,6 +80,35 @@ class AuthModel extends Model
     {
         $now = $now ?? date('Y-m-d H:i:s');
         return [
+            // ==========================================
+            // KELOMPOK 1: ASET LANCAR (Tambah Akun Piutang Default)
+            // ==========================================
+            // [
+            //     'room_id'       => $roomId,
+            //     'kode_akun'     => '1-2001',
+            //     'nama_akun'     => 'Piutang',
+            //     'parent_id'     => $parentAccountId['1'], // Induk Aset Lancar (1-1000)
+            //     'kelompok_akun' => 1,
+            //     'saldo_normal'  => 'DEBIT',
+            //     'is_wallet'     => 0,
+            //     'created_at'    => $now,
+            //     'created_by'    => $userId,
+            // ],
+
+            // ==========================================
+            // KELOMPOK 2: KEWAJIBAN / UTANG (Tambah Akun Hutang Default)
+            // ==========================================
+            // [
+            //     'room_id'       => $roomId,
+            //     'kode_akun'     => '2-1001',
+            //     'nama_akun'     => 'Hutang',
+            //     'parent_id'     => $parentAccountId['2'], // Induk Kewajiban (2-1000)
+            //     'kelompok_akun' => 2,
+            //     'saldo_normal'  => 'KREDIT',
+            //     'is_wallet'     => 0,
+            //     'created_at'    => $now,
+            //     'created_by'    => $userId,
+            // ],
             // ==========================================
             // KELOMPOK 4: PENDAPATAN
             // ==========================================

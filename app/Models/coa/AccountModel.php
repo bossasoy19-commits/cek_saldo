@@ -56,12 +56,13 @@ class AccountModel extends Model
     protected $afterDelete    = [];
     public function getWalletBalances($room_id, $status_transaksi = 'POSTED')
     {
-        return $this->select('tbl_account.account_id, tbl_account.nama_akun, tbl_account.kode_akun, tbl_account.jenis_wallet, 
+        return $this->select('tbl_account.room_id,tbl_account.account_id, tbl_account.nama_akun,tbl_account.is_wallet, tbl_account.kelompok_akun, tbl_account.kode_akun, tbl_account.jenis_wallet, 
                 COALESCE(SUM(td.debet), 0) - COALESCE(SUM(td.kredit), 0) as saldo')
             ->join('tbl_transaction_detail td', 'td.account_id = tbl_account.account_id', 'left')
             ->join('tbl_transaction t', 't.transaction_id = td.transaction_id AND t.deleted_at IS NULL', 'left')
             ->where('tbl_account.room_id', $room_id)
-            ->where('tbl_account.is_wallet', 1)
+            // ->where('tbl_account.is_wallet', 1)
+            ->where('tbl_account.parent_id is not null')
             ->where('tbl_account.deleted_at', null)
             // Filter agar transaksi PENDING (atau selain POSTED) tidak masuk ke perhitungan saldo
             ->groupStart()

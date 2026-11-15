@@ -110,7 +110,7 @@ class Auth extends BaseController
         $username = (string)$this->request->getPost('identity');
         $password = (string)$this->request->getPost('password');
         if (empty(trim($username)) || empty(trim($password))) {
-            $html = 'Lengkapi Username & Password !';
+            $html = 'Lengkapi No. WhatsApp/Email & Password !';
             return '<div class="alert alert-danger">' . $html . '</div>';
         }
         try {
@@ -136,7 +136,7 @@ class Auth extends BaseController
 
         // ❌ user tidak ada
         if (!$user) {
-            return '<div class="alert alert-danger">Username tidak ditemukan</div>';
+            return alert('No. WhatsApp/Email : <b>' . $username . '</b> tidak ditemukan');
         }
 
         // ❌ password salah
@@ -194,7 +194,19 @@ class Auth extends BaseController
         }
         $input = $this->request->getPost();
 
-        $wallets = $input['wallets'];
+
+        // return d($input);
+
+        $wallets = $input['wallets'] ?? null;
+        $piutangs = $input['piutang'] ?? [];
+        $hutangs = $input['hutang'] ?? [];
+
+        $validPiutangs = array_filter($piutangs, function ($p) {
+            return (float)($p['nominal'] ?? 0) > 0 && trim($p['nama'] ?? '') !== '';
+        });
+
+
+
 
         if (!$input) {
             return alert('tidak ada post !',  ['color' => 'alert-danger', 'second' => '5']);
@@ -230,7 +242,38 @@ class Auth extends BaseController
             $saldoAwalAccountId = $db->insertID();
             // 2) Kategori Pendapatan & Beban Umum (Opsional untuk onboarding)
             $db->table('tbl_account')->insertBatch($this->AuthModel->defaultSubAccounts($roomId, $parentAccountId, $userId, $now));
+            // 3) INSERT KHUSUS AKUN PIUTANG & HUTANG GABUNGAN 
+            // (Dilakukan secara terpisah agar kita bisa langsung ambil ID-nya via insertID())
 
+            // Insert Piutang Usaha (1-2001)
+            $db->table('tbl_account')->insert([
+                'room_id'       => $roomId,
+                'kode_akun'     => '1-2001',
+                'nama_akun'     => 'Piutang',
+                'parent_id'     => $parentAccountId['1'],
+                'kelompok_akun' => 1,
+                'saldo_normal'  => 'DEBIT',
+                'is_wallet'     => 0,
+                'created_at'    => $now,
+                'created_by'    => $userId,
+            ]);
+            $piutangAccountId = $db->insertID();
+
+            // Insert Hutang Usaha (2-1001)
+            $db->table('tbl_account')->insert([
+                'room_id'       => $roomId,
+                'kode_akun'     => '2-1001',
+                'nama_akun'     => 'Hutang',
+                'parent_id'     => $parentAccountId['2'],
+                'kelompok_akun' => 2,
+                'saldo_normal'  => 'KREDIT',
+                'is_wallet'     => 0,
+                'created_at'    => $now,
+                'created_by'    => $userId,
+            ]);
+            $hutangAccountId = $db->insertID();
+
+            // return ($piutangAccountId . '--' . $hutangAccountId);
             // STEP 4: SIMPAN WALLETS & JURNAL SALDO AWAL
             // ============================================================
             $totalSaldoAwal = 0;
@@ -240,11 +283,14 @@ class Auth extends BaseController
             foreach ($wallets as $wallet) {
                 $saldo = (float)($wallet['saldo'] ?? 0);
 
+                if ($saldo < 0) {
+                    return alert('Saldo awal tidak boleh minus, ya 😊 <br>Tenang saja, kalau ada pengeluaran, nanti bisa dicatat melalui menu Transaksi Pengeluaran');
+                }
+
                 // Deteksi jenis wallet otomatis dari nama (opsional)
                 $jenisWallet = $this->AuthModel->jenisWallet($wallet);
 
                 // Insert ke tbl_account sebagai Wallet
-
                 $db->table('tbl_account')->insert($this->AuthModel->dataWalletAccount(
                     $roomId,
                     '1-100' . $counter,
@@ -254,17 +300,36 @@ class Auth extends BaseController
                     $now
                 ));
                 $walletAccountId = $db->insertID();
-                // Jika dompet memiliki saldo awal > 0, siapkan detail jurnal Debit
+
+                // Jika dompet memiliki saldo awal > 0, buat 1 transaksi mandiri untuk wallet ini
                 if ($saldo > 0) {
-                    $totalSaldoAwal += $saldo;
-                    $walletTxDetails[] = [
-                        'account_id' => $walletAccountId,
-                        'debet'      => $saldo,
-                        'kredit'     => 0,
-                        'keterangan' => 'Saldo Awal ' . $wallet['nama'],
-                        'created_at' => $now,
-                        'created_by' => $userId,
+                    // 1. Buat Header Transaksi khusus untuk wallet ini
+                    $db->table('tbl_transaction')->insert($this->AuthModel->dataTxHeader($roomId, $userId, $now));
+                    $transactionId = $db->insertID();
+
+                    // 2. Masukkan Detail Transaksi (Debit ke Wallet, Kredit ke Akun Modal/Saldo Awal)
+                    $walletTxDetails = [
+                        [
+                            'transaction_id' => $transactionId,
+                            'account_id'     => $walletAccountId,
+                            'debet'          => $saldo,
+                            'kredit'         => 0,
+                            'keterangan'     => 'Saldo Awal ' . $wallet['nama'],
+                            'created_at'     => $now,
+                            'created_by'     => $userId,
+                        ],
+                        [
+                            'transaction_id' => $transactionId,
+                            'account_id'     => $saldoAwalAccountId,
+                            'debet'          => 0,
+                            'kredit'         => $saldo,
+                            'keterangan'     => 'Kontribusi Saldo Awal ' . $wallet['nama'],
+                            'created_at'     => $now,
+                            'created_by'     => $userId,
+                        ]
                     ];
+
+                    $db->table('tbl_transaction_detail')->insertBatch($walletTxDetails);
                 }
 
                 $counter++;
@@ -272,34 +337,142 @@ class Auth extends BaseController
 
             // STEP 5: JIKA ADA SALDO AWAL, BUAT TRANSAKSI JURNAL UNTUK SALDO AWAL
             // ============================================================
-            if ($totalSaldoAwal > 0 && !empty($walletTxDetails)) {
-                // 5a. Buat Header Transaksi Saldo Awal
+            // if ($totalSaldoAwal > 0 && !empty($walletTxDetails)) {
+            //     // 5a. Buat Header Transaksi Saldo Awal
 
 
-                $db->table('tbl_transaction')->insert($this->AuthModel->dataTxHeader($roomId, $userId, $now));
-                $transactionId = $db->insertID();
+            //     $db->table('tbl_transaction')->insert($this->AuthModel->dataTxHeader($roomId, $userId, $now));
+            //     $transactionId = $db->insertID();
 
-                // 5b. Susun Detail Debit (Dompet-Dompet) & Kredit (Modal Awal)
-                $finalDetails = [];
+            //     // 5b. Susun Detail Debit (Dompet-Dompet) & Kredit (Modal Awal)
+            //     $finalDetails = [];
 
-                // Masukkan baris Debit untuk tiap dompet yang ada saldonya
-                foreach ($walletTxDetails as $detail) {
-                    $detail['transaction_id'] = $transactionId;
-                    $finalDetails[] = $detail;
+            //     // Masukkan baris Debit untuk tiap dompet yang ada saldonya
+            //     foreach ($walletTxDetails as $detail) {
+            //         $detail['transaction_id'] = $transactionId;
+            //         $finalDetails[] = $detail;
+            //     }
+
+            //     // Masukkan baris Kredit untuk menyeimbangkan jurnal (Modal Awal)
+            //     $finalDetails[] = [
+            //         'transaction_id' => $transactionId,
+            //         'account_id'     => $saldoAwalAccountId,
+            //         'debet'          => 0,
+            //         'kredit'         => $totalSaldoAwal,
+            //         'keterangan'     => 'Total Kontribusi Saldo Awal',
+            //         'created_at'     => $now,
+            //         'created_by'     => $userId,
+            //     ];
+
+            //     $db->table('tbl_transaction_detail')->insertBatch($finalDetails);
+            // }
+
+            // ============================================================
+            // STEP 5: SIMPAN TRANSAKSI SALDO AWAL PIUTANG (JIKA DIISI)
+            // ============================================================
+
+
+
+
+            if (!empty($validPiutangs) && $piutangAccountId) {
+                $db->table('tbl_transaction')->insert($this->AuthModel->dataTxHeader($roomId, $userId, $now, 'Pencatatan Awal Piutang'));
+                $txPiutangId = $db->insertID();
+
+                $piutangTxDetails = [];
+                $totalPiutang = 0;
+
+                foreach ($validPiutangs as $p) {
+                    $nominal = (float)$p['nominal'];
+                    $totalPiutang += $nominal;
+
+                    $piutangTxDetails[] = [
+                        'transaction_id' => $txPiutangId,
+                        'account_id'     => $piutangAccountId,
+                        'debet'          => $nominal,
+                        'kredit'         => 0,
+                        'keterangan'     => 'Awal Piutang dari: ' . trim($p['nama']),
+                        'created_at'     => $now,
+                        'created_by'     => $userId,
+                    ];
+                    $piutangTxDetails[] = [
+                        'transaction_id' => $txPiutangId,
+                        'account_id'     => $saldoAwalAccountId,
+                        'debet'          => 0,
+                        'kredit'         => $nominal,
+                        'keterangan'     => 'Awal Piutang dari: ' . trim($p['nama']),
+                        'created_at'     => $now,
+                        'created_by'     => $userId,
+                    ];
                 }
 
-                // Masukkan baris Kredit untuk menyeimbangkan jurnal (Modal Awal)
-                $finalDetails[] = [
-                    'transaction_id' => $transactionId,
-                    'account_id'     => $saldoAwalAccountId,
-                    'debet'          => 0,
-                    'kredit'         => $totalSaldoAwal,
-                    'keterangan'     => 'Total Kontribusi Saldo Awal',
-                    'created_at'     => $now,
-                    'created_by'     => $userId,
-                ];
+                // $piutangTxDetails[] = [
+                //     'transaction_id' => $txPiutangId,
+                //     'account_id'     => $saldoAwalAccountId,
+                //     'debet'          => 0,
+                //     'kredit'         => $totalPiutang,
+                //     'keterangan'     => 'Kontribusi Awal Total Piutang',
+                //     'created_at'     => $now,
+                //     'created_by'     => $userId,
+                // ];
 
-                $db->table('tbl_transaction_detail')->insertBatch($finalDetails);
+                $db->table('tbl_transaction_detail')->insertBatch($piutangTxDetails);
+            }
+
+            // ============================================================
+            // STEP 6: SIMPAN TRANSAKSI SALDO AWAL HUTANG (JIKA DIISI)
+            // ============================================================
+            $validHutangs = array_filter($hutangs, function ($h) {
+                return (float)($h['nominal'] ?? 0) > 0 && trim($h['nama'] ?? '') !== '';
+            });
+
+            if (!empty($validHutangs) && $hutangAccountId) {
+                $db->table('tbl_transaction')->insert($this->AuthModel->dataTxHeader($roomId, $userId, $now, 'Pencatatan Awal Hutang'));
+                $txHutangId = $db->insertID();
+
+                $hutangTxDetails = [];
+                $totalHutang = 0;
+
+                foreach ($validHutangs as $h) {
+                    $nominal = (float)$h['nominal'];
+                    $totalHutang += $nominal;
+                }
+
+                // Penyesuaian ke akun saldo awal (Debit)
+                // $hutangTxDetails[] = [
+                //     'transaction_id' => $txHutangId,
+                //     'account_id'     => $saldoAwalAccountId,
+                //     'debet'          => $totalHutang,
+                //     'kredit'         => 0,
+                //     'keterangan'     => 'Penyesuaian Awal Total Hutang',
+                //     'created_at'     => $now,
+                //     'created_by'     => $userId,
+                // ];
+
+                // Rincian ke akun hutang gabungan (Kredit)
+                foreach ($validHutangs as $h) {
+                    $nominal = (float)$h['nominal'];
+
+                    $hutangTxDetails[] = [
+                        'transaction_id' => $txHutangId,
+                        'account_id'     => $hutangAccountId,
+                        'debet'          => 0,
+                        'kredit'         => $nominal,
+                        'keterangan'     => 'Saldo Awal Hutang kepada: ' . trim($h['nama']),
+                        'created_at'     => $now,
+                        'created_by'     => $userId,
+                    ];
+                    $hutangTxDetails[] = [
+                        'transaction_id' => $txHutangId,
+                        'account_id'     => $saldoAwalAccountId,
+                        'debet'          => $nominal,
+                        'kredit'         => 0,
+                        'keterangan'     => 'Saldo Awal Hutang kepada: ' . trim($h['nama']),
+                        'created_at'     => $now,
+                        'created_by'     => $userId,
+                    ];
+                }
+
+                $db->table('tbl_transaction_detail')->insertBatch($hutangTxDetails);
             }
 
             // Jika status transaksi gagal (terjadi kesalahan query)
@@ -323,10 +496,11 @@ class Auth extends BaseController
 
     public function save(): string
     {
-
+        helper('whatsapp');
         $input = $this->request->getPost();
 
         // ============================================================
+
 
         $email = $input['email'];
         $nama = $input['nama'];
@@ -337,11 +511,28 @@ class Auth extends BaseController
         if ($password !== $password_match) {
             return alert('Password dan ulangi password tidak sama!');
         }
-        $password_hash = password_hash($password, PASSWORD_DEFAULT);
+        // cek email dan nomor wa yang sama
         $cek_email_or_nowa_exist = $this->IndexModel->cek_email_or_nowa_exist($email, $no_wa);
         if ($cek_email_or_nowa_exist != '') {
             return $cek_email_or_nowa_exist;
         }
+
+        // cek wa aktif.
+        $not_registered = [$no_wa];
+        $wa_aktif = curl_wa([
+            'target' => $no_wa,
+            'countryCode' => '62'
+        ], 'validate');
+
+        if ($wa_aktif) {
+            $not_registered = $wa_aktif['not_registered'];
+            $registered = $wa_aktif['registered'];
+        }
+
+        if ($not_registered) {
+            return '<script>document.getElementById("no_wa").focus();</script>' . alert('Nomor : ' . implode(', ', $not_registered) . ' tidak terdaftar di whatsapp, gunakan nomor lain !');
+        }
+        $password_hash = password_hash($password, PASSWORD_DEFAULT);
         $data = [
             'nama' => $nama,
             'email' => $email,
@@ -352,7 +543,7 @@ class Auth extends BaseController
             'created_at' => time(),
             'created_by' => '159753',
         ];
-        // cek email dan password yang sama
+
         // ====????
         // save data
         try {
@@ -373,13 +564,22 @@ class Auth extends BaseController
         } catch (\Throwable $th) {
             return th_no_alert($th);
         }
-
+        // ambil user id terinsert
         $user_id = $this->IndexModel->getInsertID();
 
         // 🔥 redirect ke halaman sebelumnya
         $redirect = session()->get('redirect_url');
 
         $pesanSukses = 'Cek email atau WhatsApp kamu untuk melihat informasi login, ya!';
+
+
+
+        $message = $this->IndexModel->pesan_wa(['no_wa' => $no_wa, 'email' => $email, 'password' => $password, 'nama' => $nama]);
+
+        $kirim = curl_wa([
+            'target'  => '085296071772',
+            'message' => $message,
+        ], 'send');
 
         return "<script>const modal = bootstrap.Modal.getInstance( document.getElementById('globalModal') ); modal?.hide();</script>" .  swall(
             $title ?? 'Akun anda sudah dibuat !',
@@ -391,44 +591,40 @@ class Auth extends BaseController
                 'confirmButtonText' => 'Login sekarang',
                 'allowOutsideClick' => false,
                 'allowEscapeKey' => false,
-                'redirect' => base_url('login')
+                'redirect' => base_url('login') #redirect
             ]
         );
     }
 
-    public function send_wa($nomor)
+
+
+    public function send_wa()
     {
-        $curl = curl_init();
-        $token = 'qC3KG8fqWa74AtDGc7hM';
+        helper('whatsapp');
 
-        curl_setopt_array($curl, array(
-            CURLOPT_URL => 'https://api.fonnte.com/send',
-            CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_ENCODING => '',
-            CURLOPT_MAXREDIRS => 10,
-            CURLOPT_TIMEOUT => 0,
-            CURLOPT_FOLLOWLOCATION => true,
-            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-            CURLOPT_CUSTOMREQUEST => 'POST',
-            CURLOPT_POSTFIELDS => array(
-                'target' => $nomor,
-                'message' => 'test message php',
-            ),
-            CURLOPT_HTTPHEADER => array(
-                "Authorization: $token"
-            ),
-        ));
+        $message = 'test message php';
 
-        $response = curl_exec($curl);
-        if (curl_errno($curl)) {
-            $error_msg = curl_error($curl);
+        $kirim = curl_wa([
+            'target'  => '085296071772',
+            'message' => $message,
+        ], 'send');
+
+        if (!$kirim || ($kirim['status'] ?? 0) != 1) {
+            return 'Gagal mengirim';
         }
-        curl_close($curl);
 
-        if (isset($error_msg)) {
-            echo $error_msg;
+        $db = db_connect();
+
+        foreach ($kirim['id'] as $k => $id) {
+            $db->table('tbl_wa_report')->insert([
+                'id'      => $id,
+                'target'  => $kirim['target'][$k],
+                'message' => $message,
+                'status'  => $kirim['process'],
+            ]);
         }
-        echo $response;
+
+        return 'Berhasil masuk antrean';
     }
     public function test_momor_wa($nomor)
     {
