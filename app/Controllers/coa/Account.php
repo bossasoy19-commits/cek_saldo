@@ -44,8 +44,43 @@ class Account extends BaseCrudController
         $data['pendapatan'] = array_filter($balances, fn ($a) => $a['kelompok_akun'] == 4);
         $data['pengeluaran'] = array_filter($balances, fn ($a) => $a['kelompok_akun'] == 5);
         $data2 = [];
+        $data['controller'] = $this->controller;
         $data['data2'] = $data2;
         $data['file_view'] = $this->controller . '/index';
         return view('layout_lte/section', $data);
+    }
+
+    public function delete(): string
+    {
+        $hx_vals = $this->request->getRawInput();
+
+        $id = decrypt_url($hx_vals['id']);
+        if (!$id || !is_numeric($id)) {
+            return view('layout_lte/alert/error.php', ['title' => 'Id tidak ditemukan']);
+        }
+        try {
+            $this->IndexModel->delete($id);
+
+            $jumlah = $this->IndexModel->db->affectedRows();
+            if ($jumlah < 1) {
+                return $this->view_alert_error();
+            }
+        } catch (\Throwable $th) {
+            return th_alert($th, 'Gagal Menghapus Data ' . ucwords($this->title)  . ' !');
+        }
+
+        service('activitylog')->insert(
+            'Delete ' . $this->controller . ' #' . $id,
+            $this->controller . '/' . __FUNCTION__
+        );
+
+        $pesanSukses = 'Data sudah dihapus !';
+
+        return  swall(
+            $title ?? 'Sukses',
+            $text ?? $pesanSukses,
+            $icon ?? 'success',
+            ['position' => 'top-end', 'showConfirmButton' => false, 'timer' => 2000, 'reload' => true]
+        );
     }
 }

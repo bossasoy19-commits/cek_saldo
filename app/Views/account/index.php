@@ -41,21 +41,25 @@
 
                     <!-- List Item Akun Dompet (Looping) -->
                     <div class="d-flex flex-column gap-2">
-                        <?php if ($dompet) : ?>
+                        <?php
+                        if ($dompet) : ?>
                             <!-- Data Looping Dompet -->
-                            <?php foreach ($dompet as $row_d) : ?>
+                            <?php foreach ($dompet as $row_d) :
+                                $nama_akun = $row_d['nama_akun'];
+                                $account_id = $row_d['account_id'];
+                            ?>
                                 <div class="card border-0 shadow-sm rounded-3 p-2.5 bg-white">
-                                    <div class="d-flex justify-content-between align-items-center p-2" title="<?= $row_d['nama_akun'] ?>">
+                                    <div class="d-flex justify-content-between align-items-center p-2" title="<?= $nama_akun ?>">
                                         <div>
                                             <h6 class="fw-semibold text-dark mb-0 fs-7">
                                                 <!-- Tampil di Mobile (Layar kecil): Dipotong maksimal 20 karakter -->
                                                 <span class="d-inline d-md-none">
-                                                    <?= character_limiter($row_d['nama_akun'], 30) ?>
+                                                    <?= character_limiter($nama_akun, 30) ?>
                                                 </span>
 
                                                 <!-- Tampil di Desktop / Tablet (Layar md ke atas): Tampil utuh -->
                                                 <span class="d-none d-md-inline">
-                                                    <?= character_limiter($row_d['nama_akun'], 100) ?>
+                                                    <?= character_limiter($nama_akun, 100) ?>
                                                 </span>
                                             </h6>
                                             <span class="badge bg-secondary bg-opacity-10 text-secondary fs-8 mt-1"><?= $row_d['jenis_wallet'] ?></span>
@@ -65,8 +69,8 @@
                                             <button type="button" class="btn btn-sm btn-light text-info p-1.5 rounded-2" title="Edit" @click="openHtmxModal({ url: '<?= base_url('account/edit/1') ?>', title: 'Edit Akun' })">
                                                 <i class="bi bi-pencil fs-7"></i>
                                             </button>
-                                            <button type="button" class="btn btn-sm btn-light text-danger p-1.5 rounded-2" title="Hapus" @click="confirmAndDeleteAccount(1)">
-                                                <i class="bi bi-trash fs-7"></i>
+                                            <button class="btn btn-sm btn-light text-danger p-1.5 rounded-2 btn_confirm" hx-delete="<?= base_url($controller . '/delete') ?>" data-title="Hapus dompet <?= $nama_akun ?> ?" data-text="Data  yang sudah dihapus tidak dapat dikembalikan." hx-vals='{"id":"<?= encrypt_url($account_id) ?>"}' hx-target="#htmx_target1" hx-swap="innerHTML">
+                                                <i class="bi bi-trash"></i>
                                             </button>
                                         </div>
                                     </div>
