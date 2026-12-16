@@ -41,7 +41,6 @@
                         'name' => 'nama',
                         'label' => 'Nama Lengkap',
                         'value' => $user['nama'] ?? '',
-                        'class_div' => 'col-12',
                         'pesan' => 'Nama lengkap minimal 5 karakter'
                     ], 'required minlength="5" placeholder="Nama anda"');
 
@@ -55,7 +54,6 @@
                         'name' => 'email',
                         'label' => 'Email',
                         'value' => $user['email'] ?? '',
-                        'class_div' => 'col-12',
                         'pesan' => 'Email harus format email dan aktif'
                     ], 'required autocomplete="off" minlength="10" placeholder="email@info.com"');
                     echo f_input([
@@ -63,7 +61,6 @@
                         'name' => 'no_wa',
                         'label' => 'Nomor Whatsapp',
                         'value' => $user['no_wa'] ?? '',
-                        'class_div' => 'col-12',
                         'pesan' => 'Nomor whatsapp Minimal 10 digit, tanpa huruf atau simbol.'
                     ], 'required autocomplete="off" pattern="[0-9]{10,}" minlength="10" placeholder="08123..."');
 
@@ -77,14 +74,12 @@
                         'name' => 'password',
                         'label' => 'Password',
                         'type' => 'password',
-                        'class_div' => 'col-12'
                     ], 'required placeholder="Minimal 6 karakter" minlength="6" autocomplete="new-password" spellcheck="false" autocapitalize="off" autocorrect="off"');
                     // Ulangi Password
                     echo f_input([
                         'name' => 'password_match',
                         'label' => 'Ulangi Password',
                         'type' => 'password',
-                        'class_div' => 'col-12'
                     ], 'required placeholder="Sama dengan password di atas" minlength="6" autocomplete="new-password" spellcheck="false" autocapitalize="off" autocorrect="off"');
 
                     ?>

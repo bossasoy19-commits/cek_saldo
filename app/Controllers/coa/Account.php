@@ -6,6 +6,7 @@ use App\Controllers\BaseController;
 use App\Controllers\BaseCrudController;
 use App\Models\coa\AccountModel;
 use App\Models\room\RoomModel;
+use App\Models\transaction\transactionDetailModel;
 
 class Account extends BaseCrudController
 {
@@ -17,6 +18,7 @@ class Account extends BaseCrudController
     protected $UserModel;
     protected $AccountModel;
     protected $RoomModel;
+    protected $TransactionDetailModel;
 
     public function __construct()
     {
@@ -26,6 +28,7 @@ class Account extends BaseCrudController
         $this->AccountModel = new AccountModel();
         $this->IndexModel = $this->AccountModel;
         $this->RoomModel = new RoomModel();
+        $this->TransactionDetailModel = new transactionDetailModel();
         $this->breadcrumb = [
             ['href' => $this->controller, 'title' => $this->title]
         ];
@@ -46,8 +49,17 @@ class Account extends BaseCrudController
         $data2 = [];
         $data['controller'] = $this->controller;
         $data['data2'] = $data2;
-        $data['file_view'] = $this->controller . '/index';
+        $data['file_view'] = $this->folder_ . '/' . $this->controller . '/index';
         return view('layout_lte/section', $data);
+    }
+
+
+    public function formulir()
+    {
+        $data['title'] = 'Pendaftaran';
+        $data['hx_post'] = 'post';
+        $data['controller'] =  $this->controller;
+        return view($this->folder_ . '/' . $this->controller . '/formulir', $data);
     }
 
     public function delete(): string
@@ -59,6 +71,15 @@ class Account extends BaseCrudController
             return view('layout_lte/alert/error.php', ['title' => 'Id tidak ditemukan']);
         }
         try {
+            // cek dahulu apakah sudah dipakai ditransaksi
+            $room_id = session()->get('room_id');
+            $transaksi = $this->TransactionDetailModel
+                ->select('tbl_transaction_detail.*, t.room_id')
+                ->join('tbl_transaction t', 't.transaction_id = tbl_transaction_detail.transaction_id', 'inner')
+                ->where('account_id', $id)->where('t.room_id', $room_id)->first();
+            if ($transaksi) {
+                return  swall('Ups, dompet ini nggak bisa dihapus ya..', 'soalnya sudah pernah dipakai buat transaksi.', 'warning');
+            }
             $this->IndexModel->delete($id);
 
             $jumlah = $this->IndexModel->db->affectedRows();

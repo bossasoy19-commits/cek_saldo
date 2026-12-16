@@ -42,7 +42,6 @@
                                 'label' => 'No. WhatsApp/Email',
                                 'value' => '',
                                 'class_feedback' => '',
-                                'class_div' => 'col-12'
                             ], 'required placeholder="email atau WhatsApp"');
 
                             // Password
@@ -51,7 +50,6 @@
                                 'label' => 'Password',
                                 'type' => 'password',
                                 'class_feedback' => '',
-                                'class_div' => 'col-12'
                             ], 'required placeholder="password" autocomplete="current-password" spellcheck="false" autocapitalize="off" autocorrect="off"');
 
                             ?>

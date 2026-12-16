@@ -8,7 +8,7 @@ if (!function_exists('f_input')) {
         $type = $opsi['type'] ?? 'text';
         $class = $opsi['class'] ?? 'form-control ';
         $class_feedback = $opsi['class_feedback'] ?? 'invalid-feedback';
-        $class_div = $opsi['class_div'] ?? 'col-md-12';
+        $class_div = $opsi['class_div'] ?? 'col-md-12 mb-2';
         $name = $opsi['name'] ?? '';
         $id = $opsi['id'] ?? $name;
         $id_span = $opsi['id_span'] ?? '';

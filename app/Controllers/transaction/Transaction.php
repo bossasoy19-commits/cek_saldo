@@ -57,13 +57,18 @@ class Transaction extends BaseCrudController
 
         if ($akun) {
             $room_id = session()->get('room_id');
-            $wallets = array_filter($akun, function ($item) {
-                return $item['is_wallet'] == 1; // Ubah ke format array
-            });
-            $wallets = array_values($wallets);
+            // $wallets = array_filter($akun, function ($item) {
+            //     return $item['is_wallet'] == 1; // Ubah ke format array
+            // });
+            // $wallets = array_values($wallets);
+
 
             $dompet = $this->AccountModel->getWalletBalances($room_id);
-
+            if ($dompet) {
+                $wallets = array_filter($dompet, function ($item) {
+                    return $item['is_wallet'] == 1; // Ubah ke format array
+                });
+            }
 
             $akun_pemasukan = array_filter($akun, function ($item) {
                 return $item['kelompok_akun'] == 4 && !empty($item['parent_id']);
@@ -78,7 +83,7 @@ class Transaction extends BaseCrudController
 
         $data['data2'] = $data2;
         $data['type'] = $type;
-        $data['wallets'] = $dompet;
+        $data['wallets'] = $wallets ?? [];
         $data['dompet'] = $dompet;
         $data['akun_pemasukan'] = $akun_pemasukan;
         $data['akun_pengeluaran'] = $akun_pengeluaran;

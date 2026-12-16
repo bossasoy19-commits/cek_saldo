@@ -44,7 +44,7 @@ function option_wallet($wallets): string
             <a href="<?= base_url('home') ?>" class="btn btn-light rounded-circle p-2 shadow-sm border d-flex align-items-center justify-content-center" style="width: 38px; height: 38px;">
                 <i class="bi bi-arrow-left fs-5 text-dark"></i>
             </a>
-            <!-- <h6 class="fw-bold text-dark mb-0" x-text="headerTitle()"></h6> -->
+            <h6 class="fw-bold text-dark mb-0" x-text="headerTitle()"></h6>
         </div>
 
         <!-- Badge Status Tipe -->
@@ -56,7 +56,7 @@ function option_wallet($wallets): string
 
     <!-- MAIN FORM CARD -->
 
-    <div class="card border-0 shadow-sm rounded-4">
+    <div class="card border-0 shadow-sm rounded-4 mb-3 pb-4">
         <div class="card-body p-4">
 
             <?php

@@ -1,4 +1,4 @@
-<div class="container-fluid min-vh-100 pb-5 px-3 bg-body-tertiary">
+<div class="container-fluid min-vh-100 pb-5 px-3 bg-body-tertiary" x-data="account_view()">
 
     <!-- Header Title -->
     <div class="d-flex align-items-center justify-content-between mb-4 pt-2">
@@ -34,7 +34,7 @@
                     <!-- Tombol Tambah Dompet -->
                     <div class="d-flex justify-content-between align-items-center mb-3">
                         <span class="small text-muted fw-bold text-uppercase">Daftar Dompet</span>
-                        <button type="button" class="btn btn-sm btn-primary rounded-pill px-3 d-flex align-items-center gap-1" @click="openHtmxModal({ url: '<?= base_url('account/add_dompet') ?>', title: 'Tambah Dompet Baru' })">
+                        <button type="button" class="btn btn-sm btn-primary rounded-pill px-3 d-flex align-items-center gap-1" @click.stop="openHtmxModal({ url: '<?= base_url('account/formulir') ?>', title: 'Tambah Dompet Baru', mode:'add_dompet' })">
                             <i class="bi bi-plus-lg"></i> Tambah
                         </button>
                     </div>
@@ -69,9 +69,12 @@
                                             <button type="button" class="btn btn-sm btn-light text-info p-1.5 rounded-2" title="Edit" @click="openHtmxModal({ url: '<?= base_url('account/edit/1') ?>', title: 'Edit Akun' })">
                                                 <i class="bi bi-pencil fs-7"></i>
                                             </button>
-                                            <button class="btn btn-sm btn-light text-danger p-1.5 rounded-2 btn_confirm" hx-delete="<?= base_url($controller . '/delete') ?>" data-title="Hapus dompet <?= $nama_akun ?> ?" data-text="Data  yang sudah dihapus tidak dapat dikembalikan." hx-vals='{"id":"<?= encrypt_url($account_id) ?>"}' hx-target="#htmx_target1" hx-swap="innerHTML">
-                                                <i class="bi bi-trash"></i>
-                                            </button>
+                                            <?php if ($row_d['saldo'] >= 0) : ?>
+                                                <button class="btn btn-sm btn-light text-danger p-1.5 rounded-2 btn_confirm" hx-delete="<?= base_url($controller . '/delete') ?>" data-title="Hapus dompet <?= $nama_akun ?> ?" data-text="Data  yang sudah dihapus tidak dapat dikembalikan." hx-vals='{"id":"<?= encrypt_url($account_id) ?>"}' hx-target="#htmx_target1" hx-swap="innerHTML">
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            <?php endif ?>
+
                                         </div>
                                     </div>
                                 </div>
@@ -170,7 +173,7 @@
                     <!-- Tombol Tambah Pengeluaran -->
                     <div class="d-flex justify-content-between align-items-center mb-3">
                         <span class="small text-muted fw-bold text-uppercase">Daftar Pengeluaran</span>
-                        <button type="button" class="btn btn-sm btn-danger rounded-pill px-3 d-flex align-items-center gap-1" @click="openHtmxModal({ url: '<?= base_url('account/add_pengeluaran') ?>', title: 'Tambah Pengeluaran Baru' })">
+                        <button type="button" class="btn btn-link btn-sm btn-danger rounded-pill px-3 d-flex align-items-center gap-1" @click="openHtmxModal({ url: '<?= base_url('account/add_pengeluaran') ?>', title: 'Tambah Pengeluaran Baru' })">
                             <i class="bi bi-plus-lg"></i> Tambah
                         </button>
                     </div>
@@ -217,3 +220,11 @@
     </div>
 
 </div>
+
+<script>
+    function account_view() {
+        return {
+
+        }
+    }
+</script>
