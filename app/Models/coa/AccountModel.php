@@ -13,6 +13,7 @@ class AccountModel extends Model
     protected $useSoftDeletes   = false;
     protected $protectFields    = true;
     protected $allowedFields    = [
+        'account_id',
         'room_id',
         'kode_akun',
         'nama_akun',
@@ -21,21 +22,21 @@ class AccountModel extends Model
         'saldo_normal',
         'is_wallet',
         'jenis_wallet',
-        'created_at ',
-        'created_by ',
-        'updated_at ',
-        'updated_by ',
-        'deleted_at ',
-        'deleted_by ',
+        'created_at',
+        'created_by',
+        'updated_at',
+        'updated_by',
+        'deleted_at',
+        'deleted_by',
     ];
 
     protected bool $allowEmptyInserts = false;
 
     // Dates
-    protected $useTimestamps = false;
+    protected $useTimestamps = true;
     protected $dateFormat    = 'datetime';
-    protected $createdField  = 'update_at';
-    protected $updatedField  = 'update_at';
+    protected $createdField  = 'created_at';
+    protected $updatedField  = 'updated_at';
     protected $deletedField  = 'deleted_at';
 
     // Validation
@@ -71,5 +72,44 @@ class AccountModel extends Model
             ->groupEnd()
             ->groupBy('tbl_account.account_id')
             ->findAll();
+    }
+
+    public function kode_akun(?string $kodeAkun = '1-1000', string $defaultPrefix = '1'): string
+    {
+        $kodeAkun = trim((string) $kodeAkun);
+
+        if ($kodeAkun === '') {
+            return $defaultPrefix . '-1001';
+        }
+
+        if (!str_contains($kodeAkun, '-')) {
+            return $kodeAkun . '-1001';
+        }
+
+        [$prefix, $nomor] = explode('-', $kodeAkun, 2);
+        $prefix = trim($prefix) !== '' ? trim($prefix) : $defaultPrefix;
+
+        if ($nomor === '' || !ctype_digit($nomor)) {
+            return $prefix . '-1001';
+        }
+
+        $nextNomor = str_pad((string) ((int) $nomor + 1), strlen($nomor), '0', STR_PAD_LEFT);
+
+        return $prefix . '-' . $nextNomor;
+    }
+
+    public function saldoAwalAccountId(): string
+    {
+        $room_id = session()->get('room_id');
+        $data = $this->select('tbl_account.account_id')
+            ->where('room_id', $room_id)
+            ->where('kode_akun', '3-9000')
+            ->first();
+
+        if ($data) {
+            return  $account_id = $data['account_id'] ?? '';
+        }
+
+        return '';
     }
 }

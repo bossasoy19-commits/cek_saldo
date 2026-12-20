@@ -335,43 +335,10 @@ class Auth extends BaseController
                 $counter++;
             }
 
-            // STEP 5: JIKA ADA SALDO AWAL, BUAT TRANSAKSI JURNAL UNTUK SALDO AWAL
-            // ============================================================
-            // if ($totalSaldoAwal > 0 && !empty($walletTxDetails)) {
-            //     // 5a. Buat Header Transaksi Saldo Awal
-
-
-            //     $db->table('tbl_transaction')->insert($this->AuthModel->dataTxHeader($roomId, $userId, $now));
-            //     $transactionId = $db->insertID();
-
-            //     // 5b. Susun Detail Debit (Dompet-Dompet) & Kredit (Modal Awal)
-            //     $finalDetails = [];
-
-            //     // Masukkan baris Debit untuk tiap dompet yang ada saldonya
-            //     foreach ($walletTxDetails as $detail) {
-            //         $detail['transaction_id'] = $transactionId;
-            //         $finalDetails[] = $detail;
-            //     }
-
-            //     // Masukkan baris Kredit untuk menyeimbangkan jurnal (Modal Awal)
-            //     $finalDetails[] = [
-            //         'transaction_id' => $transactionId,
-            //         'account_id'     => $saldoAwalAccountId,
-            //         'debet'          => 0,
-            //         'kredit'         => $totalSaldoAwal,
-            //         'keterangan'     => 'Total Kontribusi Saldo Awal',
-            //         'created_at'     => $now,
-            //         'created_by'     => $userId,
-            //     ];
-
-            //     $db->table('tbl_transaction_detail')->insertBatch($finalDetails);
-            // }
 
             // ============================================================
             // STEP 5: SIMPAN TRANSAKSI SALDO AWAL PIUTANG (JIKA DIISI)
             // ============================================================
-
-
 
 
             if (!empty($validPiutangs) && $piutangAccountId) {
@@ -405,16 +372,6 @@ class Auth extends BaseController
                     ];
                 }
 
-                // $piutangTxDetails[] = [
-                //     'transaction_id' => $txPiutangId,
-                //     'account_id'     => $saldoAwalAccountId,
-                //     'debet'          => 0,
-                //     'kredit'         => $totalPiutang,
-                //     'keterangan'     => 'Kontribusi Awal Total Piutang',
-                //     'created_at'     => $now,
-                //     'created_by'     => $userId,
-                // ];
-
                 $db->table('tbl_transaction_detail')->insertBatch($piutangTxDetails);
             }
 
@@ -436,17 +393,6 @@ class Auth extends BaseController
                     $nominal = (float)$h['nominal'];
                     $totalHutang += $nominal;
                 }
-
-                // Penyesuaian ke akun saldo awal (Debit)
-                // $hutangTxDetails[] = [
-                //     'transaction_id' => $txHutangId,
-                //     'account_id'     => $saldoAwalAccountId,
-                //     'debet'          => $totalHutang,
-                //     'kredit'         => 0,
-                //     'keterangan'     => 'Penyesuaian Awal Total Hutang',
-                //     'created_at'     => $now,
-                //     'created_by'     => $userId,
-                // ];
 
                 // Rincian ke akun hutang gabungan (Kredit)
                 foreach ($validHutangs as $h) {
@@ -577,7 +523,7 @@ class Auth extends BaseController
         $message = $this->IndexModel->pesan_wa(['no_wa' => $no_wa, 'email' => $email, 'password' => $password, 'nama' => $nama]);
 
         $kirim = curl_wa([
-            'target'  => '085296071772',
+            'target'  => $no_wa,
             'message' => $message,
         ], 'send');
 

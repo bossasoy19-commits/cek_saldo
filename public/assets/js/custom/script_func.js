@@ -288,3 +288,27 @@ function resetForm(id = "form_datas") {
     input.classList.remove("is-invalid");
   });
 }
+
+function formatRibuan(angka) {
+  if (angka === null || angka === undefined || angka === "") return "";
+  const cleaned = String(angka).replace(/\D/g, "");
+  if (!cleaned) return "";
+  return new Intl.NumberFormat("id-ID").format(Number(cleaned));
+}
+
+function parseRibuan(val) {
+  if (!val) return 0;
+  const cleaned = String(val).replace(/\D/g, "");
+  return cleaned ? Number(cleaned) : 0;
+}
+
+// Auto-format semua input dengan class .ribuan
+$(document).on("input", ".ribuan", function () {
+  const formatted = formatRibuan($(this).val());
+  $(this).val(formatted);
+});
+
+// Format nilai awal (misalnya saat buka modal edit dari DB)
+$(".ribuan").each(function () {
+  $(this).val(formatRibuan($(this).val()));
+});

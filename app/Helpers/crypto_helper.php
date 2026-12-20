@@ -99,9 +99,7 @@ if (!function_exists('format_rupiah_to_number')) {
                 return (float)$normalized;
             }
         }
-
-        // Kalau bukan angka valid, return null (atau false, terserah kamu)
-        return null;
+        return 0;
     }
 }
 if (!function_exists('hapus_62')) {

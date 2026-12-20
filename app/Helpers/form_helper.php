@@ -13,7 +13,7 @@ if (!function_exists('f_input')) {
         $id = $opsi['id'] ?? $name;
         $id_span = $opsi['id_span'] ?? '';
         $bintang_merah = '';
-        if ($required == 'required') {
+        if (preg_match('/\brequired\b/i', (string) $required)) {
             $bintang_merah = ' <span class="text text-danger">*</span>';
         }
         $label = $opsi['label'] ?? ucwords(str_replace('_', ' ', $name));

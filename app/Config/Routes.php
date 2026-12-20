@@ -51,7 +51,8 @@ $routes->group('home', ['filter' => 'auth'], function ($routes) {
 $routes->group('account', ['filter' => 'auth'], function ($routes) {
     $controller = 'coa\account';
     $routes->get('/', $controller . '::index');        // /login
-    $routes->get('formulir', $controller . '::formulir');
+    $routes->get('formulir/(:segment)', $controller . '::formulir/$1');
+    $routes->post('save_akun/(:segment)', $controller . '::save_akun/$1');
     $routes->delete('delete', $controller . '::delete');
 });
 $routes->group('transaction', ['filter' => 'auth'], function ($routes) {

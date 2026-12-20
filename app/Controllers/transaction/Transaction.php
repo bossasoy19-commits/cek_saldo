@@ -90,115 +90,7 @@ class Transaction extends BaseCrudController
         $data['file_view'] = $this->controller . '/form';
         return view('layout_lte/section', $data);
     }
-    public function Xhistory(): string
-    {
-        $data['title'] = $this->title;
-        $data2 = [];
-        $room_id = session()->get('room_id');
-        $formatted_transactions = [];
-        if ($room_id) {
-            $getHistoryByRoom = $this->TransactionModel->getHistoryByRoom($room_id, 1);
-            if ($getHistoryByRoom) {
-                $formatted_transactions = $this->TransactionModel->formatted_transactions($getHistoryByRoom);
-            }
-        }
-        $data['transactions'] = $formatted_transactions;
-        $data['data2'] = $data2;
-        $data['file_view'] = $this->controller . '/history';
-        return view('layout_lte/section', $data);
-    }
 
-    public function Xsave($type = 'pemasukan'): string
-    {
-        $method = strtolower($this->request->getMethod(true));
-        $input_validasi = $this->cek_validasi_save($method, $this->controller);
-        $validasi = $input_validasi['validasi'];
-        $input = $input_validasi['input'];
-        $id = $input_validasi['id']; // sudah decrypt
-
-        if ($validasi) {
-            return alert($validasi);
-        }
-
-        $user_id = session()->get('user_id');
-        $room_id = session()->get('room_id');
-
-        try {
-            $db = \Config\Database::connect();
-            $db->transStart();
-
-            // 1. Tentukan Prefix No Referensi & Deskripsi Berdasarkan Tipe
-            $prefix = 'TRX';
-            if ($type === 'pemasukan') {
-                $prefix = 'INC';
-            } elseif ($type === 'pengeluaran') {
-                $prefix = 'EXP';
-            } elseif ($type === 'transfer') {
-                $prefix = 'TRF';
-            }
-
-            // 2. Simpan Header ke tbl_transaction
-            $this->TransactionModel->save([
-                'room_id'           => $room_id,
-                'no_referensi'      => $prefix . '-' . date('YmdHis'),
-                'tanggal_transaksi' => date('Y-m-d', strtotime($input['tanggal'])),
-                'deskripsi'         => $input['keterangan'] ?? ucfirst($type),
-                'status_transaksi'  => 'POSTED',
-                'created_by'        => $user_id
-            ]);
-            $transactionId = $this->TransactionModel->getInsertID();
-
-            // 3. Logika Detail Berdasarkan Tipe Transaksi
-            if ($type === 'pemasukan') {
-                // A. Pemasukan: Dompet (Debit) & Pendapatan (Kredit)
-                $debitAccountId  = decrypt_url($input['to_wallet_id']);
-                $kreditAccountId = decrypt_url($input['category_id']);
-            } elseif ($type === 'pengeluaran') {
-                // B. Pengeluaran: Beban/Kategori (Debit) & Dompet Asal (Kredit)
-                $debitAccountId  = decrypt_url($input['category_id']);
-                $kreditAccountId = decrypt_url($input['from_wallet_id']);
-            } elseif ($type === 'transfer') {
-                // C. Transfer: Dompet Tujuan (Debit) & Dompet Asal (Kredit)
-                $debitAccountId  = decrypt_url($input['to_wallet_id']);
-                $kreditAccountId = decrypt_url($input['from_wallet_id']);
-            } else {
-                throw new \Exception('Tipe transaksi tidak valid.');
-            }
-
-            // 4. Insert Sisi DEBIT
-            $this->TransactionDetailModel->insert([
-                'transaction_id' => $transactionId,
-                'account_id'     => $debitAccountId,
-                'debet'          => $input['nominal'],
-                'kredit'         => 0,
-                'keterangan'     => $input['keterangan'],
-                'created_at'     => date('Y-m-d H:i:s'),
-                'created_by'     => $user_id
-            ]);
-
-            // 5. Insert Sisi KREDIT
-            $this->TransactionDetailModel->insert([
-                'transaction_id' => $transactionId,
-                'account_id'     => $kreditAccountId,
-                'debet'          => 0,
-                'kredit'         => $input['nominal'],
-                'keterangan'     => $input['keterangan'],
-                'created_at'     => date('Y-m-d H:i:s'),
-                'created_by'     => $user_id
-            ]);
-
-            $db->transComplete();
-            return  swall(
-                $title ?? 'Sukses',
-                $text ?? 'menyimpan transaksi ' . $type,
-                $icon ?? 'success',
-                ['position' => 'top-end', 'showConfirmButton' => false, 'timer' => 2000]
-            ) .
-                '<script>resetForm();</script>';
-        } catch (\Throwable $th) {
-            return th_no_alert($th);
-        }
-    }
 
     public function history(): string
     {
@@ -260,6 +152,7 @@ class Transaction extends BaseCrudController
         }
 
         $user_id = session()->get('user_id');
+
         $room_id = session()->get('room_id');
 
         // Deklarasikan $uploadedFiles di luar try agar bisa diakses di blok catch
@@ -268,6 +161,7 @@ class Transaction extends BaseCrudController
 
         try {
             $db = \Config\Database::connect();
+            $now = date('Y-m-d H:i:s');
             $db->transStart();
 
             // Cek apakah disimpan sebagai transaksi gantung (pending)
@@ -306,7 +200,6 @@ class Transaction extends BaseCrudController
             } elseif ($type === 'transfer') {
                 $prefix = 'TRF';
             }
-
             // 2. Simpan Header ke tbl_transaction
             $savedHeader = $this->TransactionModel->save([
                 'room_id'           => $room_id,
@@ -315,7 +208,7 @@ class Transaction extends BaseCrudController
                 'deskripsi'         => $input['keterangan'] ?? ucfirst($type),
                 'status_transaksi'  => $statusTransaksi, // Dinamis berdasarkan switch
                 'attachment_url'    => $attachmentString,  // Simpan nama file ke database (pastikan kolom ini ada)
-                'created_by'        => $user_id
+                'created_by'        => $user_id,
             ]);
             if (!$savedHeader) {
                 // Lempar error dari model jika gagal menyimpan header

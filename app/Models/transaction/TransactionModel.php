@@ -20,21 +20,21 @@ class transactionModel extends Model
         'deskripsi',
         'status_transaksi',
         'attachment_url',
-        'created_at ',
-        'created_by ',
-        'updated_at ',
-        'updated_by ',
-        'deleted_at ',
-        'deleted_by ',
+        'created_at',
+        'created_by',
+        'updated_at',
+        'updated_by',
+        'deleted_at',
+        'deleted_by',
     ];
 
     protected bool $allowEmptyInserts = false;
 
     // Dates
-    protected $useTimestamps = false;
+    protected $useTimestamps = true;
     protected $dateFormat    = 'datetime';
-    protected $createdField  = 'update_at';
-    protected $updatedField  = 'update_at';
+    protected $createdField  = 'created_at';
+    protected $updatedField  = 'updated_at';
     protected $deletedField  = 'deleted_at';
 
     // Validation

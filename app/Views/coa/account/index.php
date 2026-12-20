@@ -34,7 +34,7 @@
                     <!-- Tombol Tambah Dompet -->
                     <div class="d-flex justify-content-between align-items-center mb-3">
                         <span class="small text-muted fw-bold text-uppercase">Daftar Dompet</span>
-                        <button type="button" class="btn btn-sm btn-primary rounded-pill px-3 d-flex align-items-center gap-1" @click.stop="openHtmxModal({ url: '<?= base_url('account/formulir') ?>', title: 'Tambah Dompet Baru', mode:'add_dompet' })">
+                        <button type="button" class="btn btn-sm btn-primary rounded-pill px-3 d-flex align-items-center gap-1" @click.stop="openHtmxModal({ url: '<?= base_url('account/formulir/1') ?>', title: 'Tambah Dompet Baru', mode:'add_dompet' })">
                             <i class="bi bi-plus-lg"></i> Tambah
                         </button>
                     </div>
@@ -66,10 +66,10 @@
                                             <span class="text-success small fw-semibold ms-1">Rp <?= formatRupiahSmart($row_d['saldo']) ?></span>
                                         </div>
                                         <div class="d-flex align-items-center gap-1">
-                                            <button type="button" class="btn btn-sm btn-light text-info p-1.5 rounded-2" title="Edit" @click="openHtmxModal({ url: '<?= base_url('account/edit/1') ?>', title: 'Edit Akun' })">
+                                            <button type="button" class="btn btn-sm btn-light text-info p-1.5 rounded-2" title="Edit <?= $nama_akun ?>" @click.stop="openHtmxModal({ url: '<?= base_url('account/formulir/1') ?>', title: 'Form Perbaharui Dompet', mode:'edit', id: '<?= encrypt_url($account_id) ?>' })">
                                                 <i class="bi bi-pencil fs-7"></i>
                                             </button>
-                                            <?php if ($row_d['saldo'] >= 0) : ?>
+                                            <?php if ($row_d['saldo'] == 0) : ?>
                                                 <button class="btn btn-sm btn-light text-danger p-1.5 rounded-2 btn_confirm" hx-delete="<?= base_url($controller . '/delete') ?>" data-title="Hapus dompet <?= $nama_akun ?> ?" data-text="Data  yang sudah dihapus tidak dapat dikembalikan." hx-vals='{"id":"<?= encrypt_url($account_id) ?>"}' hx-target="#htmx_target1" hx-swap="innerHTML">
                                                     <i class="bi bi-trash"></i>
                                                 </button>
@@ -108,38 +108,45 @@
                     <!-- Tombol Tambah Pendapatan -->
                     <div class="d-flex justify-content-between align-items-center mb-3">
                         <span class="small text-muted fw-bold text-uppercase">Daftar Pendapatan</span>
-                        <button type="button" class="btn btn-sm btn-success rounded-pill px-3 d-flex align-items-center gap-1" @click="openHtmxModal({ url: '<?= base_url('account/add_pendapatan') ?>', title: 'Tambah Pendapatan Baru' })">
+                        <button type="button" class="btn btn-sm btn-success rounded-pill px-3 d-flex align-items-center gap-1" @click.stop="openHtmxModal({ url: '<?= base_url('account/formulir/4') ?>', title: 'Tambah Akun Pendapatan', mode:'add_akun_pendapatan' })">
                             <i class="bi bi-plus-lg"></i> Tambah
                         </button>
                     </div>
 
                     <!-- List Item Akun Pendapatan (Looping) -->
                     <div class="d-flex flex-column gap-2">
-                        <?php if ($pendapatan) : ?>
+                        <?php if ($pendapatan) :
+                        ?>
+
                             <!-- Data Looping pendapatan -->
-                            <?php foreach ($pendapatan as $row_d) : ?>
+                            <?php foreach ($pendapatan as $row_d) :
+                                $nama_akun = $row_d['nama_akun'];
+                                $account_id = $row_d['account_id'];
+                            ?>
                                 <div class="card border-0 shadow-sm rounded-3 p-2.5 bg-white">
-                                    <div class="d-flex justify-content-between align-items-center p-2" title="<?= $row_d['nama_akun'] ?>">
+                                    <div class="d-flex justify-content-between align-items-center p-2" title="<?= $nama_akun ?>">
                                         <div>
                                             <h6 class="fw-semibold text-dark mb-0 fs-7">
                                                 <!-- Tampil di Mobile (Layar kecil): Dipotong maksimal 20 karakter -->
                                                 <span class="d-inline d-md-none">
-                                                    <?= character_limiter($row_d['nama_akun'], 30) ?>
+                                                    <?= character_limiter($nama_akun, 30) ?>
                                                 </span>
 
                                                 <!-- Tampil di Desktop / Tablet (Layar md ke atas): Tampil utuh -->
                                                 <span class="d-none d-md-inline">
-                                                    <?= character_limiter($row_d['nama_akun'], 100) ?>
+                                                    <?= character_limiter($nama_akun, 100) ?>
                                                 </span>
                                             </h6>
                                         </div>
                                         <div class="d-flex align-items-center gap-1">
-                                            <button type="button" class="btn btn-sm btn-light text-info p-1.5 rounded-2" title="Edit" @click="openHtmxModal({ url: '<?= base_url('account/edit/1') ?>', title: 'Edit Akun' })">
+                                            <button type="button" class="btn btn-sm btn-light text-info p-1.5 rounded-2" title="Edit <?= $nama_akun ?>" @click.stop="openHtmxModal({ url: '<?= base_url('account/formulir/4') ?>', title: 'Form Perbaharui Akun Pendapatan', mode:'edit', id: '<?= encrypt_url($account_id) ?>' })">
                                                 <i class="bi bi-pencil fs-7"></i>
                                             </button>
-                                            <button type="button" class="btn btn-sm btn-light text-danger p-1.5 rounded-2" title="Hapus" @click="confirmAndDeleteAccount(1)">
-                                                <i class="bi bi-trash fs-7"></i>
-                                            </button>
+                                            <?php if ($row_d['saldo'] == 0) : ?>
+                                                <button class="btn btn-sm btn-light text-danger p-1.5 rounded-2 btn_confirm" hx-delete="<?= base_url($controller . '/delete') ?>" data-title="Hapus akun pendapatan" data-text="Yakin mau hapus akun <?= $nama_akun ?> ?" hx-vals='{"id":"<?= encrypt_url($account_id) ?>"}' hx-target="#htmx_target1" hx-swap="innerHTML">
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            <?php endif ?>
                                         </div>
                                     </div>
                                 </div>
@@ -173,7 +180,7 @@
                     <!-- Tombol Tambah Pengeluaran -->
                     <div class="d-flex justify-content-between align-items-center mb-3">
                         <span class="small text-muted fw-bold text-uppercase">Daftar Pengeluaran</span>
-                        <button type="button" class="btn btn-link btn-sm btn-danger rounded-pill px-3 d-flex align-items-center gap-1" @click="openHtmxModal({ url: '<?= base_url('account/add_pengeluaran') ?>', title: 'Tambah Pengeluaran Baru' })">
+                        <button type="button" class="btn btn-sm btn-danger rounded-pill px-3 d-flex align-items-center gap-1" @click.stop="openHtmxModal({ url: '<?= base_url('account/formulir/5') ?>', title: 'Tambah Akun Pengeluaran', mode:'add_akun_pendapatan' })">
                             <i class="bi bi-plus-lg"></i> Tambah
                         </button>
                     </div>
@@ -182,7 +189,10 @@
                     <div class="d-flex flex-column gap-2">
                         <?php if ($pengeluaran) : ?>
                             <!-- Data Looping pengeluaran -->
-                            <?php foreach ($pengeluaran as $row_d) : ?>
+                            <?php foreach ($pengeluaran as $row_d) :
+                                $nama_akun = $row_d['nama_akun'];
+                                $account_id = $row_d['account_id'];
+                            ?>
                                 <div class="card border-0 shadow-sm rounded-3 p-2.5 bg-white">
                                     <div class="d-flex justify-content-between align-items-center p-2" title="<?= $row_d['nama_akun'] ?>">
                                         <div>
@@ -199,11 +209,11 @@
                                             </h6>
                                         </div>
                                         <div class="d-flex align-items-center gap-1">
-                                            <button type="button" class="btn btn-sm btn-light text-info p-1.5 rounded-2" title="Edit" @click="openHtmxModal({ url: '<?= base_url('account/edit/1') ?>', title: 'Edit Akun' })">
+                                            <button type="button" class="btn btn-sm btn-light text-info p-1.5 rounded-2" title="Edit <?= $nama_akun ?>" @click.stop="openHtmxModal({ url: '<?= base_url('account/formulir/5') ?>', title: 'Form Perbaharui Akun Pengeluaran', mode:'edit', id: '<?= encrypt_url($account_id) ?>' })">
                                                 <i class="bi bi-pencil fs-7"></i>
                                             </button>
-                                            <button type="button" class="btn btn-sm btn-light text-danger p-1.5 rounded-2" title="Hapus" @click="confirmAndDeleteAccount(1)">
-                                                <i class="bi bi-trash fs-7"></i>
+                                            <button class="btn btn-sm btn-light text-danger p-1.5 rounded-2 btn_confirm" hx-delete="<?= base_url($controller . '/delete') ?>" data-title="Hapus akun pendapatan" data-text="Yakin mau hapus akun <?= $nama_akun ?> ?" hx-vals='{"id":"<?= encrypt_url($account_id) ?>"}' hx-target="#htmx_target1" hx-swap="innerHTML">
+                                                <i class="bi bi-trash"></i>
                                             </button>
                                         </div>
                                     </div>
