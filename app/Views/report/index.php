@@ -1,3 +1,12 @@
+<?php
+$reportPayload = $report ?? [
+    'period'            => 'this_month',
+    'period_label'      => date('F Y'),
+    'period_options'    => [],
+    'expenseCategories' => [],
+    'incomeCategories'  => [],
+];
+?>
 <style>
     .fs-7 {
         font-size: 0.85rem !important;
@@ -15,7 +24,6 @@
         border-color: rgba(255, 255, 255, 0.15) !important;
     }
 
-    /* Custom Styling Tab Bootstrap agar seperti Pill Button */
     .nav-pills-custom .nav-link {
         color: #6c757d;
         font-weight: 600;
@@ -51,7 +59,7 @@
             </a>
             <h6 class="fw-bold text-dark mb-0">Laporan Keuangan</h6>
         </div>
-        <button class="btn btn-light rounded-circle p-0 shadow-sm border d-flex align-items-center justify-content-center" style="width: 36px; height: 36px;" data-bs-toggle="modal" data-bs-target="#periodModal">
+        <button type="button" class="btn btn-light rounded-circle p-0 shadow-sm border d-flex align-items-center justify-content-center" style="width: 36px; height: 36px;" data-bs-toggle="modal" data-bs-target="#periodModal">
             <i class="bi bi-calendar3 fs-6 text-primary"></i>
         </button>
     </div>
@@ -61,7 +69,7 @@
         <div class="card-body p-3">
             <div class="d-flex justify-content-between align-items-center mb-2">
                 <span class="fs-8 text-white-50 text-uppercase fw-semibold tracking-wider" x-text="periodLabel"></span>
-                <span class="badge bg-white text-primary fs-8 rounded-pill px-2 py-1" x-text="netStatusText"></span>
+                <span class="badge" :class="`bg-${netStatusClass}`" x-text="netStatusText"></span>
             </div>
 
             <div class="mb-3">
@@ -70,7 +78,6 @@
             </div>
 
             <div class="row g-2 pt-2 border-top border-white-10">
-                <!-- Total Pemasukan -->
                 <div class="col-6">
                     <div class="d-flex align-items-center gap-2">
                         <div class="rounded-circle bg-white bg-opacity-20 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 28px; height: 28px;">
@@ -82,7 +89,6 @@
                         </div>
                     </div>
                 </div>
-                <!-- Total Pengeluaran -->
                 <div class="col-6">
                     <div class="d-flex align-items-center gap-2">
                         <div class="rounded-circle bg-white bg-opacity-20 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 28px; height: 28px;">
@@ -98,7 +104,7 @@
         </div>
     </div>
 
-    <!-- TAB NAVIGATOR (BOOTSTRAP NATIVE TAB) -->
+    <!-- TAB NAVIGATOR -->
     <ul class="nav nav-pills nav-pills-custom nav-justified p-1 bg-light rounded-3 border mb-3" id="reportTab" role="tablist">
         <li class="nav-item" role="presentation">
             <button class="nav-link tab-expense active w-100" id="expense-tab" data-bs-toggle="tab" data-bs-target="#expense-tab-pane" type="button" role="tab">
@@ -112,25 +118,8 @@
         </li>
     </ul>
 
-    <!-- DATA DUMMY LAPORAN -->
-    <?php
-    $raw_expenses = $expense_categories ?? [
-        ['category' => 'Makanan & Minuman', 'nominal' => 1250000, 'count' => 14, 'color' => 'bg-danger'],
-        ['category' => 'Belanja Harian', 'nominal' => 850000, 'count' => 5, 'color' => 'bg-warning'],
-        ['category' => 'Transportasi & Bensin', 'nominal' => 350000, 'count' => 8, 'color' => 'bg-info'],
-        ['category' => 'Tagihan & Utilitas', 'nominal' => 250000, 'count' => 2, 'color' => 'bg-primary'],
-        ['category' => 'Lain-lain', 'nominal' => 120000, 'count' => 3, 'color' => 'bg-secondary'],
-    ];
-
-    $raw_incomes = $income_categories ?? [
-        ['category' => 'Gaji & Utama', 'nominal' => 7500000, 'count' => 1, 'color' => 'bg-success'],
-        ['category' => 'Hasil Usaha', 'nominal' => 1500000, 'count' => 3, 'color' => 'bg-teal'],
-        ['category' => 'Bonus / Tunjangan', 'nominal' => 500000, 'count' => 1, 'color' => 'bg-info'],
-    ];
-    ?>
-
-    <!-- TAB CONTENT CONTAINER -->
-    <div class="tab-content" id="reportTabContent">
+    <!-- TAB CONTENT -->
+    <div class="tab-content" id="reportTabContent" :class="loading ? 'opacity-50' : ''">
 
         <!-- TAB 1: PENGELUARAN -->
         <div class="tab-pane fade show active" id="expense-tab-pane" role="tabpanel" tabindex="0">
@@ -140,7 +129,15 @@
                     <span class="fs-8 text-muted" x-text="expenseCategories.length + ' Kategori'"></span>
                 </div>
 
-                <template x-for="item in expenseCategories" :key="'exp-' + item.category">
+                <template x-if="expenseCategories.length === 0">
+                    <div class="card border-0 shadow-sm rounded-3">
+                        <div class="card-body p-4 text-center text-muted fs-7">
+                            Belum ada transaksi pengeluaran di periode ini.
+                        </div>
+                    </div>
+                </template>
+
+                <template x-for="item in expenseCategories" :key="'exp-' + item.account_id">
                     <div class="card border-0 shadow-sm rounded-3">
                         <div class="card-body p-3">
                             <div class="d-flex justify-content-between align-items-center mb-1">
@@ -170,7 +167,15 @@
                     <span class="fs-8 text-muted" x-text="incomeCategories.length + ' Kategori'"></span>
                 </div>
 
-                <template x-for="item in incomeCategories" :key="'inc-' + item.category">
+                <template x-if="incomeCategories.length === 0">
+                    <div class="card border-0 shadow-sm rounded-3">
+                        <div class="card-body p-4 text-center text-muted fs-7">
+                            Belum ada transaksi pemasukan di periode ini.
+                        </div>
+                    </div>
+                </template>
+
+                <template x-for="item in incomeCategories" :key="'inc-' + item.account_id">
                     <div class="card border-0 shadow-sm rounded-3">
                         <div class="card-body p-3">
                             <div class="d-flex justify-content-between align-items-center mb-1">
@@ -204,25 +209,19 @@
                 </div>
                 <div class="modal-body p-3">
                     <div class="list-group list-group-flush border-0">
-                        <button type="button" class="list-group-item list-group-item-action border-0 rounded-3 py-2 fs-7 d-flex justify-content-between align-items-center" :class="selectedPeriod === 'this_month' ? 'bg-primary-subtle text-primary fw-bold' : ''" @click="setPeriod('this_month', 'September 2026')" data-bs-dismiss="modal">
-                            <span>Bulan Ini (September 2026)</span>
-                            <i class="bi bi-check2" x-show="selectedPeriod === 'this_month'"></i>
-                        </button>
-                        <button type="button" class="list-group-item list-group-item-action border-0 rounded-3 py-2 fs-7 d-flex justify-content-between align-items-center" :class="selectedPeriod === 'last_month' ? 'bg-primary-subtle text-primary fw-bold' : ''" @click="setPeriod('last_month', 'Agustus 2026')" data-bs-dismiss="modal">
-                            <span>Bulan Lalu (Agustus 2026)</span>
-                            <i class="bi bi-check2" x-show="selectedPeriod === 'last_month'"></i>
-                        </button>
-                        <button type="button" class="list-group-item list-group-item-action border-0 rounded-3 py-2 fs-7 d-flex justify-content-between align-items-center" :class="selectedPeriod === 'this_year' ? 'bg-primary-subtle text-primary fw-bold' : ''" @click="setPeriod('this_year', 'Tahun 2026')" data-bs-dismiss="modal">
-                            <span>Tahun Ini (2026)</span>
-                            <i class="bi bi-check2" x-show="selectedPeriod === 'this_year'"></i>
-                        </button>
+                        <template x-for="opt in periodOptions" :key="opt.key">
+                            <button type="button" class="list-group-item list-group-item-action border-0 rounded-3 py-2 fs-7 d-flex justify-content-between align-items-center" :class="selectedPeriod === opt.key ? 'bg-primary-subtle text-primary fw-bold' : ''" @click="selectPeriod(opt.key)" data-bs-dismiss="modal">
+                                <span x-text="opt.label"></span>
+                                <i class="bi bi-check2" x-show="selectedPeriod === opt.key"></i>
+                            </button>
+                        </template>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- BOTTOM NAVIGATION BAR (FIXED MOBILE) -->
+    <!-- BOTTOM NAVIGATION BAR -->
     <div class="fixed-bottom bg-white border-top py-2 px-3 shadow-lg">
         <div class="row text-center g-0">
             <div class="col-3">
@@ -256,46 +255,64 @@
 
 <script>
     function financialReport() {
-        return {
-            selectedPeriod: 'this_month',
-            periodLabel: 'September 2026',
+        const initial = <?= json_encode($reportPayload, JSON_UNESCAPED_UNICODE) ?>;
 
-            expenseCategories: <?= json_encode($raw_expenses) ?>,
-            incomeCategories: <?= json_encode($raw_incomes) ?>,
+        return {
+            loading: false,
+            selectedPeriod: initial.period || 'this_month',
+            periodLabel: initial.period_label || '',
+            periodOptions: initial.period_options || [],
+            expenseCategories: initial.expenseCategories || [],
+            incomeCategories: initial.incomeCategories || [],
 
             get totalExpense() {
-                return this.expenseCategories.reduce((sum, item) => sum + Number(item.nominal), 0);
+                return this.expenseCategories.reduce((sum, item) => sum + Number(item.nominal || 0), 0);
             },
-
             get totalIncome() {
-                return this.incomeCategories.reduce((sum, item) => sum + Number(item.nominal), 0);
+                return this.incomeCategories.reduce((sum, item) => sum + Number(item.nominal || 0), 0);
             },
-
             get netCashFlow() {
                 return this.totalIncome - this.totalExpense;
             },
-
             get netStatusText() {
                 return this.netCashFlow >= 0 ? 'Surplus' : 'Defisit';
             },
 
+            get netStatusClass() {
+                return this.netCashFlow >= 0 ? 'success' : 'danger';
+            },
             getPercentage(nominal, total) {
-                if (!total || total === 0) return 0;
+                if (!total || Number(total) === 0) return 0;
                 return ((Number(nominal) / Number(total)) * 100).toFixed(1);
             },
-
-            setPeriod(key, label) {
+            async selectPeriod(key) {
                 this.selectedPeriod = key;
-                this.periodLabel = label;
+                this.loading = true;
+                try {
+                    const res = await fetch(`<?= base_url('report/data') ?>?period=${encodeURIComponent(key)}`, {
+                        headers: {
+                            'X-Requested-With': 'XMLHttpRequest'
+                        }
+                    });
+                    if (!res.ok) throw new Error('Gagal memuat laporan');
+                    const data = await res.json();
+                    this.periodLabel = data.period_label;
+                    this.periodOptions = data.period_options || this.periodOptions;
+                    this.expenseCategories = data.expenseCategories || [];
+                    this.incomeCategories = data.incomeCategories || [];
+                } catch (err) {
+                    console.error(err);
+                } finally {
+                    this.loading = false;
+                }
             },
-
             formatRupiah(number) {
                 return new Intl.NumberFormat('id-ID', {
                     style: 'currency',
                     currency: 'IDR',
                     minimumFractionDigits: 0
-                }).format(number);
+                }).format(Number(number || 0));
             }
-        }
+        };
     }
 </script>

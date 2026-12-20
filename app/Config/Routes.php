@@ -70,6 +70,7 @@ $routes->group('report', ['filter' => 'auth'], function ($routes) {
     $routes->get('/', $controller . '::index');
     $routes->get('pemasukan', $controller . '::pemasukan');
     $routes->get('arus_kas', $controller . '::arus_kas');
+    $routes->get('data', $controller . '::data');
 });
 
 // $routes->group('user', ['filter' => 'auth'], function ($routes) {

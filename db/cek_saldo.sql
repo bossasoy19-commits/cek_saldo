@@ -61,9 +61,42 @@ CREATE TABLE `tbl_account` (
   KEY `tbl_account_parent_id_foreign` (`parent_id`),
   CONSTRAINT `tbl_account_parent_id_foreign` FOREIGN KEY (`parent_id`) REFERENCES `tbl_account` (`account_id`) ON DELETE CASCADE ON UPDATE SET NULL,
   CONSTRAINT `tbl_account_room_id_foreign` FOREIGN KEY (`room_id`) REFERENCES `tbl_room` (`room_id`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=685 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=854 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 /*Data for the table `tbl_account` */
+
+insert  into `tbl_account`(`account_id`,`room_id`,`kode_akun`,`nama_akun`,`parent_id`,`kelompok_akun`,`saldo_normal`,`is_wallet`,`jenis_wallet`,`created_at`,`created_by`,`updated_at`,`updated_by`,`deleted_at`,`deleted_by`) values 
+(816,36,'1-1000','Aset Lancar',NULL,1,'DEBIT',0,NULL,'2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
+(817,36,'2-1000','Kewajiban / Utang',NULL,2,'KREDIT',0,NULL,'2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
+(818,36,'3-1000','Ekuitas / Modal',NULL,3,'KREDIT',0,NULL,'2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
+(819,36,'4-1000','Pendapatan',NULL,4,'KREDIT',0,NULL,'2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
+(820,36,'5-1000','Beban / Pengeluaran',NULL,5,'DEBIT',0,NULL,'2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
+(821,36,'3-9000','Modal / Saldo Awal',818,3,'KREDIT',0,NULL,'2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
+(822,36,'4-1001','Uang Saku / Kiriman',819,4,'KREDIT',0,NULL,'2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
+(823,36,'4-1002','Gaji / Upah Utama',819,4,'KREDIT',0,NULL,'2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
+(824,36,'4-1003','Pendapatan Sampingan / Freelance',819,4,'KREDIT',0,NULL,'2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
+(825,36,'4-1004','Pendapatan Keluarga / Usaha Bersama',819,4,'KREDIT',0,NULL,'2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
+(826,36,'4-1005','Hasil Penjualan / Bisnis Online',819,4,'KREDIT',0,NULL,'2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
+(827,36,'4-1006','Investasi / Dividen / Bunga',819,4,'KREDIT',0,NULL,'2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
+(828,36,'4-1007','Bonus / Insentif / THR',819,4,'KREDIT',0,NULL,'2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
+(829,36,'4-1102','Hadiah',819,4,'KREDIT',0,NULL,'2026-12-20 09:41:02',57,'2026-12-20 14:03:35',57,NULL,NULL),
+(830,36,'4-1101','Pendapatan Lain-lain',819,4,'KREDIT',0,NULL,'2026-12-20 09:41:02',57,'2026-12-20 14:03:21',57,NULL,NULL),
+(831,36,'5-1102','Makan & Minum',820,5,'DEBIT',0,NULL,'2026-12-20 09:41:02',57,'2026-12-20 14:06:26',57,NULL,NULL),
+(832,36,'5-1002','Transportasi & Bensin',820,5,'DEBIT',0,NULL,'2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
+(833,36,'5-1003','Belanja Bulanan / Rumah Tangga',820,5,'DEBIT',0,NULL,'2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
+(834,36,'4-1103','Pulsa, Paket Data & Internet232',819,4,'KREDIT',0,NULL,'2026-12-20 09:41:02',57,'2026-12-20 14:05:08',57,NULL,NULL),
+(835,36,'5-1005','Kost / Tempat Tinggal & Utilitas',820,5,'DEBIT',0,NULL,'2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
+(836,36,'5-1006','Pendidikan / Kuliah',820,5,'DEBIT',0,NULL,'2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
+(837,36,'5-1007','Hiburan & Gaya Hidup',820,5,'DEBIT',0,NULL,'2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
+(838,36,'5-1008','Cicilan / Utang & Paylater',820,5,'DEBIT',0,NULL,'2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
+(839,36,'5-1009','Kesehatan & Obat-obatan',820,5,'DEBIT',0,NULL,'2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
+(841,36,'5-1100','Beban Lain-lain435',820,5,'DEBIT',0,NULL,'2026-12-20 09:41:02',57,'2026-12-20 14:05:38',57,NULL,NULL),
+(842,36,'1-2001','Piutang',816,1,'DEBIT',0,NULL,'2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
+(843,36,'2-1001','Hutang',817,2,'KREDIT',0,NULL,'2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
+(844,36,'1-1006','Tunai',816,1,'DEBIT',1,'CASH','2026-12-20 09:41:02',57,'2026-12-20 14:01:06',57,NULL,NULL),
+(845,36,'1-1002','BRI',816,1,'DEBIT',1,'BANK','2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
+(846,36,'1-1003','OVO',816,1,'DEBIT',1,'EWALLET','2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
+(853,36,'1-1009','Shopee',816,1,'DEBIT',1,'EWALLET','2026-12-20 13:53:10',57,'2026-12-20 14:18:28',57,NULL,NULL);
 
 /*Table structure for table `tbl_account_snapshot` */
 
@@ -99,7 +132,7 @@ CREATE TABLE `tbl_log` (
   `user_agent` text DEFAULT NULL,
   `created_at` datetime DEFAULT current_timestamp(),
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=327 DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=353 DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 /*Data for the table `tbl_log` */
 
@@ -165,7 +198,33 @@ insert  into `tbl_log`(`id`,`user_id`,`aktivitas`,`modul`,`ip_address`,`user_age
 (323,56,'Login Berhasil, username :085296071772','auth/proccess','::1','Mozilla/5.0 (Linux; Android 14; SM-A556B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Mobile Safari/537.36','2026-11-15 09:24:31'),
 (324,56,'logout nama:Jhoni Bambang Sutejo','auth/logout','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36','2026-11-15 09:31:56'),
 (325,NULL,'Register Jhoni Bambang Sutejo / 085296071772 / jhonibambangsutejo@gmail.com- berhasil','auth/save','::1','Mozilla/5.0 (Linux; Android 14; SM-A556B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Mobile Safari/537.36','2026-11-15 09:51:00'),
-(326,57,'Login Berhasil, username :085296071772','auth/proccess','::1','Mozilla/5.0 (Linux; Android 14; SM-A556B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Mobile Safari/537.36','2026-11-15 09:52:44');
+(326,57,'Login Berhasil, username :085296071772','auth/proccess','::1','Mozilla/5.0 (Linux; Android 14; SM-A556B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Mobile Safari/537.36','2026-11-15 09:52:44'),
+(327,57,'Login Berhasil, username :085296071772','auth/proccess','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36','2026-11-15 18:28:21'),
+(328,57,'Delete account #744','account/delete','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36','2026-11-15 18:50:00'),
+(329,57,'Delete account #746','account/delete','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36','2026-11-15 18:53:43'),
+(330,57,'Login Berhasil, username :085296071772','auth/proccess','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36','2026-12-16 19:25:39'),
+(331,57,'Delete account #777','account/delete','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36','2026-12-16 20:30:09'),
+(332,57,'Delete account #776','account/delete','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36','2026-12-16 20:30:17'),
+(333,57,'logout nama:Jhoni Bambang Sutejo','auth/logout','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36','2026-12-16 22:19:49'),
+(334,57,'Login Berhasil, username :085296071772','auth/proccess','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36','2026-12-16 22:25:47'),
+(335,57,'Delete account #808','account/delete','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36','2026-12-16 23:41:03'),
+(336,57,'Delete account #809','account/delete','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36','2026-12-16 23:58:12'),
+(337,57,'Login Berhasil, username :085296071772','auth/proccess','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36','2026-12-17 00:00:57'),
+(338,57,'Login Berhasil, username :085296071772','auth/proccess','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36','2026-12-19 14:45:05'),
+(339,57,'Delete account #790','account/delete','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36','2026-12-19 15:31:07'),
+(340,57,'Delete account #792','account/delete','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36','2026-12-19 15:31:16'),
+(341,57,'Delete account #803','account/delete','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36','2026-12-19 15:39:24'),
+(342,57,'Delete account #802','account/delete','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36','2026-12-19 15:39:35'),
+(343,57,'Delete account #801','account/delete','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36','2026-12-19 15:40:00'),
+(344,57,'Delete account #800','account/delete','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36','2026-12-19 15:40:08'),
+(345,57,'Delete account #799','account/delete','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36','2026-12-19 15:40:23'),
+(346,57,'Login Berhasil, username :085296071772','auth/proccess','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36','2026-12-19 23:48:47'),
+(347,57,'Login Berhasil, username :085296071772','auth/proccess','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-20 09:36:27'),
+(348,57,'Delete account #848','account/delete','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-20 11:50:00'),
+(349,57,'Delete account #849','account/delete','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-20 12:00:41'),
+(350,57,'Delete account #840','account/delete','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-20 12:18:09'),
+(351,57,'Delete account #850','account/delete','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-20 13:49:14'),
+(352,57,'Delete account #852','account/delete','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-20 13:52:58');
 
 /*Table structure for table `tbl_package` */
 
@@ -245,9 +304,12 @@ CREATE TABLE `tbl_room` (
   PRIMARY KEY (`room_id`),
   KEY `tbl_room_owner_user_id_foreign` (`owner_user_id`),
   CONSTRAINT `tbl_room_owner_user_id_foreign` FOREIGN KEY (`owner_user_id`) REFERENCES `tbl_users` (`user_id`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=32 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=37 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 /*Data for the table `tbl_room` */
+
+insert  into `tbl_room`(`room_id`,`nama_room`,`jenis_room`,`owner_user_id`,`status_room`,`created_at`,`created_by`,`updated_at`,`updated_by`,`deleted_at`,`deleted_by`) values 
+(36,'Keuangan Pribadi',1,57,1,'2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL);
 
 /*Table structure for table `tbl_room_member` */
 
@@ -267,9 +329,12 @@ CREATE TABLE `tbl_room_member` (
   KEY `tbl_room_member_user_id_foreign` (`user_id`),
   CONSTRAINT `tbl_room_member_room_id_foreign` FOREIGN KEY (`room_id`) REFERENCES `tbl_room` (`room_id`) ON DELETE CASCADE ON UPDATE CASCADE,
   CONSTRAINT `tbl_room_member_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `tbl_users` (`user_id`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=32 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=37 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 /*Data for the table `tbl_room_member` */
+
+insert  into `tbl_room_member`(`room_member_id`,`room_id`,`user_id`,`role`,`status_akses`,`joined_at`,`created_at`,`created_by`) values 
+(36,36,57,'OWNER',1,'2026-12-20 09:41:02','2026-12-20 09:41:02',57);
 
 /*Table structure for table `tbl_room_member_permission` */
 
@@ -308,17 +373,27 @@ CREATE TABLE `tbl_transaction` (
   `status_transaksi` enum('PENDING','POSTED') NOT NULL DEFAULT 'POSTED',
   `attachment_url` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`attachment_url`)),
   `created_at` datetime DEFAULT NULL,
-  `created_by` bigint(20) unsigned DEFAULT NULL,
+  `created_by` bigint(20) unsigned NOT NULL,
   `updated_at` datetime DEFAULT NULL,
-  `updated_by` bigint(20) unsigned DEFAULT NULL,
+  `updated_by` bigint(20) unsigned NOT NULL,
   `deleted_at` datetime DEFAULT NULL,
   `deleted_by` bigint(20) unsigned DEFAULT NULL,
   PRIMARY KEY (`transaction_id`),
   KEY `room_id_tanggal_transaksi` (`room_id`,`tanggal_transaksi`),
   CONSTRAINT `tbl_transaction_room_id_foreign` FOREIGN KEY (`room_id`) REFERENCES `tbl_room` (`room_id`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=118 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=153 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 /*Data for the table `tbl_transaction` */
+
+insert  into `tbl_transaction`(`transaction_id`,`room_id`,`no_referensi`,`tanggal_transaksi`,`deskripsi`,`status_transaksi`,`attachment_url`,`created_at`,`created_by`,`updated_at`,`updated_by`,`deleted_at`,`deleted_by`) values 
+(140,36,'INIT-20261220094102','2026-12-20','Pencatatan Saldo Awal Dompet','POSTED',NULL,'2026-12-20 09:41:02',57,NULL,0,NULL,NULL),
+(141,36,'INIT-20261220094102','2026-12-20','Pencatatan Saldo Awal Dompet','POSTED',NULL,'2026-12-20 09:41:02',57,NULL,0,NULL,NULL),
+(143,36,'INIT-20261220094102','2026-12-20','Pencatatan Awal Piutang','POSTED',NULL,'2026-12-20 09:41:02',57,NULL,0,NULL,NULL),
+(144,36,'INIT-20261220094102','2026-12-20','Pencatatan Awal Hutang','POSTED',NULL,'2026-12-20 09:41:02',57,NULL,0,NULL,NULL),
+(149,36,'INC-20261220120630','2026-12-20','dari mama','POSTED',NULL,'2026-12-20 12:06:30',57,'2026-12-20 12:06:30',0,NULL,NULL),
+(150,36,'INC-20261220121114','2026-12-20','','POSTED','[\"uploads\\/transactions\\/57\\/36\\/1797743474_be1e5bd25787cc32a194.jpeg\"]','2026-12-20 12:11:14',57,'2026-12-20 12:11:14',0,NULL,NULL),
+(151,36,'TRF-20261220121602','2026-12-20','','POSTED',NULL,'2026-12-20 12:16:02',57,'2026-12-20 12:16:02',0,NULL,NULL),
+(152,36,'INIT-20261220134932','2026-12-20','Pencatatan Saldo Awal shopee pay','POSTED',NULL,'2026-12-20 13:49:32',57,NULL,0,NULL,NULL);
 
 /*Table structure for table `tbl_transaction_detail` */
 
@@ -342,9 +417,27 @@ CREATE TABLE `tbl_transaction_detail` (
   KEY `tbl_transaction_detail_account_id_foreign` (`account_id`),
   CONSTRAINT `tbl_transaction_detail_account_id_foreign` FOREIGN KEY (`account_id`) REFERENCES `tbl_account` (`account_id`) ON DELETE CASCADE,
   CONSTRAINT `tbl_transaction_detail_transaction_id_foreign` FOREIGN KEY (`transaction_id`) REFERENCES `tbl_transaction` (`transaction_id`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=272 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=340 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 /*Data for the table `tbl_transaction_detail` */
+
+insert  into `tbl_transaction_detail`(`transaction_detail_id`,`transaction_id`,`account_id`,`debet`,`kredit`,`keterangan`,`created_at`,`created_by`,`updated_at`,`updated_by`,`deleted_at`,`deleted_by`) values 
+(312,140,844,1000.00,0.00,'Saldo Awal Tunai','2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
+(313,140,821,0.00,1000.00,'Kontribusi Saldo Awal Tunai','2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
+(314,141,845,2000.00,0.00,'Saldo Awal BRI','2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
+(315,141,821,0.00,2000.00,'Kontribusi Saldo Awal BRI','2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
+(318,143,842,500.00,0.00,'Awal Piutang dari: budi','2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
+(319,143,821,0.00,500.00,'Awal Piutang dari: budi','2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
+(320,143,842,100.00,0.00,'Awal Piutang dari: feri','2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
+(321,143,821,0.00,100.00,'Awal Piutang dari: feri','2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
+(322,144,843,0.00,200.00,'Saldo Awal Hutang kepada: riri','2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
+(323,144,821,200.00,0.00,'Saldo Awal Hutang kepada: riri','2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
+(332,149,844,5000.00,0.00,'dari mama','2026-12-20 12:06:30',57,'2026-12-20 12:06:30',NULL,NULL,NULL),
+(333,149,822,0.00,5000.00,'dari mama','2026-12-20 12:06:30',57,'2026-12-20 12:06:30',NULL,NULL,NULL),
+(334,150,844,500.00,0.00,'','2026-12-20 12:11:14',57,'2026-12-20 12:11:14',NULL,NULL,NULL),
+(335,150,823,0.00,500.00,'','2026-12-20 12:11:14',57,'2026-12-20 12:11:14',NULL,NULL,NULL),
+(336,151,845,1500.00,0.00,'','2026-12-20 12:16:02',57,'2026-12-20 12:16:02',NULL,NULL,NULL),
+(337,151,844,0.00,1500.00,'','2026-12-20 12:16:02',57,'2026-12-20 12:16:02',NULL,NULL,NULL);
 
 /*Table structure for table `tbl_user_subscription` */
 
