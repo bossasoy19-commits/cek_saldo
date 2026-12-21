@@ -153,6 +153,7 @@ class Account extends BaseCrudController
         $data_akun = $this->AccountModel
             ->where('parent_id IS NOT NULL', null, false) // atau ->isNotNull('parent_id')
             ->where($data_where)
+            ->whereNotIn('kode_akun', [$kelompok_akun . '-1099'])
             ->orderBy('kode_akun', 'desc')
             ->first();
         $data_kode_akun = $data_akun['kode_akun'] ?? '';
@@ -203,7 +204,7 @@ class Account extends BaseCrudController
             'parent_id' => $parent_id ?? null,
             'kelompok_akun' => $kelompok_akun,
             'saldo_normal' => $saldo_normal,
-            'is_wallet' => (int)$kelompok_akun == 1 ? '1' : null,
+            'is_wallet' => (int)$kelompok_akun == 1 ? '1' : 0,
             'jenis_wallet' => $input['jenis_dompet'] ?? null
         ];
 
