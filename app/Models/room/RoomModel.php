@@ -10,7 +10,7 @@ class RoomModel extends Model
     protected $primaryKey       = 'room_id';
     protected $useAutoIncrement = true;
     protected $returnType       = 'array';
-    protected $useSoftDeletes   = false;
+    protected $useSoftDeletes   = true;
     protected $protectFields    = true;
     protected $allowedFields    = [
         'room_id',
@@ -18,12 +18,12 @@ class RoomModel extends Model
         'jenis_room',
         'owner_user_id',
         'status_room',
-        'created_at ',
-        'created_by ',
-        'updated_at ',
-        'updated_by ',
-        'deleted_at ',
-        'deleted_by ',
+        'created_at',
+        'created_by',
+        'updated_at',
+        'updated_by',
+        'deleted_at',
+        'deleted_by',
     ];
 
     protected bool $allowEmptyInserts = false;
@@ -52,7 +52,7 @@ class RoomModel extends Model
     protected $beforeDelete   = [];
     protected $afterDelete    = [];
 
-    public function room(int $userId): array
+    private function base_room_query(int $userId)
     {
         return $this
             ->select([
@@ -70,13 +70,29 @@ class RoomModel extends Model
             ->where('tbl_room.owner_user_id', $userId)
             ->orWhere('rm.user_id', $userId)
             ->groupEnd()
-            ->groupBy('tbl_room.room_id')
+            ->groupBy('tbl_room.room_id');
+    }
+
+    public function room(int $userId): array
+    {
+        return $this->base_room_query($userId)
             ->orderBy('tbl_room.nama_room', 'ASC')
+            ->findAll();
+    }
+
+    public function room_deleted(int $userId): array
+    {
+        return $this->base_room_query($userId)
+            ->onlyDeleted()
+            ->orderBy('tbl_room.deleted_at', 'DESC')
             ->findAll();
     }
 
     public function set_session_room(array $room_terpilih)
     {
+        if (empty($room_terpilih)) {
+            return;
+        }
         $room_terpilih_id = $room_terpilih['room_id'];
         session()->set('room_id', $room_terpilih_id);
         session()->set('nama_room',  $room_terpilih['nama_room']);

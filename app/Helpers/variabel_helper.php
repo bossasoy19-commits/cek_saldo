@@ -342,3 +342,59 @@ if (!function_exists('format_huruf')) {
         };
     }
 }
+
+
+if (!function_exists('sisa_hari')) {
+    /**
+     * Menghitung sisa hari dari (deleted_at + $retentionDays) terhadap waktu sekarang.
+     *
+     * @return array{
+     *   expires_at: ?DateTimeImmutable,
+     *   expires_formatted: string,
+     *   days_remaining: int,
+     *   is_expired: bool,
+     *   label: string
+     * }
+     */
+    function sisa_hari(?string $deletedAt, int $retentionDays = 60, string $timezone = 'Asia/Jakarta'): array
+    {
+        $retentionDays = max(0, $retentionDays);
+        $tz = new DateTimeZone($timezone);
+
+        if (empty($deletedAt)) {
+            return [
+                'expires_at'        => null,
+                'expires_formatted' => '-',
+                'days_remaining'    => $retentionDays,
+                'is_expired'        => false,
+                'label'             => 'Belum dihapus',
+            ];
+        }
+
+        $deletedDt = new DateTimeImmutable($deletedAt, $tz);
+        $expiresDt = $deletedDt->modify('+' . $retentionDays . ' days');
+        $nowDt     = new DateTimeImmutable('now', $tz);
+
+        $diffSeconds = $expiresDt->getTimestamp() - $nowDt->getTimestamp();
+        $isExpired   = $diffSeconds <= 0;
+
+        // Pembulatan ke atas untuk hari tersisa agar tidak 0 saat masih ada sisa jam
+        $daysRemaining = $isExpired ? 0 : (int) ceil($diffSeconds / 86400);
+
+        if ($isExpired) {
+            $label = 'Siap dihapus permanen';
+        } elseif ($daysRemaining === 1) {
+            $label = 'Sisa 1 hari lagi';
+        } else {
+            $label = 'Sisa ' . $daysRemaining . ' hari lagi';
+        }
+
+        return [
+            'expires_at'        => $expiresDt,
+            'expires_formatted' => $expiresDt->format('d M Y H:i'),
+            'days_remaining'    => $daysRemaining,
+            'is_expired'        => $isExpired,
+            'label'             => $label,
+        ];
+    }
+}

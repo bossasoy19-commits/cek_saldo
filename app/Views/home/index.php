@@ -230,9 +230,31 @@ $nama = $user['nama'] ?? '';
                     <p class="mb-2 text-secondary">
                         Biar pencatatannya beres, yuk tentukan saldo awal atau rekening utamanya sebentar. Habis itu langsung siap dipakai!
                     </p>
-                    <a href="<?= base_url('setup') ?>" class="btn btn-warning btn-sm fw-semibold text-dark rounded-2">
-                        <i class="bi bi-gear-fill me-1"></i> Mulai Setup Sederhana
-                    </a>
+                    <div class="row g-2 g-sm-3 mt-1">
+                        <div class="col-12 col-sm-6">
+                            <a href="<?= base_url('setup') ?>" class="btn btn-primary w-100 rounded-3 p-3 text-start d-flex align-items-center gap-3 shadow-sm border-0">
+                                <div class="d-flex align-items-center justify-content-center rounded-3 bg-white bg-opacity-25 flex-shrink-0" style="width: 42px; height: 42px;">
+                                    <i class="bi bi-magic fs-5 text-white"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <div class="fw-bold text-white lh-sm">Mulai Setup Sederhana</div>
+                                    <small class="text-white-50 d-block text-truncate">Buat ruang kas baru langkah demi langkah</small>
+                                </div>
+                            </a>
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                            <a href="<?= base_url('room') ?>" class="btn btn-outline-primary w-100 rounded-3 p-3 text-start d-flex align-items-center gap-3 bg-white shadow-sm">
+                                <div class="d-flex align-items-center justify-content-center rounded-3 bg-primary-subtle flex-shrink-0" style="width: 42px; height: 42px;">
+                                    <i class="bi bi-door-open fs-5 text-primary"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <div class="fw-bold text-dark lh-sm">Lihat Room Sebelumnya</div>
+                                    <small class="text-muted d-block text-truncate">Pilih atau kelola ruang kas yang ada</small>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </div>
             <!-- <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button> -->

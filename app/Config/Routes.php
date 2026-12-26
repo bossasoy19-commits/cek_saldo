@@ -80,6 +80,9 @@ $routes->group('report', ['filter' => 'auth'], function ($routes) {
 $routes->group('room', ['filter' => 'auth'], function ($routes) {
     $controller = 'room\room';
     rout($routes, $controller);
+    $routes->get('recycle_bin', $controller . '::recycle_bin');
+    $routes->delete('hapus_selamanya', $controller . '::hapus_selamanya');
+    $routes->delete('restore', $controller . '::restore');
 });
 
 // $routes->group('user', ['filter' => 'auth'], function ($routes) {
