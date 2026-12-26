@@ -28,7 +28,7 @@
         <!--begin::End Navbar Links-->
         <ul class="navbar-nav ms-auto">
             <!--begin::Messages Dropdown Menu-->
-            <li class="nav-item dropdown">
+            <li class="nav-item dropdown d-none">
                 <a class="nav-link" data-bs-toggle="dropdown" href="#" aria-label="Messages: 3 unread">
                     <i class="bi bi-chat-text"></i>
                     <span class="navbar-badge badge text-bg-danger">3</span>
@@ -104,7 +104,7 @@
             <!--end::Messages Dropdown Menu-->
 
             <!--begin::Notifications Dropdown Menu-->
-            <li class="nav-item dropdown">
+            <li class="nav-item dropdown d-none">
                 <a class="nav-link" data-bs-toggle="dropdown" href="#" aria-label="Notifications: 15 unread">
                     <i class="bi bi-bell-fill"></i>
                     <span class="navbar-badge badge text-bg-warning">15</span>
@@ -173,20 +173,24 @@
                 </ul>
             </li>
             <!--end::Color Mode Toggle-->
-
+            <?php
+            $nama = esc(mb_convert_case((session()->get('nama') ?? ''), MB_CASE_TITLE, 'UTF-8'));
+            $member_role = esc(mb_convert_case((session()->get('member_role') ?? ''), MB_CASE_TITLE, 'UTF-8'));
+            $joined_at = session()->get('joined_at') ?? '';
+            ?>
             <!--begin::User Menu Dropdown-->
             <li class="nav-item dropdown user-menu">
                 <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
-                    <img src="<?= base_url('admin_lte/') ?>assets/img/user2-160x160.jpg" class="user-image rounded-circle shadow" alt="Alexander Pierce" />
-                    <span class="d-none d-md-inline">Alexander Pierce</span>
+                    <img src="<?= base_url('admin_lte/') ?>assets/img/user2-160x160.jpg" class="user-image rounded-circle shadow" alt="<?= $nama ?>" />
+                    <span class="d-none d-md-inline"><?= word_limiter($nama, 1, '')  ?></span>
                 </a>
                 <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
                     <!--begin::User Image-->
                     <li class="user-header text-bg-primary">
-                        <img src="<?= base_url('admin_lte/') ?>assets/img/user2-160x160.jpg" class="rounded-circle shadow" alt="Alexander Pierce" />
+                        <img src="<?= base_url('admin_lte/') ?>assets/img/user2-160x160.jpg" class="rounded-circle shadow" alt="<?= $nama ?>" />
                         <p>
-                            Alexander Pierce - Web Developer
-                            <small>Member since Nov. 2023</small>
+                            <?= $nama ?> - <?= $member_role ?>
+                            <small>Member sejak, <?= tanggal_indo($joined_at, 'month_year')  ?></small>
                         </p>
                     </li>
                     <!--end::User Image-->
@@ -194,14 +198,9 @@
                     <li class="user-body">
                         <!--begin::Row-->
                         <div class="row">
+
                             <div class="col-4 text-center">
-                                <a href="#">Followers</a>
-                            </div>
-                            <div class="col-4 text-center">
-                                <a href="#">Sales</a>
-                            </div>
-                            <div class="col-4 text-center">
-                                <a href="#">Friends</a>
+                                <a href="#">Member</a>
                             </div>
                         </div>
                         <!--end::Row-->
@@ -210,7 +209,7 @@
                     <!--begin::Menu Footer-->
                     <li class="user-footer">
                         <a href="#" class="btn btn-outline-secondary">Profile</a>
-                        <a href="#" class="btn btn-outline-danger float-end">Sign out</a>
+                        <a href="<?= base_url('logout') ?>" class="btn btn-outline-danger float-end">Keluar</a>
                     </li>
                     <!--end::Menu Footer-->
                 </ul>

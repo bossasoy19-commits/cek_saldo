@@ -66,7 +66,7 @@ if ($dompet) {
         return str_starts_with($row['kode_akun'], '1-20');
     }));
 }
-
+$nama = $user['nama'] ?? '';
 ?>
 
 <div class="container-fluid min-vh-100 pb-5 px-3 bg-body-tertiary">
@@ -75,14 +75,15 @@ if ($dompet) {
     <div class="d-flex align-items-center justify-content-between py-3">
         <div class="d-flex align-items-center gap-2">
             <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 42px; height: 42px;">
-                <?= strtoupper(substr($user['nama'] ?? 'Guest', 0, 1)) ?>
+                <?= esc(inisial_string($nama, 4)) ?>
             </div>
             <div>
                 <span class="text-muted small d-block mb-0">Halo,</span>
-                <h6 class="fw-bold text-dark mb-0"><?= $user['nama'] ?? 'Andi' ?> 👋</h6>
+                <h6 class="fw-bold text-dark mb-0"><?= esc(word_limiter($nama ?? 'NO NAME', 1, '')) ?> 👋</h6>
             </div>
         </div>
 
+        <?= view('home/partials/menu_ganti_room') ?>
     </div>
 
     <!-- BANNER KHUSUS GUEST (Jika status_akun == 0) -->
@@ -154,7 +155,8 @@ if ($dompet) {
 
 
 
-    <?php if ($room) : ?>
+    <?php
+    if ($room) : ?>
         <!-- QUICK ACTION BUTTONS: TRANSAKSI -->
         <div class="row g-2 mb-4">
             <div class="col-4">
@@ -176,6 +178,9 @@ if ($dompet) {
                 </a>
             </div>
         </div>
+
+        <?= view('home/partials/flash_data'); ?>
+
         <!-- Bagian Kontainer Menu Tambahan (Contoh ditaruh di sebelah tulisan "Saldo per Dompet" atau di area atas) -->
         <div x-data="{ openMenu: false }" class="position-relative">
 
@@ -184,76 +189,12 @@ if ($dompet) {
                 <h6 class="fw-bold text-dark m-0">Saldo per Dompet</h6>
 
                 <!-- Tombol Trigger -->
-                <button @click="openMenu = !openMenu" class="btn btn-sm btn-light text-primary fw-semibold px-2 py-1 rounded-pill shadow-sm d-flex align-items-center gap-1">
-                    <span>Menu Lainnya</span>
-                    <i class="bi" :class="openMenu ? 'bi-chevron-up' : 'bi-chevron-down'"></i>
-                </button>
+                <?= view('home/partials/btn_navigasi_cepat'); ?>
             </div>
 
-            <!-- Kotak Menu Kecil (Awalnya disembunyikan pakai x-show & x-transition) -->
-            <div x-show="openMenu" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 transform scale-95" x-transition:enter-end="opacity-100 transform scale-100" x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 transform scale-100" x-transition:leave-end="opacity-0 transform scale-95" class="card border-0 shadow-lg rounded-4 p-3 mb-3 bg-white position-absolute w-100 z-3" style="display: none;"> <!-- display: none mencegah kedip sebelum alpine load -->
-
-                <div class="text-muted small fw-bold text-uppercase mb-2 px-1" style="font-size: 0.7rem;">Menu Navigasi Cepat</div>
-
-                <!-- Grid Menu Kecil (Icon + Teks) -->
-                <div class="row g-2">
-
-                    <!-- 1. Kelola Akun -->
-                    <div class="col-4">
-                        <a href="<?= base_url('account') ?>" class="text-decoration-none text-dark d-flex flex-column align-items-center justify-content-center p-2 rounded-3 bg-body-tertiary hover-bg-light h-100">
-                            <div class="text-primary fs-5 mb-1"><i class="bi bi-wallet2"></i></div>
-                            <span class="text-center fw-medium" style="font-size: 0.75rem;">Kelola Dompet & Kategori</span>
-                        </a>
-                    </div>
-
-                    <!-- 2. Riwayat / History Transaksi -->
-                    <div class="col-4">
-                        <a href="<?= base_url('history') ?>" class="text-decoration-none text-dark d-flex flex-column align-items-center justify-content-center p-2 rounded-3 bg-body-tertiary hover-bg-light h-100">
-                            <div class="text-success fs-5 mb-1"><i class="bi bi-clock-history"></i></div>
-                            <span class="text-center fw-medium" style="font-size: 0.75rem;">Riwayat</span>
-                        </a>
-                    </div>
-
-                    <!-- 3. Laporan Keuangan -->
-                    <div class="col-4">
-                        <a href="<?= base_url('report') ?>" class="text-decoration-none text-dark d-flex flex-column align-items-center justify-content-center p-2 rounded-3 bg-body-tertiary hover-bg-light h-100">
-                            <div class="text-info fs-5 mb-1"><i class="bi bi-file-earmark-bar-graph"></i></div>
-                            <span class="text-center fw-medium" style="font-size: 0.75rem;">Laporan</span>
-                        </a>
-                    </div>
-
-                    <!-- 4. Anggaran / Budgeting -->
-                    <div class="col-4">
-                        <a href="<?= base_url('budget') ?>" class="text-decoration-none text-dark d-flex flex-column align-items-center justify-content-center p-2 rounded-3 bg-body-tertiary hover-bg-light h-100">
-                            <div class="text-warning fs-5 mb-1"><i class="bi bi-pie-chart"></i></div>
-                            <span class="text-center fw-medium" style="font-size: 0.75rem;">Anggaran</span>
-                        </a>
-                    </div>
-
-                    <!-- 5. Target Menabung / Goals -->
-                    <div class="col-4">
-                        <a href="<?= base_url('savings') ?>" class="text-decoration-none text-dark d-flex flex-column align-items-center justify-content-center p-2 rounded-3 bg-body-tertiary hover-bg-light h-100">
-                            <div class="text-danger fs-5 mb-1"><i class="bi bi-bullseye"></i></div>
-                            <span class="text-center fw-medium" style="font-size: 0.75rem;">Target Dana</span>
-                        </a>
-                    </div>
-
-                    <!-- 6. Ekspor Data Excel/PDF -->
-                    <div class="col-4">
-                        <a href="<?= base_url('export') ?>" class="text-decoration-none text-dark d-flex flex-column align-items-center justify-content-center p-2 rounded-3 bg-body-tertiary hover-bg-light h-100">
-                            <div class="text-secondary fs-5 mb-1"><i class="bi bi-file-earmark-arrow-down"></i></div>
-                            <span class="text-center fw-medium" style="font-size: 0.75rem;">Ekspor Data</span>
-                        </a>
-                    </div>
-
-                </div>
-            </div>
+            <?= view('home/partials/menu_navigasi_cepat'); ?>
         </div>
         <!-- LIST SALDO PER DOMPET -->
-        <!-- <div class="d-flex justify-content-between align-items-center mb-2">
-            <h6 class="fw-bold text-dark mb-0">Saldo per Dompet</h6>
-            <a href="<?= base_url('') ?>" class="text-primary text-decoration-none small fw-semibold">Kelola</a>
-        </div> -->
         <div class="card border-0 shadow-sm rounded-4 mb-4">
             <div class="card-body p-2">
                 <div class="d-flex flex-column gap-1">
@@ -297,6 +238,10 @@ if ($dompet) {
             <!-- <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button> -->
         </div>
     <?php endif ?>
+
+
+
+
 
 
 </div>

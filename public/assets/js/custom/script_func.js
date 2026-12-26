@@ -1,4 +1,38 @@
-$(document).ready(function () {});
+$(document).ready(function () {
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest("a.btn_tanya");
+    if (!link) return;
+
+    // Abaikan klik tengah / modifier key (buka tab baru)
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0)
+      return;
+
+    e.preventDefault();
+
+    const href = link.getAttribute("href");
+    if (!href) return;
+
+    if (typeof Swal === "undefined") {
+      window.location.href = href;
+      return;
+    }
+
+    Swal.fire({
+      title: link.dataset.title || "Kembali ke Dashboard?",
+      text:
+        link.dataset.text || "Data yang belum disimpan tidak akan tersimpan.",
+      icon: "question",
+      showCancelButton: true,
+      confirmButtonText: link.dataset.confirm || "Ya, Lanjutkan",
+      cancelButtonText: link.dataset.cancel || "Batal",
+      reverseButtons: true,
+    }).then((result) => {
+      if (result.isConfirmed) {
+        window.location.href = href;
+      }
+    });
+  });
+});
 let init_table;
 // DataTableFilter
 function initDataTable(

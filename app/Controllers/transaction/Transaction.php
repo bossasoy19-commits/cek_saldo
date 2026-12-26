@@ -44,7 +44,9 @@ class Transaction extends BaseCrudController
     {
         $data['title'] = $this->title . ' ' . ucwords($type);
         $data2 = [];
+        $room_id = session()->get('room_id');
         $akun = $this->AccountModel
+            ->where('room_id', $room_id)
             ->groupStart()
             ->where('deleted_by', null)
             ->orWhere('deleted_by', '')
@@ -56,7 +58,7 @@ class Transaction extends BaseCrudController
         $akun_pengeluaran = [];
 
         if ($akun) {
-            $room_id = session()->get('room_id');
+
             // $wallets = array_filter($akun, function ($item) {
             //     return $item['is_wallet'] == 1; // Ubah ke format array
             // });

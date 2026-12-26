@@ -184,7 +184,7 @@ class Report extends BaseCrudController
             ->where('t.deleted_at IS NULL', null, false)
             ->where('td.deleted_at IS NULL', null, false)
             ->where('a.deleted_at IS NULL', null, false)
-            ->whereIn('a.kelompok_akun', [4, 5])
+            ->whereIn('a.kelompok_akun', [3, 4, 5])
             ->where('t.tanggal_transaksi >=', $range['start'])
             ->where('t.tanggal_transaksi <=', $range['end'])
             ->groupBy(['a.account_id', 'a.kode_akun', 'a.nama_akun', 'a.kelompok_akun'])
@@ -194,6 +194,7 @@ class Report extends BaseCrudController
 
         $expenseCategories = [];
         $incomeCategories  = [];
+        // dd($rows);
 
         foreach ($rows as $row) {
             $kelompok = (int) $row['kelompok_akun'];
@@ -213,7 +214,7 @@ class Report extends BaseCrudController
                     'count'      => (int) $row['count'],
                     'color'      => $expenseColors[count($expenseCategories) % count($expenseColors)],
                 ];
-            } elseif ($kelompok === 4) {
+            } elseif ($kelompok === 3 || $kelompok === 4) {
                 $incomeCategories[] = [
                     'account_id' => (int) $row['account_id'],
                     'category'   => $row['category'],

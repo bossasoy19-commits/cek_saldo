@@ -1,7 +1,25 @@
-<div class="container-fluid min-vh-100 d-flex flex-column justify-content-center py-4 px-3 bg-body-tertiary" x-data="setupWizard()">
+<div id="setupWizard" class="container-fluid min-vh-100 d-flex flex-column justify-content-center py-4 px-3 bg-body-tertiary" x-data="setupWizard()">
     <div class="row justify-content-center">
-        <div class="col-12 col-md-8 col-lg-6">
 
+        <div class="col-12 col-md-8 col-lg-6">
+            <div class="card border-0 rounded-4 mb-3 overflow-hidden shadow-sm" style="background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);">
+                <div class="card-body p-3 p-sm-4 text-white d-flex align-items-center gap-3">
+                    <div class="d-flex align-items-center justify-content-center rounded-3 bg-white bg-opacity-25 flex-shrink-0" style="width: 48px; height: 48px;">
+                        <i class="bi <?= ($add_room ?? '0') == '1' ? 'bi-journal-plus' : 'bi-cash-stack' ?> fs-4"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="text-uppercase small fw-semibold opacity-75">Manajemen Kas</div>
+                        <h1 class="h5 fw-bold mb-0 text-truncate">
+                            <?= ($add_room ?? '0') == '1' ? 'Tambah Room Kas Baru' : 'Setup Ruang Kas' ?>
+                        </h1>
+                    </div>
+
+                    <a href="<?= base_url('dashboard') ?>" class="btn btn-sm btn-outline-dark bg-opacity-90 text-light fw-semibold rounded-3 px-3 py-2 ms-auto flex-shrink-0 d-inline-flex align-items-center gap-1 shadow-sm btn_tanya" data-title="Kembali ke Dashboard?" data-text="Perubahan pada setup atau room yang belum disimpan akan hilang." data-confirm="Ya, ke Dashboard" data-cancel="Batal">
+                        <i class="bi bi-speedometer2"></i>
+                        <span class="d-none d-sm-inline">Dashboard</span>
+                    </a>
+                </div>
+            </div>
             <!-- Stepper Progress Bar -->
             <div class="card border-0 shadow-sm rounded-4 mb-3">
                 <div class="card-body p-3">
@@ -21,7 +39,7 @@
 
                     <?php
                     echo form_open(
-                        base_url(($controller) . '/save_first_time'),
+                        base_url(($controller) . '/save_first_time/' . ($add_room ?? '0')),
                         [
                             'id' => 'form_datas',
                             'class' => 'needs-validation',
@@ -391,6 +409,15 @@
                     nama: '',
                     nominal: 0
                 });
+            },
+            init() {
+                this._onSetStep = (e) => {
+                    const targetStep = Number(e?.detail?.step);
+                    if (!Number.isNaN(targetStep) && targetStep >= 1 && targetStep <= this.maxStep) {
+                        this.step = targetStep;
+                    }
+                };
+                window.addEventListener('wizard:set-step', this._onSetStep);
             },
             removeHutang(index) {
                 this.hutang.splice(index, 1);

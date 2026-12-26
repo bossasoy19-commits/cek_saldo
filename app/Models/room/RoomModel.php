@@ -29,10 +29,10 @@ class RoomModel extends Model
     protected bool $allowEmptyInserts = false;
 
     // Dates
-    protected $useTimestamps = false;
+    protected $useTimestamps = true;
     protected $dateFormat    = 'datetime';
-    protected $createdField  = 'update_at';
-    protected $updatedField  = 'update_at';
+    protected $createdField  = 'created_at';
+    protected $updatedField  = 'updated_at';
     protected $deletedField  = 'deleted_at';
 
     // Validation
@@ -51,4 +51,37 @@ class RoomModel extends Model
     protected $afterFind      = [];
     protected $beforeDelete   = [];
     protected $afterDelete    = [];
+
+    public function room(int $userId): array
+    {
+        return $this
+            ->select([
+                'tbl_room.*',
+                'rm.role AS member_role',
+                'rm.status_akses',
+                'rm.joined_at',
+            ])
+            ->join(
+                'tbl_room_member rm',
+                'rm.room_id = tbl_room.room_id AND rm.user_id = ' . $userId,
+                'left'
+            )
+            ->groupStart()
+            ->where('tbl_room.owner_user_id', $userId)
+            ->orWhere('rm.user_id', $userId)
+            ->groupEnd()
+            ->groupBy('tbl_room.room_id')
+            ->orderBy('tbl_room.nama_room', 'ASC')
+            ->findAll();
+    }
+
+    public function set_session_room(array $room_terpilih)
+    {
+        $room_terpilih_id = $room_terpilih['room_id'];
+        session()->set('room_id', $room_terpilih_id);
+        session()->set('nama_room',  $room_terpilih['nama_room']);
+        session()->set('member_role', $room_terpilih['member_role']);
+        session()->set('status_akses', $room_terpilih['status_akses']);
+        session()->set('joined_at', $room_terpilih['joined_at']);
+    }
 }

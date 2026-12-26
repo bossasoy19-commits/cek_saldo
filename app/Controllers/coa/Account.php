@@ -78,7 +78,6 @@ class Account extends BaseCrudController
     public function delete(): string
     {
         $hx_vals = $this->request->getRawInput();
-
         $id = decrypt_url($hx_vals['id']);
         if (!$id || !is_numeric($id)) {
             return view('layout_lte/alert/error.php', ['title' => 'Id tidak ditemukan']);

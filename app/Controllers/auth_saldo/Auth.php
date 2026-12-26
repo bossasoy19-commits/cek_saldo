@@ -4,6 +4,7 @@ namespace App\Controllers\auth_saldo;
 
 use App\Controllers\BaseController;
 use App\Models\AuthModel;
+use App\Models\room\RoomMemberModel;
 use App\Models\room\RoomModel;
 use App\Models\UserModel;
 
@@ -16,12 +17,14 @@ class Auth extends BaseController
     protected $AuthModel;
     protected $IndexModel;
     protected $RoomModel;
+    protected $RoomMemberModel;
     public function __construct()
     {
         // Set timezone ke Indonesia
         $this->UserModel = new UserModel();
         $this->AuthModel = new AuthModel();
         $this->RoomModel = new RoomModel();
+        $this->RoomMemberModel = new RoomMemberModel();
         $this->IndexModel = $this->UserModel;
         date_default_timezone_set('Asia/Jakarta');
         // Load model
@@ -92,6 +95,25 @@ class Auth extends BaseController
         $data['title'] = 'Setup';
         $data2 = [];
         $data['data2'] = $data2;
+        $data['add_room'] = 0;
+        $data['controller'] = $this->controller;
+        $data['file_view'] = $this->folder_ . '/' . $this->controller . '/setup';
+        return view('layout_lte/section_auth', $data);
+    }
+
+    public function add_room(): string
+    {
+        $user_id = session()->get('user_id');
+        $user = $this->UserModel->find($user_id);
+
+        if (!$user) {
+            return redirect()->to('logout');
+        }
+
+        $data['title'] = 'Tambah Room';
+        $data2 = [];
+        $data['add_room'] = 1;
+        $data['data2'] = $data2;
         $data['controller'] = $this->controller;
         $data['file_view'] = $this->folder_ . '/' . $this->controller . '/setup';
         return view('layout_lte/section_auth', $data);
@@ -151,15 +173,21 @@ class Auth extends BaseController
         if ($status_akun != '1') {
             return '<div class="alert alert-danger"> <i class="fas fa-user-slash"></i> Akun ini tidak aktif !</div>';
         }
+        // $room = $this->RoomModel->where('owner_user_id', $user_id)->findAll();
+
+
+        // dd($room);
+
+        $room = $this->RoomModel->room($user_id);
         session()->set([
             'user_id'    => $user_id,
             'userName'   => $username,
             'nama'   => $user['nama'],
-            'isLoggedIn' => true
+            'user'   => $user,
+            'isLoggedIn' => true,
+            'room' => isset($room[0]) ? $room[0] : [],
+            'data_room' => $room
         ]);
-
-
-
 
         // 🔥 redirect ke halaman sebelumnya
         $redirect = session()->get('redirect_url');
@@ -185,13 +213,16 @@ class Auth extends BaseController
         return redirect()->to(base_url('login'));
     }
 
-    public function save_first_time(): string
+    public function save_first_time($add_room = 0): string
     {
         $userId = session()->get('user_id');
-        $room = $this->RoomModel->where('owner_user_id', $userId)->first();
-        if ($room) {
-            return alert('Sepertinya kamu sudah pernah melakukan setup sebelumnya. Yuk, langsung lanjut ke <a href="' . base_url() . '">dashboard</a> !');
+        if (!$add_room) {
+            $room = $this->RoomModel->where('owner_user_id', $userId)->first();
+            if ($room) {
+                return alert('Sepertinya kamu sudah pernah melakukan setup sebelumnya. Yuk, langsung lanjut ke <a href="' . base_url() . '">dashboard</a> !');
+            }
         }
+
         $input = $this->request->getPost();
 
 
@@ -224,6 +255,15 @@ class Auth extends BaseController
             $now = date('Y-m-d H:i:s');
             // STEP 1: SIMPAN ROOM (tbl_room)
             // ============================================================
+            // jangan ada nama yang sama
+            $nm_room = $input['nama_room'] ?? 'Keuangan Pribadi';
+            $dt_room = $this->RoomModel->where('owner_user_id', $userId)->where('nama_room', $nm_room)->countAllResults();
+            if ((int) $dt_room > 0) {
+                $this->response->setHeader('HX-Trigger', json_encode([
+                    'wizard:set-step' => ['step' => 1],
+                ], JSON_UNESCAPED_UNICODE));
+                return swall('Nama room ' . $nm_room . ' sudah ada', 'Silahkan ganti nama room !', 'warning');
+            }
             $db->table('tbl_room')->insert($this->AuthModel->dataRoom($input, $userId, $now));
             $roomId = $db->insertID();
             // STEP 2: SIMPAN MEMBER ROOM AS OWNER (tbl_room_member)
@@ -430,6 +470,17 @@ class Auth extends BaseController
             }
 
             $db->transCommit();
+
+            $data_room = $this->RoomModel->room($userId);
+            if ($data_room) {
+
+                $targetRoomId = $roomId;
+                $index = array_search($targetRoomId, array_column($data_room, 'room_id'), false);
+                $room = $index !== false ? $data_room[$index] : null;
+            }
+            session()->set('data_room', $data_room);
+            session()->set('room', $room);
+            $this->RoomModel->set_session_room($room);
             $pesan = '';
             return alert($pesan ?: 'Sukses diproses !',  ['color' => 'alert-success', 'second' => '5']) .
                 '<script>window.location.href="' . base_url() . '"</script>';

@@ -15,12 +15,14 @@ $routes->group('auth', function ($routes) {
     $routes->get('registers', $controller . '::registers');
     $routes->get('guest', $controller . '::index/guest');
     $routes->get('setup', $controller . '::setup');
+    $routes->get('add_room', $controller . '::add_room');
     $routes->get('login', $controller . '::login');
     $routes->get('logout', $controller . '::logout');
     $routes->get('send_wa', $controller . '::send_wa');
     $routes->get('test_momor_wa/(:segment)', $controller . '::test_momor_wa/$1');
     $routes->post('save', $controller . '::save');
     $routes->post('save_first_time', $controller . '::save_first_time', ['filter' => 'auth']);
+    $routes->post('save_first_time/(:segment)', $controller . '::save_first_time/$1', ['filter' => 'auth']);
     $routes->post('proccess', $controller . '::proccess'); // /login/proccess
 });
 
@@ -32,6 +34,7 @@ $routes->get('logout', 'auth_saldo\Auth::logout');
 $routes->get('history', 'transaction\transaction::history');
 $routes->get('login', 'auth_saldo\Auth::login');
 $routes->get('setup', 'auth_saldo\Auth::setup');
+$routes->get('add_room', 'auth_saldo\Auth::add_room');
 $routes->post('webhook/fonnte-status', 'Webhook::fonnteStatus');
 $routes->get(
     'webhook/fonnte-status',
@@ -46,7 +49,9 @@ $routes->get('adminLTE', 'adminLTE::index', ['filter' => 'auth']);
 
 $routes->group('home', ['filter' => 'auth'], function ($routes) {
     $controller = 'home\home';
-    $routes->get('/', $controller . '::index');        // /login
+    $routes->get('/', $controller . '::index');
+    $routes->get('switch_room/(:segment)', $controller . '::switch_room/$1');
+    $routes->get('switch_room/(:segment)/(:segment)', $controller . '::switch_room/$1/$2');
 });
 $routes->group('account', ['filter' => 'auth'], function ($routes) {
     $controller = 'coa\account';
@@ -71,6 +76,10 @@ $routes->group('report', ['filter' => 'auth'], function ($routes) {
     $routes->get('pemasukan', $controller . '::pemasukan');
     $routes->get('arus_kas', $controller . '::arus_kas');
     $routes->get('data', $controller . '::data');
+});
+$routes->group('room', ['filter' => 'auth'], function ($routes) {
+    $controller = 'room\room';
+    rout($routes, $controller);
 });
 
 // $routes->group('user', ['filter' => 'auth'], function ($routes) {

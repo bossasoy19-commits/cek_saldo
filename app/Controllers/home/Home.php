@@ -33,25 +33,32 @@ class Home extends BaseCrudController
     {
         $user_id = session()->get('user_id');
         // cari account rekening
-        $room = $this->RoomModel->where('owner_user_id', $user_id)->first();
+        // $room = $this->RoomModel->where('owner_user_id', $user_id)->first();
+        $room = session()->get('room');
         $data['title'] = $this->title;
         $dompet = [];
         $hanyaDompet = [];
         if ($room) {
             $room_id = $room['room_id'];
-            session()->set('room_id', $room_id);
+            $this->RoomModel->set_session_room($room);
             $dompet = $this->AccountModel->getWalletBalances($room_id);
             $dompet_pending = $this->AccountModel->getWalletBalances($room_id, 'PENDING');
-            $data['dompet_pending'] = $dompet_pending;
+
             // Saring hanya ambil akun yang is_wallet == 1
             $hanyaDompet = array_filter($dompet, function ($item) {
                 return isset($item['is_wallet']) && $item['is_wallet'] == 1;
             });
 
             // Hitung total saldo murni dari dompet saja
-            $data['total_saldo'] = array_sum(array_column($hanyaDompet, 'saldo'));
-            $data['total_dompet_pending'] = array_sum(array_column($dompet_pending, 'saldo'));
+            $total_saldo = array_sum(array_column($hanyaDompet, 'saldo'));
+            $total_dompet_pending = array_sum(array_column($dompet_pending, 'saldo'));
         }
+
+        $data['dompet_pending'] = $dompet_pending ?? [];
+        $data['total_saldo'] = $total_saldo ?? null;
+        $data['total_dompet_pending'] = $total_dompet_pending ?? [];
+
+        $data['user'] = session()->get('user') ?? [];
         $data['room'] = $room;
         $data['dompet'] = $dompet;
         $data['hanyaDompet'] = $hanyaDompet;
@@ -60,5 +67,39 @@ class Home extends BaseCrudController
         $data['data2'] = $data2;
         $data['file_view'] = $this->controller . '/index';
         return view('layout_lte/section', $data);
+    }
+
+    public function switch_room($room_id_en, $back = true)
+    {
+        $user_id = (int) session()->get('user_id');
+        // session()->remove([
+        //     'room_id',
+        //     'member_role',
+        //     'status_akses',
+        //     'joined_at',
+        // ]);
+
+        // Validasi user berhak atas room ini (owner atau member aktif)
+        $data_room = session()->get('data_room');
+
+        if ($data_room) {
+
+            $targetRoomId = decrypt_url($room_id_en);
+            $index = array_search($targetRoomId, array_column($data_room, 'room_id'), false);
+            $room = $index !== false ? $data_room[$index] : null;
+        }
+
+        if (!$room) {
+            return redirect()->back()
+                ->with('error', format_huruf('Room yang kamu pilih tidak ditemukan, kamu di alihkan ke room ' . session()->get('nama_room')));
+        }
+        session()->set('room', $room);
+        $this->RoomModel->set_session_room($room);
+        // Kirim pesan sukses
+        if (!$back) {
+            return  redirect()->to('');
+        }
+        return redirect()->back()
+            ->with('success', format_huruf('Room telah diganti ke ' . session()->get('nama_room')));
     }
 }

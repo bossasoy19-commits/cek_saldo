@@ -8,10 +8,16 @@
             </a>
             <h6 class="fw-bold text-dark mb-0">Riwayat Transaksi</h6>
         </div>
-        <button class="btn btn-light rounded-circle p-0 shadow-sm border d-flex align-items-center justify-content-center position-relative" style="width: 36px; height: 36px;" data-bs-toggle="modal" data-bs-target="#filterModal">
-            <i class="bi bi-sliders fs-6 text-secondary"></i>
-            <span x-show="sortBy !== 'tanggal_desc' || filterType !== 'all' || filterWallet !== 'all'" class="position-absolute top-0 start-100 translate-middle p-1 bg-primary border border-light rounded-circle"></span>
-        </button>
+        <div class="d-flex align-items-center gap-2">
+            <?= view('home/partials/menu_ganti_room') ?>
+            <button class="btn btn-light rounded-circle p-0 shadow-sm border d-flex align-items-center justify-content-center position-relative" style="width: 36px; height: 36px;" data-bs-toggle="modal" data-bs-target="#filterModal">
+                <i class="bi bi-sliders fs-6 text-secondary"></i>
+                <span x-show="sortBy !== 'tanggal_desc' || filterType !== 'all' || filterWallet !== 'all'" class="position-absolute top-0 start-100 translate-middle p-1 bg-primary border border-light rounded-circle"></span>
+            </button>
+        </div>
+    </div>
+    <div>
+        <?= view('home/partials/flash_data'); ?>
     </div>
 
     <!-- SEARCH INPUT -->

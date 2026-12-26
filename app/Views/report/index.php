@@ -59,11 +59,16 @@ $reportPayload = $report ?? [
             </a>
             <h6 class="fw-bold text-dark mb-0">Laporan Keuangan</h6>
         </div>
-        <button type="button" class="btn btn-light rounded-circle p-0 shadow-sm border d-flex align-items-center justify-content-center" style="width: 36px; height: 36px;" data-bs-toggle="modal" data-bs-target="#periodModal">
-            <i class="bi bi-calendar3 fs-6 text-primary"></i>
-        </button>
+        <div class="d-flex align-items-center gap-2">
+            <?= view('home/partials/menu_ganti_room') ?>
+            <button type="button" class="btn btn-light rounded-circle p-0 shadow-sm border d-flex align-items-center justify-content-center" style="width: 36px; height: 36px;" data-bs-toggle="modal" data-bs-target="#periodModal">
+                <i class="bi bi-calendar3 fs-6 text-primary"></i>
+            </button>
+        </div>
     </div>
-
+    <div>
+        <?= view('home/partials/flash_data'); ?>
+    </div>
     <!-- SUMMARY CARD (CASH FLOW REKAP) -->
     <div class="card border-0 shadow-sm rounded-4 bg-primary text-white mb-3 overflow-hidden position-relative">
         <div class="card-body p-3">
@@ -103,6 +108,8 @@ $reportPayload = $report ?? [
             </div>
         </div>
     </div>
+
+
 
     <!-- TAB NAVIGATOR -->
     <ul class="nav nav-pills nav-pills-custom nav-justified p-1 bg-light rounded-3 border mb-3" id="reportTab" role="tablist">
