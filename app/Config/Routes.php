@@ -81,8 +81,11 @@ $routes->group('room', ['filter' => 'auth'], function ($routes) {
     $controller = 'room\room';
     rout($routes, $controller);
     $routes->get('recycle_bin', $controller . '::recycle_bin');
+    $routes->get('member', $controller . '::member');
     $routes->delete('hapus_selamanya', $controller . '::hapus_selamanya');
     $routes->delete('restore', $controller . '::restore');
+    $routes->put('update_room', $controller . '::update_room');
+    $routes->post('switch_access', $controller . '::switch_access');
 });
 
 // $routes->group('user', ['filter' => 'auth'], function ($routes) {

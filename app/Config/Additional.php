@@ -56,4 +56,10 @@ class Additional extends BaseConfig
         3 => '<span class="badge bg-danger"><i class=" ti ti-zoom-cancel"> Dibatalkan</span>',
 
     ];
+
+    public $jenis_room = [
+        '1' => 'Pribadi / Keluarga',
+        '2' => 'Bisnis / Usaha',
+        '3' => 'Lainnya',
+    ];
 }

@@ -346,3 +346,35 @@ $(document).on("input", ".ribuan", function () {
 $(".ribuan").each(function () {
   $(this).val(formatRibuan($(this).val()));
 });
+
+function showToastAndLog(message = "Sukses") {
+  console.log("[Toast]", message);
+
+  const $toast = $("<div>", {
+    text: message,
+    css: {
+      position: "fixed",
+      left: "50%",
+      bottom: "5.5rem",
+      transform: "translateX(-50%)",
+      backgroundColor: "rgba(0, 0, 0, 0.78)",
+      color: "#fff",
+      padding: "0.55rem 1rem",
+      borderRadius: "0.5rem",
+      fontSize: "0.875rem",
+      zIndex: 9999,
+      pointerEvents: "none",
+      display: "none",
+    },
+  });
+
+  $("body").append($toast);
+
+  $toast.fadeIn(150, function () {
+    setTimeout(function () {
+      $toast.fadeOut(250, function () {
+        $(this).remove();
+      });
+    }, 1000);
+  });
+}

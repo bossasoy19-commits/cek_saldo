@@ -1,25 +1,112 @@
 <?php
 $rooms = is_array($data_room ?? null) ? $data_room : [];
 $baseCtrl = rtrim((string) ($controller ?? 'room'), '/');
-
-$jenisLabelMap = [
-    '1' => 'Pribadi / Keluarga',
-    '2' => 'Bisnis / Usaha',
-    '3' => 'Lainnya',
-];
+$config = new \Config\Additional();
+$jenisLabelMap = $config->jenis_room;
 ?>
 
 <!--begin::Accordion-->
+<a href="<?= base_url('add_room') ?>" class="btn btn-primary rounded-circle shadow-lg d-flex align-items-center justify-content-center position-fixed fab-shine" style="right: 1.5rem; bottom: 5rem; width: 3.5rem; height: 3.5rem; z-index: 1030;" title="Tambah ruang baru" aria-label="Tambah ruang baru">
+    <i class="bi bi-plus-lg fs-4 position-relative z-1"></i>
+</a>
+
+<style>
+    .fab-shine {
+        overflow: hidden;
+        isolation: isolate;
+        animation: fabHop 3.2s ease-in-out infinite;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .fab-shine::after {
+        content: "";
+        position: absolute;
+        top: -30%;
+        left: -130%;
+        width: 65%;
+        height: 160%;
+        background: linear-gradient(115deg,
+                transparent 0%,
+                rgba(255, 255, 255, 0.1) 35%,
+                rgba(255, 255, 255, 0.65) 50%,
+                rgba(255, 255, 255, 0.1) 65%,
+                transparent 100%);
+        transform: skewX(-20deg);
+        animation: fabSweep 3.2s ease-in-out infinite;
+        pointer-events: none;
+    }
+
+    @keyframes fabHop {
+
+        0%,
+        100% {
+            transform: translateY(0);
+        }
+
+        8% {
+            transform: translateY(-7px);
+        }
+
+        16% {
+            transform: translateY(0);
+        }
+
+        22% {
+            transform: translateY(-3.5px);
+        }
+
+        28% {
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes fabSweep {
+        0% {
+            left: -130%;
+        }
+
+        45%,
+        100% {
+            left: 160%;
+        }
+    }
+
+    .fab-shine:hover {
+        animation-play-state: paused;
+        transform: translateY(-2px) scale(1.05);
+        box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.25), 0 0.75rem 1.5rem rgba(0, 0, 0, 0.25);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .fab-shine,
+        .fab-shine::after {
+            animation: none;
+        }
+    }
+</style>
 
 <div class="accordion" id="accordionExample">
+
     <div class="accordion-item">
         <h2 class="accordion-header">
             <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
-                <i class="bi bi-door-open fs-4"></i> Room Anda
+                <span class="d-flex flex-column text-start">
+                    <span class="d-flex align-items-center gap-2 fw-semibold">
+                        <i class="bi bi-door-open fs-4 text-success"></i>
+                        Room Anda
+                    </span>
+                    <small class="text-muted fw-normal mt-1">
+                        Daftar ruang kerja keuangan yang sedang dalam proses pengolahan.
+                    </small>
+                </span>
+
             </button>
+
         </h2>
         <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#accordionExample">
             <div class="accordion-body">
+
                 <?php if (empty($rooms)) : ?>
                     <div class="card border-0 shadow-sm rounded-4">
                         <div class="card-body text-center py-5 text-muted">
@@ -72,18 +159,36 @@ $jenisLabelMap = [
                                                 <button class="btn btn-sm btn-light border rounded-3" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Opsi room">
                                                     <i class="bi bi-three-dots-vertical"></i>
                                                 </button>
+
                                                 <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 rounded-3">
-                                                    <li>
+                                                    <!-- <li>
                                                         <a class="dropdown-item d-flex align-items-center gap-2" href="<?= base_url($baseCtrl . '/detail/' . $roomId) ?>">
                                                             <i class="bi bi-eye text-info"></i> Detail
                                                         </a>
-                                                    </li>
+                                                    </li> -->
 
                                                     <?php if ($isOwner) : ?>
                                                         <li>
-                                                            <a class="dropdown-item d-flex align-items-center gap-2" href="<?= base_url($baseCtrl . '/edit/' . $roomId) ?>">
+                                                            <button class="dropdown-item d-flex align-items-center gap-2 btn_action" onclick="openHtmxModal({
+                                                                url: '<?= base_url($controller . '/member') ?>',
+                                                                title: 'Member Room ' + '<?= $namaRoom ?>' ,
+                                                                static: true,
+                                                                mode : '',
+                                                                id : '<?= encrypt_url($roomId) ?>',
+                                                                size: 'md' })" type="button">
+                                                                <i class="bi bi-people text-info"></i> Member
+                                                            </button>
+                                                        </li>
+                                                        <li>
+                                                            <button class="dropdown-item d-flex align-items-center gap-2 btn_action" onclick="openHtmxModal({
+                                                                url: '<?= base_url($controller . '/form') ?>',
+                                                                title: 'Perbaharui Room ' + '<?= $namaRoom ?>' ,
+                                                                static: true,
+                                                                mode : 'edit',
+                                                                id : '<?= encrypt_url($roomId) ?>',
+                                                                size: 'lg' })" type="button">
                                                                 <i class="bi bi-pencil-square text-warning"></i> Ubah
-                                                            </a>
+                                                            </button>
                                                         </li>
                                                         <li>
                                                             <hr class="dropdown-divider">
@@ -159,3 +264,60 @@ $jenisLabelMap = [
 </div>
 
 <!--end::Accordion-->
+
+<script>
+    (() => {
+        const ROOM_MODAL_BODY_ID = 'modalMemberBody'; // sesuaikan ID body modal utama kamu
+
+        // Pastikan Alpine memproses ulang elemen baru setelah HTMX swap di dalam modal
+        document.addEventListener('htmx:afterSwap', (event) => {
+            const target = event.detail?.target;
+            if (!target) return;
+
+            const container = target.id === 'roomMembersContainer' ?
+                target :
+                target.querySelector?.('#roomMembersContainer');
+
+            if (container && window.Alpine && typeof window.Alpine.initTree === 'function') {
+                window.Alpine.initTree(container);
+            }
+        });
+
+        // Tangani respon toast/error dari endpoint HTMX (mis. HX-Trigger atau status >= 400)
+        document.addEventListener('htmx:responseError', (event) => {
+            const msg = event.detail?.xhr?.responseText || 'Gagal memproses perubahan member.';
+            if (typeof swal === 'function') {
+                swal('Gagal', msg.slice(0, 140), 'error');
+            } else {
+                console.error(msg);
+            }
+        });
+
+        // Sinkronkan CSRF token CI4 otomatis pada setiap request HTMX
+        document.addEventListener('htmx:configRequest', (event) => {
+            const csrfMeta = document.querySelector('meta[name="csrf-token-value"]');
+            const csrfHeader = document.querySelector('meta[name="csrf-header-name"]');
+            if (csrfMeta && csrfHeader) {
+                event.detail.headers[csrfHeader.content] = csrfMeta.content;
+            }
+        });
+
+        // Helper opsional untuk membuka & memuat modal member dari tombol kartu Room
+        window.openRoomMembersModal = function(url, modalSelector = '#modalMembers') {
+            const modalEl = document.querySelector(modalSelector);
+            const bodyEl = modalEl?.querySelector(`#${ROOM_MODAL_BODY_ID}`) || modalEl?.querySelector('.modal-body');
+            if (!modalEl || !bodyEl) return;
+
+            bodyEl.innerHTML = '<div class="py-5 text-center text-muted small">Memuat data member...</div>';
+            if (window.bootstrap?.Modal) {
+                bootstrap.Modal.getOrCreateInstance(modalEl).show();
+            }
+            if (window.htmx) {
+                htmx.ajax('GET', url, {
+                    target: bodyEl,
+                    swap: 'innerHTML'
+                });
+            }
+        };
+    })();
+</script>

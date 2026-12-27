@@ -18,10 +18,12 @@ class RoomMemberModel extends Model
         'user_id',
         'role',
         'status_akses',
-        'joined_at ',
-        'created_by ',
-        'created_at ',
-        'created_by ',
+        'joined_at',
+        'created_by',
+        'created_at',
+        'created_by',
+        'updated_at',
+        'updated_by',
     ];
 
     protected bool $allowEmptyInserts = false;
@@ -30,8 +32,8 @@ class RoomMemberModel extends Model
     protected $useTimestamps = true;
     protected $dateFormat    = 'datetime';
     protected $createdField  = 'created_at';
-    // protected $updatedField  = 'updated_at';
-    // protected $deletedField  = 'deleted_at';
+    protected $updatedField  = 'updated_at';
+    protected $deletedField  = 'deleted_at';
 
     // Validation
     protected $validationRules      = [];
@@ -49,4 +51,32 @@ class RoomMemberModel extends Model
     protected $afterFind      = [];
     protected $beforeDelete   = [];
     protected $afterDelete    = [];
+
+    public function getMembersByRoom(int $roomId, bool $onlyActiveAccess = false): array
+    {
+        $builder = $this->select([
+            'tbl_room_member.room_member_id',
+            'tbl_room_member.room_id',
+            'tbl_room_member.user_id',
+            'tbl_room_member.role',
+            'tbl_room_member.status_akses',
+            'tbl_room_member.joined_at',
+            'tbl_users.nama',      // sesuaikan nama kolom di tbl_users
+            'tbl_users.email',     // sesuaikan nama kolom di tbl_users
+        ])
+            ->join('tbl_room', 'tbl_room.room_id = tbl_room_member.room_id', 'inner')
+            ->join('tbl_users', 'tbl_users.user_id = tbl_room_member.user_id', 'inner')
+            ->where('tbl_room_member.room_id', $roomId)
+            ->where('tbl_room.deleted_at IS NULL', null, false);
+
+        if ($onlyActiveAccess) {
+            $builder->where('tbl_room_member.status_akses', 1);
+        }
+
+        // OWNER tampil di atas, lalu urutan bergabung
+        return $builder
+            ->orderBy("FIELD(tbl_room_member.role, 'OWNER', 'VIEWER')", '', false)
+            ->orderBy('tbl_room_member.joined_at', 'ASC')
+            ->findAll();
+    }
 }

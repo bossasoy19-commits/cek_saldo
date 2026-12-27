@@ -18,6 +18,7 @@ class RoomModel extends Model
         'jenis_room',
         'owner_user_id',
         'status_room',
+        'keterangan',
         'created_at',
         'created_by',
         'updated_at',

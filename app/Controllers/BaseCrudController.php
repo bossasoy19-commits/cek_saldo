@@ -70,9 +70,10 @@ abstract class BaseCrudController extends BaseController
     {
         $mode = $this->request->getGet('mode');
         if ($mode == 'edit') {
-            if ($validasi = $this->cek_validasi_get_data($this->controller . '/editForm')) return $validasi;
+            // if ($validasi = $this->cek_validasi_get_data($this->controller . '/editForm')) return $validasi;
             // ambil data user
             $id = decrypt_url((string)$this->request->getGet('param'));
+
             if (empty(trim((string) $id)))  return   alert('Data ' . $this->title . ' ini tidak ditemukan. Refresh halaman dan coba lagi !', ['color' => 'alert-danger']);
 
             $data_lama = $this->data_lama($id);
@@ -84,7 +85,7 @@ abstract class BaseCrudController extends BaseController
             $data['hx_post'] = 'put';
             $data['id_edit'] = $id;
         } else {
-            if ($validasi = $this->cek_validasi_get_data($this->controller . '/addForm')) return $validasi;
+            // if ($validasi = $this->cek_validasi_get_data($this->controller . '/addForm')) return $validasi;
             $data['hx_post'] = 'post';
             $data_lama = [];
             $data['id_edit'] = '';
