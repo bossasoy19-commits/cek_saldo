@@ -84,8 +84,10 @@ $routes->group('room', ['filter' => 'auth'], function ($routes) {
     $routes->get('member', $controller . '::member');
     $routes->delete('hapus_selamanya', $controller . '::hapus_selamanya');
     $routes->delete('restore', $controller . '::restore');
+    $routes->delete('member_delete', $controller . '::member_delete');
     $routes->put('update_room', $controller . '::update_room');
-    $routes->post('switch_access', $controller . '::switch_access');
+    $routes->put('switch_access', $controller . '::switch_access');
+    $routes->put('role_update', $controller . '::role_update');
 });
 
 // $routes->group('user', ['filter' => 'auth'], function ($routes) {

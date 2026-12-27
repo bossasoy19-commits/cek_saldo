@@ -375,6 +375,6 @@ function showToastAndLog(message = "Sukses") {
       $toast.fadeOut(250, function () {
         $(this).remove();
       });
-    }, 1000);
+    }, 2500);
   });
 }

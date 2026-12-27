@@ -222,6 +222,34 @@ class Room extends BaseCrudController
             ['position' => 'top-end', 'showConfirmButton' => false, 'timer' => 1500, 'reload' => true]
         );
     }
+    public function member_delete(): string
+    {
+        $hx_vals = $this->request->getRawInput();
+
+        $id = decrypt_url($hx_vals['id']);
+        $card_member = ($hx_vals['card_member']);
+
+        if (!$id || !is_numeric($id)) {
+            return view('layout_lte/alert/error.php', ['title' => 'Id tidak ditemukan']);
+        }
+        try {
+            $user_id = session()->get('user_id');
+            $deleted = $this->RoomMemberModel->delete($id);
+
+            if (!$deleted || $this->IndexModel->db->affectedRows() < 1) {
+                return $this->view_alert_error('Tidak ada data terhapus. Refresh halaman dan coba lagi !');
+            }
+        } catch (\Throwable $th) {
+            return th_alert($th, 'Gagal Hapus Data Member ' . ucwords($this->title)  . ' !');
+        }
+
+        service('activitylog')->insert(
+            'Delete ' . $this->controller . ' #' . $id,
+            $this->controller . '/' . __FUNCTION__
+        );
+
+        return '<script>$("#' . $card_member . '").slideUp(300); showToastAndLog("✔ Member dihapus.");</script>';
+    }
 
     public function member()
     {
@@ -310,7 +338,7 @@ class Room extends BaseCrudController
     }
     public function switch_access(): string
     {
-        $input = $this->request->getPost();
+        $input = $this->request->getRawInput();
         // ============================================================
 
         $status_akses   = $input['status_akses'];
@@ -324,7 +352,7 @@ class Room extends BaseCrudController
         try {
             $result = $this->RoomMemberModel->update(($room_member_id), $data);
             if (!$result) {
-                throw new \Exception('Gagal switch akses member room: ' . implode(', ', $this->IndexModel->errors()));
+                return alert('Gagal switch akses member room: ' . implode(', ', $this->IndexModel->errors()));
             }
             service('activitylog')->insert(
                 'Switch Member Room ' . ($result ? ' berhasil' : ' gagal'),
@@ -340,6 +368,41 @@ class Room extends BaseCrudController
             return th_no_alert($th);
         }
 
-        return '<script>showToastAndLog("Akses member diperbarui");</script>';
+        return '<script>showToastAndLog("✔Akses member diperbarui");</script>';
+    }
+    public function role_update(): string
+    {
+        $input = $this->request->getRawInput();
+        // ============================================================
+
+        $role   = $input['role'];
+        $nama_user   = $input['nama_user'];
+        $room_member_id = decrypt_url($input['id']);
+
+
+        $data = [
+            'role' => $role
+        ];
+        // save data
+        try {
+            $result = $this->RoomMemberModel->update(($room_member_id), $data);
+            if (!$result) {
+                return alert('Gagal perbarui role room: ' . implode(', ', $this->IndexModel->errors()));
+            }
+            service('activitylog')->insert(
+                'Perbarui Role Member Room ' . ($result ? ' berhasil' : ' gagal'),
+                $this->controller . '/' . __FUNCTION__
+            );
+            if ($result === false) {
+                $errors = $this->IndexModel->errors();
+                return alert(
+                    implode('<br>', $errors)
+                );
+            }
+        } catch (\Throwable $th) {
+            return th_no_alert($th);
+        }
+
+        return '<script>showToastAndLog("✔Role member #' . $nama_user . ' diperbarui");</script>';
     }
 }

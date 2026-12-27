@@ -1,4 +1,18 @@
 <style>
+    .badge-owner-tech {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.25rem 0.65rem;
+        font-size: 0.7rem;
+        letter-spacing: 0.08em;
+        color: #00e5ff;
+        background: rgba(0, 229, 255, 0.12);
+        border: 1px solid rgba(0, 229, 255, 0.6);
+        border-radius: 0.45rem;
+        box-shadow: 0 0 12px rgba(0, 229, 255, 0.28);
+    }
+
     .tech-members-wrap {
         --tech-cyan: #00e5ff;
         --tech-border: rgba(13, 110, 253, 0.28);
@@ -63,10 +77,11 @@ $oldestMemberId = null;
 $oldestTs       = PHP_INT_MAX;
 
 foreach ($members as $m) {
-    $ts = strtotime((string) ($m['created_at'] ?? $m['joined_at'] ?? '')) ?: PHP_INT_MAX;
-    if ($ts < $oldestTs) {
-        $oldestTs       = $ts;
-        $oldestMemberId = (int) $m['room_member_id'];
+    if ($m['role'] == 'OWNER') {
+        if ($m['user_id'] == $m['owner_user_id']) {
+
+            $oldestMemberId = (int) $m['room_member_id'];
+        }
     }
 }
 $roomEncId = encrypt_url((string) $room['room_id']);
@@ -107,7 +122,7 @@ $roomEncId = encrypt_url((string) $room['room_id']);
                 <label class="form-label small mb-1">Hak Akses</label>
                 <select name="role" class="form-select form-select-sm tech-input">
                     <option value="VIEWER">VIEWER</option>
-                    <option value="OWNER">OWNER</option>
+                    <option value="EDITOR">EDITOR</option>
                 </select>
             </div>
             <div class="col-6 col-md-3 d-flex gap-1">
@@ -124,8 +139,9 @@ $roomEncId = encrypt_url((string) $room['room_id']);
         </div>
         <div class="col-5 col-sm-4">
             <select x-model="filterRole" class="form-select form-select-sm tech-input">
-                <option value="ALL">Semua Role</option>
+                <option value="ALL">--Semua Role</option>
                 <option value="OWNER">OWNER</option>
+                <option value="EDITOR">EDITOR</option>
                 <option value="VIEWER">VIEWER</option>
             </select>
         </div>
@@ -144,7 +160,7 @@ $roomEncId = encrypt_url((string) $room['room_id']);
             $role       = strtoupper((string) $m['role']);
             $searchText = strtolower(($m['nama'] ?? '') . ' ' . ($m['email'] ?? '') . ' ' . $role);
             ?>
-            <div class="tech-member-card p-3 <?= $isProtected ? 'is-protected' : '' ?>" data-search="<?= esc($searchText) ?>" data-role="<?= esc($role) ?>" x-show="
+            <div id="card_member_<?= $no ?>" class="tech-member-card p-3 <?= $isProtected ? 'is-protected' : '' ?>" data-search="<?= esc($searchText) ?>" data-role="<?= esc($role) ?>" x-show="
                      (filterRole === 'ALL' || $el.dataset.role === filterRole) &&
                      (search.trim() === '' || $el.dataset.search.includes(search.toLowerCase().trim()))
                  ">
@@ -176,18 +192,21 @@ $roomEncId = encrypt_url((string) $room['room_id']);
                         </button>
                         <ul class="dropdown-menu dropdown-menu-end">
                             <li>
-                                <button type="button" class="dropdown-item small" @click="navigator.clipboard?.writeText('<?= esc((string) $m['user_id']) ?>')">
-                                    <i class="bi bi-clipboard me-1"></i> Salin User ID
+                                <button type="button" class="dropdown-item small" @click="navigator.clipboard?.writeText('<?= esc((string) $m['email']) ?>')">
+                                    <i class="bi bi-clipboard me-1"></i> Salin Email
                                 </button>
                             </li>
                             <li>
                                 <hr class="dropdown-divider">
                             </li>
-                            <li>
-                                <button type="button" class="dropdown-item small text-danger <?= $isProtected ? 'disabled' : '' ?>" <?= $isProtected ? 'disabled aria-disabled="true"' : '' ?> hx-post="<?= base_url("room/{$roomEncId}/members/{$memberId}/delete") ?>" hx-target="#roomMembersContainer" hx-swap="outerHTML" hx-confirm="Hapus member ini dari room?">
-                                    <i class="bi bi-trash3 me-1"></i> Hapus Member
-                                </button>
-                            </li>
+                            <?php if (!$isProtected) : ?>
+                                <li>
+                                    <button type="button" class="dropdown-item d-flex align-items-center gap-2 text-danger btn_confirm" hx-delete="<?= base_url($controller . '/member_delete') ?>" data-title="Hapus Member ?" data-text='a.n "<?= $m['nama'] ?>" akan dihapus dari room ini.' hx-vals='{"id":"<?= encrypt_url($memberId) ?>","card_member":"card_member_<?= $no ?>"}' data-confirm="Ya, Hapus" hx-target="#roomMembers_return" hx-swap="innerHTML">
+                                        <i class="bi bi-trash"></i> Hapus Member
+                                    </button>
+                                </li>
+                            <?php endif ?>
+
                         </ul>
                     </div>
                 </div>
@@ -195,24 +214,45 @@ $roomEncId = encrypt_url((string) $room['room_id']);
                 <!-- Opsi utama: On/Off Akses & Hak Akses -->
                 <div class="row g-2 mt-2 pt-2 border-top border-secondary-subtle align-items-center">
                     <div class="col-12 col-sm-6">
+
                         <div class="form-check form-switch m-0">
-                            <input class="form-check-input" type="checkbox" role="switch" id="access_<?= $no ?>" <?= $isActive ? 'checked' : '' ?> <?= $isProtected ? 'disabled' : '' ?> hx-post="<?= base_url($controller . '/switch_access') ?>" hx-target="#roomMembers_return" hx-swap="innerHTML" hx-vals='js:{ status_akses: document.getElementById("access_<?= $no ?>").checked ? 1 : 0, id:"<?= encrypt_url($memberId) ?>" }'>
+                            <?php if (!$isProtected) : ?>
+                                <input class="form-check-input" type="checkbox" role="switch" id="access_<?= $no ?>" <?= $isActive ? 'checked' : '' ?> <?= $isProtected ? 'disabled' : '' ?> hx-put="<?= base_url($controller . '/switch_access') ?>" hx-target="#roomMembers_return" hx-swap="innerHTML" hx-vals='js:{ status_akses: document.getElementById("access_<?= $no ?>").checked ? 1 : 0, id:"<?= encrypt_url($memberId) ?>" }' onchange="const lbl = this.nextElementSibling.querySelector('strong'); lbl.textContent = this.checked ? 'ON' : 'OFF'; lbl.className = this.checked ? 'text-success' : 'text-secondary';">
+                            <?php endif ?>
+
                             <label class="form-check-label small" for="access_<?= $no ?>">
-                                Akses: <strong class="<?= $isActive ? 'text-success' : 'text-secondary' ?>">
-                                    <?= $isActive ? 'ON' : 'OFF' ?>
-                                </strong>
+                                Akses: <strong class="<?= $isActive ? 'text-success' : 'text-secondary' ?>"><?= $isActive ? 'ON' : 'OFF' ?></strong>
                             </label>
                         </div>
                     </div>
 
-                    <div class="col-12 col-sm-6">
-                        <select class="form-select form-select-sm tech-input" aria-label="Hak Akses" <?= $isProtected ? 'disabled' : '' ?> hx-post="<?= base_url("room/{$roomEncId}/members/{$memberId}/role") ?>" hx-target="#roomMembersContainer" hx-swap="outerHTML" hx-trigger="change" name="role">
-                            <option value="OWNER" <?= $role === 'OWNER' ? 'selected' : '' ?>>OWNER</option>
-                            <option value="VIEWER" <?= $role === 'VIEWER' ? 'selected' : '' ?>>VIEWER</option>
-                        </select>
+                    <div class="col-12 col-sm-6 text text-end">
+                        <?php if ($isProtected) : ?>
+                            <span class="badge-owner-tech">
+                                <i class="bi bi-shield-fill-check"></i>
+                                <strong>OWNER</strong>
+                            </span>
+                        <?php else : ?>
+                            <select class="form-select form-select-sm tech-input" aria-label="Hak Akses" <?= $isProtected ? 'disabled' : '' ?> hx-put="<?= base_url($controller . "/role_update") ?>" hx-target="#roomMembers_return" hx-swap="innerHTML" hx-trigger="change" hx-vals='js:{id:"<?= encrypt_url($memberId) ?>", nama_user:"<?= $m['nama'] ?>" }' name="role">
+                                <option value="EDITOR" <?= $role === 'EDITOR' ? 'selected' : '' ?>>EDITOR</option>
+                                <option value="VIEWER" <?= $role === 'VIEWER' ? 'selected' : '' ?>>VIEWER</option>
+                            </select>
+                        <?php endif ?>
+
                     </div>
                 </div>
             </div>
         <?php endforeach; ?>
     </div>
 </div>
+
+<script>
+    $(document).ready(function() {
+        $(document).on('change', '.form-switch input[type="checkbox"]', function() {
+            $(this).next('label').find('strong')
+                .text(this.checked ? 'ON' : 'OFF')
+                .toggleClass('text-success', this.checked)
+                .toggleClass('text-secondary', !this.checked);
+        });
+    });
+</script>

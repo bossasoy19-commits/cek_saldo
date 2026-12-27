@@ -55,9 +55,11 @@ class RoomMemberModel extends Model
     public function getMembersByRoom(int $roomId, bool $onlyActiveAccess = false): array
     {
         $builder = $this->select([
+
             'tbl_room_member.room_member_id',
             'tbl_room_member.room_id',
             'tbl_room_member.user_id',
+            'tbl_room.owner_user_id',
             'tbl_room_member.role',
             'tbl_room_member.status_akses',
             'tbl_room_member.joined_at',
@@ -75,7 +77,7 @@ class RoomMemberModel extends Model
 
         // OWNER tampil di atas, lalu urutan bergabung
         return $builder
-            ->orderBy("FIELD(tbl_room_member.role, 'OWNER', 'VIEWER')", '', false)
+            ->orderBy("FIELD(tbl_room_member.role, 'OWNER', 'EDITOR', 'VIEWER')", '', false)
             ->orderBy('tbl_room_member.joined_at', 'ASC')
             ->findAll();
     }

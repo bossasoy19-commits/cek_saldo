@@ -61,42 +61,42 @@ CREATE TABLE `tbl_account` (
   KEY `tbl_account_parent_id_foreign` (`parent_id`),
   CONSTRAINT `tbl_account_parent_id_foreign` FOREIGN KEY (`parent_id`) REFERENCES `tbl_account` (`account_id`) ON DELETE CASCADE ON UPDATE SET NULL,
   CONSTRAINT `tbl_account_room_id_foreign` FOREIGN KEY (`room_id`) REFERENCES `tbl_room` (`room_id`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=854 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=1170 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 /*Data for the table `tbl_account` */
 
 insert  into `tbl_account`(`account_id`,`room_id`,`kode_akun`,`nama_akun`,`parent_id`,`kelompok_akun`,`saldo_normal`,`is_wallet`,`jenis_wallet`,`created_at`,`created_by`,`updated_at`,`updated_by`,`deleted_at`,`deleted_by`) values 
-(816,36,'1-1000','Aset Lancar',NULL,1,'DEBIT',0,NULL,'2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
-(817,36,'2-1000','Kewajiban / Utang',NULL,2,'KREDIT',0,NULL,'2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
-(818,36,'3-1000','Ekuitas / Modal',NULL,3,'KREDIT',0,NULL,'2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
-(819,36,'4-1000','Pendapatan',NULL,4,'KREDIT',0,NULL,'2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
-(820,36,'5-1000','Beban / Pengeluaran',NULL,5,'DEBIT',0,NULL,'2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
-(821,36,'3-9000','Modal / Saldo Awal',818,3,'KREDIT',0,NULL,'2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
-(822,36,'4-1001','Uang Saku / Kiriman',819,4,'KREDIT',0,NULL,'2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
-(823,36,'4-1002','Gaji / Upah Utama',819,4,'KREDIT',0,NULL,'2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
-(824,36,'4-1003','Pendapatan Sampingan / Freelance',819,4,'KREDIT',0,NULL,'2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
-(825,36,'4-1004','Pendapatan Keluarga / Usaha Bersama',819,4,'KREDIT',0,NULL,'2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
-(826,36,'4-1005','Hasil Penjualan / Bisnis Online',819,4,'KREDIT',0,NULL,'2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
-(827,36,'4-1006','Investasi / Dividen / Bunga',819,4,'KREDIT',0,NULL,'2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
-(828,36,'4-1007','Bonus / Insentif / THR',819,4,'KREDIT',0,NULL,'2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
-(829,36,'4-1102','Hadiah',819,4,'KREDIT',0,NULL,'2026-12-20 09:41:02',57,'2026-12-20 14:03:35',57,NULL,NULL),
-(830,36,'4-1101','Pendapatan Lain-lain',819,4,'KREDIT',0,NULL,'2026-12-20 09:41:02',57,'2026-12-20 14:03:21',57,NULL,NULL),
-(831,36,'5-1102','Makan & Minum',820,5,'DEBIT',0,NULL,'2026-12-20 09:41:02',57,'2026-12-20 14:06:26',57,NULL,NULL),
-(832,36,'5-1002','Transportasi & Bensin',820,5,'DEBIT',0,NULL,'2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
-(833,36,'5-1003','Belanja Bulanan / Rumah Tangga',820,5,'DEBIT',0,NULL,'2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
-(834,36,'4-1103','Pulsa, Paket Data & Internet232',819,4,'KREDIT',0,NULL,'2026-12-20 09:41:02',57,'2026-12-20 14:05:08',57,NULL,NULL),
-(835,36,'5-1005','Kost / Tempat Tinggal & Utilitas',820,5,'DEBIT',0,NULL,'2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
-(836,36,'5-1006','Pendidikan / Kuliah',820,5,'DEBIT',0,NULL,'2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
-(837,36,'5-1007','Hiburan & Gaya Hidup',820,5,'DEBIT',0,NULL,'2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
-(838,36,'5-1008','Cicilan / Utang & Paylater',820,5,'DEBIT',0,NULL,'2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
-(839,36,'5-1009','Kesehatan & Obat-obatan',820,5,'DEBIT',0,NULL,'2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
-(841,36,'5-1100','Beban Lain-lain435',820,5,'DEBIT',0,NULL,'2026-12-20 09:41:02',57,'2026-12-20 14:05:38',57,NULL,NULL),
-(842,36,'1-2001','Piutang',816,1,'DEBIT',0,NULL,'2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
-(843,36,'2-1001','Hutang',817,2,'KREDIT',0,NULL,'2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
-(844,36,'1-1006','Tunai',816,1,'DEBIT',1,'CASH','2026-12-20 09:41:02',57,'2026-12-20 14:01:06',57,NULL,NULL),
-(845,36,'1-1002','BRI',816,1,'DEBIT',1,'BANK','2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
-(846,36,'1-1003','OVO',816,1,'DEBIT',1,'EWALLET','2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
-(853,36,'1-1009','Shopee',816,1,'DEBIT',1,'EWALLET','2026-12-20 13:53:10',57,'2026-12-20 14:18:28',57,NULL,NULL);
+(1139,47,'1-1000','Aset Lancar',NULL,1,'DEBIT',0,NULL,'2026-12-26 22:20:40',57,NULL,NULL,NULL,NULL),
+(1140,47,'2-1000','Kewajiban / Utang',NULL,2,'KREDIT',0,NULL,'2026-12-26 22:20:40',57,NULL,NULL,NULL,NULL),
+(1141,47,'3-1000','Ekuitas / Modal',NULL,3,'KREDIT',0,NULL,'2026-12-26 22:20:40',57,NULL,NULL,NULL,NULL),
+(1142,47,'4-1000','Pendapatan',NULL,4,'KREDIT',0,NULL,'2026-12-26 22:20:40',57,NULL,NULL,NULL,NULL),
+(1143,47,'5-1000','Beban / Pengeluaran',NULL,5,'DEBIT',0,NULL,'2026-12-26 22:20:40',57,NULL,NULL,NULL,NULL),
+(1144,47,'3-9000','Modal / Saldo Awal',1141,3,'KREDIT',0,NULL,'2026-12-26 22:20:40',57,NULL,NULL,NULL,NULL),
+(1145,47,'4-1001','Uang Saku / Kiriman',1142,4,'KREDIT',0,NULL,'2026-12-26 22:20:40',57,NULL,NULL,NULL,NULL),
+(1146,47,'4-1002','Gaji / Upah Utama',1142,4,'KREDIT',0,NULL,'2026-12-26 22:20:40',57,NULL,NULL,NULL,NULL),
+(1147,47,'4-1003','Pendapatan Sampingan / Freelance',1142,4,'KREDIT',0,NULL,'2026-12-26 22:20:40',57,NULL,NULL,NULL,NULL),
+(1148,47,'4-1004','Pendapatan Keluarga / Usaha Bersama',1142,4,'KREDIT',0,NULL,'2026-12-26 22:20:40',57,NULL,NULL,NULL,NULL),
+(1149,47,'4-1005','Hasil Penjualan / Bisnis Online',1142,4,'KREDIT',0,NULL,'2026-12-26 22:20:40',57,NULL,NULL,NULL,NULL),
+(1150,47,'4-1006','Investasi / Dividen / Bunga',1142,4,'KREDIT',0,NULL,'2026-12-26 22:20:40',57,NULL,NULL,NULL,NULL),
+(1151,47,'4-1007','Bonus / Insentif / THR',1142,4,'KREDIT',0,NULL,'2026-12-26 22:20:40',57,NULL,NULL,NULL,NULL),
+(1152,47,'4-1008','Hadiah / Cashback / Refund',1142,4,'KREDIT',0,NULL,'2026-12-26 22:20:40',57,NULL,NULL,NULL,NULL),
+(1153,47,'4-1099','Pendapatan Lain-lain',1142,4,'KREDIT',0,NULL,'2026-12-26 22:20:40',57,NULL,NULL,NULL,NULL),
+(1154,47,'5-1001','Makan & Minum',1143,5,'DEBIT',0,NULL,'2026-12-26 22:20:40',57,NULL,NULL,NULL,NULL),
+(1155,47,'5-1002','Transportasi & Bensin',1143,5,'DEBIT',0,NULL,'2026-12-26 22:20:40',57,NULL,NULL,NULL,NULL),
+(1156,47,'5-1003','Belanja Bulanan / Rumah Tangga',1143,5,'DEBIT',0,NULL,'2026-12-26 22:20:40',57,NULL,NULL,NULL,NULL),
+(1157,47,'5-1004','Pulsa, Paket Data & Internet',1143,5,'DEBIT',0,NULL,'2026-12-26 22:20:40',57,NULL,NULL,NULL,NULL),
+(1158,47,'5-1005','Kost / Tempat Tinggal & Utilitas',1143,5,'DEBIT',0,NULL,'2026-12-26 22:20:40',57,NULL,NULL,NULL,NULL),
+(1159,47,'5-1006','Pendidikan / Kuliah',1143,5,'DEBIT',0,NULL,'2026-12-26 22:20:40',57,NULL,NULL,NULL,NULL),
+(1160,47,'5-1007','Hiburan & Gaya Hidup',1143,5,'DEBIT',0,NULL,'2026-12-26 22:20:40',57,NULL,NULL,NULL,NULL),
+(1161,47,'5-1008','Cicilan / Utang & Paylater',1143,5,'DEBIT',0,NULL,'2026-12-26 22:20:40',57,NULL,NULL,NULL,NULL),
+(1162,47,'5-1009','Kesehatan & Obat-obatan',1143,5,'DEBIT',0,NULL,'2026-12-26 22:20:40',57,NULL,NULL,NULL,NULL),
+(1163,47,'5-1010','Sedekah & Sosial',1143,5,'DEBIT',0,NULL,'2026-12-26 22:20:40',57,NULL,NULL,NULL,NULL),
+(1164,47,'5-1099','Beban Lain-lain',1143,5,'DEBIT',0,NULL,'2026-12-26 22:20:40',57,NULL,NULL,NULL,NULL),
+(1165,47,'1-2001','Piutang',1139,1,'DEBIT',0,NULL,'2026-12-26 22:20:40',57,NULL,NULL,NULL,NULL),
+(1166,47,'2-1001','Hutang',1140,2,'KREDIT',0,NULL,'2026-12-26 22:20:40',57,NULL,NULL,NULL,NULL),
+(1167,47,'1-1001','Tunai',1139,1,'DEBIT',1,'CASH','2026-12-26 22:20:40',57,NULL,NULL,NULL,NULL),
+(1168,47,'1-1002','BRI',1139,1,'DEBIT',1,'BANK','2026-12-26 22:20:40',57,NULL,NULL,NULL,NULL),
+(1169,47,'1-1003','OVO',1139,1,'DEBIT',1,'EWALLET','2026-12-26 22:20:40',57,NULL,NULL,NULL,NULL);
 
 /*Table structure for table `tbl_account_snapshot` */
 
@@ -132,7 +132,7 @@ CREATE TABLE `tbl_log` (
   `user_agent` text DEFAULT NULL,
   `created_at` datetime DEFAULT current_timestamp(),
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=353 DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=526 DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 /*Data for the table `tbl_log` */
 
@@ -224,7 +224,180 @@ insert  into `tbl_log`(`id`,`user_id`,`aktivitas`,`modul`,`ip_address`,`user_age
 (349,57,'Delete account #849','account/delete','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-20 12:00:41'),
 (350,57,'Delete account #840','account/delete','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-20 12:18:09'),
 (351,57,'Delete account #850','account/delete','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-20 13:49:14'),
-(352,57,'Delete account #852','account/delete','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-20 13:52:58');
+(352,57,'Delete account #852','account/delete','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-20 13:52:58'),
+(353,57,'Login Berhasil, username :085296071772','auth/proccess','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-21 21:27:52'),
+(354,57,'Login Berhasil, username :085296071772','auth/proccess','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-26 08:26:49'),
+(355,57,'logout nama:Jhoni Bambang Sutejo','auth/logout','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-26 09:30:31'),
+(356,57,'Login Berhasil, username :085296071772','auth/proccess','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-26 09:30:39'),
+(357,57,'logout nama:Jhoni Bambang Sutejo','auth/logout','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-26 09:33:58'),
+(358,57,'Login Berhasil, username :085296071772','auth/proccess','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-26 09:34:04'),
+(359,57,'logout nama:Jhoni Bambang Sutejo','auth/logout','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-26 09:34:44'),
+(360,57,'Login Berhasil, username :085296071772','auth/proccess','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-26 09:34:50'),
+(361,57,'logout nama:Jhoni Bambang Sutejo','auth/logout','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-26 09:35:00'),
+(362,57,'Login Berhasil, username :085296071772','auth/proccess','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-26 09:36:00'),
+(363,57,'logout nama:Jhoni Bambang Sutejo','auth/logout','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-26 10:06:08'),
+(364,57,'Login Berhasil, username :085296071772','auth/proccess','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-26 10:18:33'),
+(365,57,'logout nama:Jhoni Bambang Sutejo','auth/logout','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-26 10:19:57'),
+(366,57,'Login Berhasil, username :085296071772','auth/proccess','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-26 10:20:03'),
+(367,57,'logout nama:Jhoni Bambang Sutejo','auth/logout','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-26 10:25:40'),
+(368,57,'Login Berhasil, username :085296071772','auth/proccess','::1','Mozilla/5.0 (Linux; Android 14; SM-A556B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36','2026-12-26 10:27:08'),
+(369,57,'logout nama:Jhoni Bambang Sutejo','auth/logout','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-26 10:46:46'),
+(370,57,'Login Berhasil, username :085296071772','auth/proccess','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-26 10:46:51'),
+(371,57,'logout nama:Jhoni Bambang Sutejo','auth/logout','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-26 11:24:12'),
+(372,57,'Login Berhasil, username :085296071772','auth/proccess','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-26 11:24:17'),
+(373,57,'logout nama:Jhoni Bambang Sutejo','auth/logout','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-26 12:06:33'),
+(374,57,'Login Berhasil, username :085296071772','auth/proccess','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-26 12:06:38'),
+(375,57,'logout nama:Jhoni Bambang Sutejo','auth/logout','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-26 14:00:31'),
+(376,57,'Login Berhasil, username :085296071772','auth/proccess','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-26 14:03:03'),
+(377,57,'logout nama:Jhoni Bambang Sutejo','auth/logout','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-26 14:19:51'),
+(378,57,'Login Berhasil, username :085296071772','auth/proccess','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-26 14:19:58'),
+(379,57,'logout nama:Jhoni Bambang Sutejo','auth/logout','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-26 16:04:17'),
+(380,57,'Login Berhasil, username :085296071772','auth/proccess','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-26 16:04:29'),
+(381,57,'logout nama:Jhoni Bambang Sutejo','auth/logout','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-26 16:26:40'),
+(382,57,'Login Berhasil, username :085296071772','auth/proccess','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-26 16:26:49'),
+(383,57,'Delete account #1132','account/delete','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-26 17:25:27'),
+(384,57,'Delete room #44','room/delete','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-26 19:30:50'),
+(385,57,'Delete room #46','room/delete','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-26 19:33:38'),
+(386,57,'Delete room #44','room/delete','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-26 21:04:38'),
+(387,57,'Delete room #45','room/delete','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-26 21:05:55'),
+(388,57,'Delete room #46','room/delete','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-26 21:06:02'),
+(389,57,'Delete room #44','room/hapus_selamanya','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-26 21:39:14'),
+(390,57,'Delete room #46','room/hapus_selamanya','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-26 21:45:05'),
+(391,57,'Delete room #45','room/restore','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-26 21:45:13'),
+(392,57,'Delete room #45','room/delete','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-26 21:48:51'),
+(393,57,'Delete room #45','room/restore','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-26 21:49:19'),
+(394,57,'Delete room #45','room/delete','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-26 21:50:23'),
+(395,57,'logout nama:Jhoni Bambang Sutejo','auth/logout','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-26 22:04:12'),
+(396,57,'Login Berhasil, username :085296071772','auth/proccess','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-26 22:04:20'),
+(397,57,'Delete room #45','room/restore','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-26 22:07:08'),
+(398,57,'Delete room #45','room/delete','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-26 22:07:25'),
+(399,57,'Delete room #45','room/hapus_selamanya','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-26 22:10:50'),
+(400,57,'Delete room #47','room/delete','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-26 22:20:51'),
+(401,57,'Delete room #47','room/restore','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-26 22:26:50'),
+(402,57,'Delete room #47','room/delete','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-26 22:30:18'),
+(403,57,'Delete room #47','room/restore','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-26 22:35:30'),
+(404,57,'Delete room #47','room/delete','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-26 22:39:11'),
+(405,57,'Delete room #47','room/restore','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-26 22:39:23'),
+(406,57,'Delete room #47','room/delete','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-26 22:46:57'),
+(407,57,'Delete room #47','room/restore','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-26 22:47:49'),
+(408,57,'Delete room #47','room/delete','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-26 22:47:58'),
+(409,57,'Delete room #47','room/restore','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-26 22:49:08'),
+(410,57,'Delete room #47','room/delete','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-26 22:49:23'),
+(411,57,'Login Berhasil, username :085296071772','auth/proccess','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 08:02:49'),
+(412,57,'Login Berhasil, username :085296071772','auth/proccess','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0','2026-12-27 08:14:24'),
+(413,57,'Delete room #47','room/restore','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 08:23:06'),
+(414,57,'Delete room #47','room/delete','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 08:23:34'),
+(415,57,'Delete room #47','room/restore','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 08:33:22'),
+(416,57,'Delete room #47','room/delete','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 08:33:42'),
+(417,57,'Delete room #47','room/restore','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 08:34:23'),
+(418,57,'Update Room Keuangan Pribadi2 berhasil','room/update_room','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 10:19:38'),
+(419,57,'Update Room Keuangan Pribadi2 berhasil','room/update_room','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 10:21:55'),
+(420,57,'Update Room Keuangan Pribadi2 berhasil','room/update_room','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 10:23:11'),
+(421,57,'Update Room Keuangan Pribadi2 berhasil','room/update_room','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 10:24:01'),
+(422,57,'Login Berhasil, username :085296071772','auth/proccess','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0','2026-12-27 10:49:45'),
+(423,57,'Update Room Keuangan Pribadi2 berhasil','room/update_room','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0','2026-12-27 10:50:12'),
+(424,57,'Update Room Keuangan Pribadi berhasil','room/update_room','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 10:52:53'),
+(425,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 12:30:57'),
+(426,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 12:31:24'),
+(427,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 12:31:33'),
+(428,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 12:32:10'),
+(429,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 12:33:16'),
+(430,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 12:34:49'),
+(431,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 12:34:55'),
+(432,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 12:35:06'),
+(433,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 12:35:14'),
+(434,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 12:35:18'),
+(435,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 12:38:25'),
+(436,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 12:38:33'),
+(437,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 13:10:14'),
+(438,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 13:10:36'),
+(439,57,'Login Berhasil, username :085296071772','auth/proccess','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 16:21:18'),
+(440,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 16:21:41'),
+(441,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 16:21:44'),
+(442,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 16:21:47'),
+(443,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 16:39:03'),
+(444,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 16:50:38'),
+(445,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 16:50:42'),
+(446,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 16:50:47'),
+(447,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 16:50:50'),
+(448,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 16:50:53'),
+(449,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 16:50:56'),
+(450,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 16:51:07'),
+(451,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 16:51:08'),
+(452,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 16:51:08'),
+(453,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 16:51:09'),
+(454,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 16:51:09'),
+(455,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 16:51:10'),
+(456,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 16:51:10'),
+(457,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 16:51:10'),
+(458,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 16:51:11'),
+(459,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 16:51:11'),
+(460,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 16:51:11'),
+(461,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 16:51:17'),
+(462,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 16:51:26'),
+(463,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 16:53:55'),
+(464,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 16:53:56'),
+(465,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 16:58:00'),
+(466,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 16:58:01'),
+(467,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 16:58:03'),
+(468,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 16:58:20'),
+(469,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 16:58:22'),
+(470,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 17:02:57'),
+(471,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 17:02:59'),
+(472,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 17:03:06'),
+(473,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 17:03:07'),
+(474,57,'Perbarui Role Member Room  berhasil','room/role_update','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 17:08:01'),
+(475,57,'Perbarui Role Member Room  berhasil','room/role_update','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 17:08:05'),
+(476,57,'Perbarui Role Member Room  berhasil','room/role_update','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 17:08:08'),
+(477,57,'Perbarui Role Member Room  berhasil','room/role_update','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 17:08:19'),
+(478,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 17:08:54'),
+(479,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 17:08:55'),
+(480,57,'Perbarui Role Member Room  berhasil','room/role_update','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 17:09:04'),
+(481,57,'Perbarui Role Member Room  berhasil','room/role_update','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 17:09:07'),
+(482,57,'Perbarui Role Member Room  berhasil','room/role_update','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 17:09:11'),
+(483,57,'Perbarui Role Member Room  berhasil','room/role_update','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 17:09:45'),
+(484,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 17:09:49'),
+(485,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 17:10:03'),
+(486,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 17:14:37'),
+(487,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 17:14:38'),
+(488,57,'Perbarui Role Member Room  berhasil','room/role_update','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 17:14:58'),
+(489,57,'Perbarui Role Member Room  berhasil','room/role_update','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 17:14:59'),
+(490,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 17:15:49'),
+(491,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 17:15:49'),
+(492,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 17:16:20'),
+(493,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 17:16:32'),
+(494,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 17:16:43'),
+(495,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 17:16:55'),
+(496,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 17:17:07'),
+(497,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 17:20:00'),
+(498,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 17:20:04'),
+(499,57,'Perbarui Role Member Room  berhasil','room/role_update','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 17:20:17'),
+(500,57,'Perbarui Role Member Room  berhasil','room/role_update','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 17:20:23'),
+(501,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 17:20:38'),
+(502,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 17:20:45'),
+(503,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 17:20:47'),
+(504,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 17:20:53'),
+(505,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 17:22:40'),
+(506,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 17:23:09'),
+(507,57,'Perbarui Role Member Room  berhasil','room/role_update','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 17:23:14'),
+(508,57,'Perbarui Role Member Room  berhasil','room/role_update','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 17:23:19'),
+(509,57,'Perbarui Role Member Room  berhasil','room/role_update','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 17:34:27'),
+(510,57,'Perbarui Role Member Room  berhasil','room/role_update','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 17:34:31'),
+(511,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 17:34:44'),
+(512,57,'Perbarui Role Member Room  berhasil','room/role_update','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 17:45:59'),
+(513,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 17:55:59'),
+(514,57,'Perbarui Role Member Room  berhasil','room/role_update','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 17:56:22'),
+(515,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 17:56:33'),
+(516,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 17:56:36'),
+(517,57,'Delete room #47','room/member_delete','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 18:00:46'),
+(518,57,'Delete room #50','room/member_delete','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 18:11:31'),
+(519,57,'Delete room #49','room/member_delete','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 18:11:44'),
+(520,57,'Delete room #51','room/member_delete','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 18:14:55'),
+(521,57,'Delete room #52','room/member_delete','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 18:15:05'),
+(522,57,'Switch Member Room  berhasil','room/switch_access','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 18:15:57'),
+(523,57,'Delete room #53','room/member_delete','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 18:16:04'),
+(524,57,'Delete room #47','room/delete','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 18:20:23'),
+(525,57,'Delete room #47','room/restore','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36','2026-12-27 18:20:53');
 
 /*Table structure for table `tbl_package` */
 
@@ -295,6 +468,7 @@ CREATE TABLE `tbl_room` (
   `jenis_room` tinyint(1) NOT NULL DEFAULT 1,
   `owner_user_id` bigint(20) unsigned NOT NULL,
   `status_room` tinyint(1) NOT NULL DEFAULT 1,
+  `keterangan` text DEFAULT NULL,
   `created_at` datetime DEFAULT NULL,
   `created_by` bigint(20) unsigned DEFAULT NULL,
   `updated_at` datetime DEFAULT NULL,
@@ -304,12 +478,12 @@ CREATE TABLE `tbl_room` (
   PRIMARY KEY (`room_id`),
   KEY `tbl_room_owner_user_id_foreign` (`owner_user_id`),
   CONSTRAINT `tbl_room_owner_user_id_foreign` FOREIGN KEY (`owner_user_id`) REFERENCES `tbl_users` (`user_id`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=37 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=48 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 /*Data for the table `tbl_room` */
 
-insert  into `tbl_room`(`room_id`,`nama_room`,`jenis_room`,`owner_user_id`,`status_room`,`created_at`,`created_by`,`updated_at`,`updated_by`,`deleted_at`,`deleted_by`) values 
-(36,'Keuangan Pribadi',1,57,1,'2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL);
+insert  into `tbl_room`(`room_id`,`nama_room`,`jenis_room`,`owner_user_id`,`status_room`,`keterangan`,`created_at`,`created_by`,`updated_at`,`updated_by`,`deleted_at`,`deleted_by`) values 
+(47,'Keuangan Pribadi',1,57,1,'cvbcvb','2026-12-26 22:20:40',57,'2026-12-27 18:20:53',57,NULL,NULL);
 
 /*Table structure for table `tbl_room_member` */
 
@@ -319,22 +493,25 @@ CREATE TABLE `tbl_room_member` (
   `room_member_id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
   `room_id` bigint(20) unsigned NOT NULL,
   `user_id` bigint(20) unsigned NOT NULL,
-  `role` enum('OWNER','VIEWER') NOT NULL DEFAULT 'VIEWER',
+  `role` enum('OWNER','VIEWER','EDITOR') NOT NULL DEFAULT 'VIEWER',
   `status_akses` tinyint(1) NOT NULL DEFAULT 1,
   `joined_at` datetime DEFAULT NULL,
   `created_at` datetime DEFAULT NULL,
   `created_by` bigint(20) unsigned DEFAULT NULL,
+  `updated_at` datetime DEFAULT NULL,
+  `updated_by` bigint(20) DEFAULT NULL,
   PRIMARY KEY (`room_member_id`),
   UNIQUE KEY `room_id_user_id` (`room_id`,`user_id`),
   KEY `tbl_room_member_user_id_foreign` (`user_id`),
   CONSTRAINT `tbl_room_member_room_id_foreign` FOREIGN KEY (`room_id`) REFERENCES `tbl_room` (`room_id`) ON DELETE CASCADE ON UPDATE CASCADE,
   CONSTRAINT `tbl_room_member_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `tbl_users` (`user_id`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=37 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=55 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 /*Data for the table `tbl_room_member` */
 
-insert  into `tbl_room_member`(`room_member_id`,`room_id`,`user_id`,`role`,`status_akses`,`joined_at`,`created_at`,`created_by`) values 
-(36,36,57,'OWNER',1,'2026-12-20 09:41:02','2026-12-20 09:41:02',57);
+insert  into `tbl_room_member`(`room_member_id`,`room_id`,`user_id`,`role`,`status_akses`,`joined_at`,`created_at`,`created_by`,`updated_at`,`updated_by`) values 
+(46,47,57,'OWNER',1,'2026-12-26 22:20:40','2026-12-26 22:20:40',57,'2026-12-27 17:23:19',NULL),
+(54,47,60,'EDITOR',1,'2026-12-26 22:20:40','2026-12-26 22:20:40',57,'2026-12-27 17:23:19',NULL);
 
 /*Table structure for table `tbl_room_member_permission` */
 
@@ -381,19 +558,12 @@ CREATE TABLE `tbl_transaction` (
   PRIMARY KEY (`transaction_id`),
   KEY `room_id_tanggal_transaksi` (`room_id`,`tanggal_transaksi`),
   CONSTRAINT `tbl_transaction_room_id_foreign` FOREIGN KEY (`room_id`) REFERENCES `tbl_room` (`room_id`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=153 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=231 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 /*Data for the table `tbl_transaction` */
 
 insert  into `tbl_transaction`(`transaction_id`,`room_id`,`no_referensi`,`tanggal_transaksi`,`deskripsi`,`status_transaksi`,`attachment_url`,`created_at`,`created_by`,`updated_at`,`updated_by`,`deleted_at`,`deleted_by`) values 
-(140,36,'INIT-20261220094102','2026-12-20','Pencatatan Saldo Awal Dompet','POSTED',NULL,'2026-12-20 09:41:02',57,NULL,0,NULL,NULL),
-(141,36,'INIT-20261220094102','2026-12-20','Pencatatan Saldo Awal Dompet','POSTED',NULL,'2026-12-20 09:41:02',57,NULL,0,NULL,NULL),
-(143,36,'INIT-20261220094102','2026-12-20','Pencatatan Awal Piutang','POSTED',NULL,'2026-12-20 09:41:02',57,NULL,0,NULL,NULL),
-(144,36,'INIT-20261220094102','2026-12-20','Pencatatan Awal Hutang','POSTED',NULL,'2026-12-20 09:41:02',57,NULL,0,NULL,NULL),
-(149,36,'INC-20261220120630','2026-12-20','dari mama','POSTED',NULL,'2026-12-20 12:06:30',57,'2026-12-20 12:06:30',0,NULL,NULL),
-(150,36,'INC-20261220121114','2026-12-20','','POSTED','[\"uploads\\/transactions\\/57\\/36\\/1797743474_be1e5bd25787cc32a194.jpeg\"]','2026-12-20 12:11:14',57,'2026-12-20 12:11:14',0,NULL,NULL),
-(151,36,'TRF-20261220121602','2026-12-20','','POSTED',NULL,'2026-12-20 12:16:02',57,'2026-12-20 12:16:02',0,NULL,NULL),
-(152,36,'INIT-20261220134932','2026-12-20','Pencatatan Saldo Awal shopee pay','POSTED',NULL,'2026-12-20 13:49:32',57,NULL,0,NULL,NULL);
+(230,47,'INC-20261227084629','2026-12-27','','POSTED',NULL,'2026-12-27 08:46:29',57,'2026-12-27 08:46:29',0,NULL,NULL);
 
 /*Table structure for table `tbl_transaction_detail` */
 
@@ -417,27 +587,13 @@ CREATE TABLE `tbl_transaction_detail` (
   KEY `tbl_transaction_detail_account_id_foreign` (`account_id`),
   CONSTRAINT `tbl_transaction_detail_account_id_foreign` FOREIGN KEY (`account_id`) REFERENCES `tbl_account` (`account_id`) ON DELETE CASCADE,
   CONSTRAINT `tbl_transaction_detail_transaction_id_foreign` FOREIGN KEY (`transaction_id`) REFERENCES `tbl_transaction` (`transaction_id`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=340 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=496 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 /*Data for the table `tbl_transaction_detail` */
 
 insert  into `tbl_transaction_detail`(`transaction_detail_id`,`transaction_id`,`account_id`,`debet`,`kredit`,`keterangan`,`created_at`,`created_by`,`updated_at`,`updated_by`,`deleted_at`,`deleted_by`) values 
-(312,140,844,1000.00,0.00,'Saldo Awal Tunai','2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
-(313,140,821,0.00,1000.00,'Kontribusi Saldo Awal Tunai','2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
-(314,141,845,2000.00,0.00,'Saldo Awal BRI','2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
-(315,141,821,0.00,2000.00,'Kontribusi Saldo Awal BRI','2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
-(318,143,842,500.00,0.00,'Awal Piutang dari: budi','2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
-(319,143,821,0.00,500.00,'Awal Piutang dari: budi','2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
-(320,143,842,100.00,0.00,'Awal Piutang dari: feri','2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
-(321,143,821,0.00,100.00,'Awal Piutang dari: feri','2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
-(322,144,843,0.00,200.00,'Saldo Awal Hutang kepada: riri','2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
-(323,144,821,200.00,0.00,'Saldo Awal Hutang kepada: riri','2026-12-20 09:41:02',57,NULL,NULL,NULL,NULL),
-(332,149,844,5000.00,0.00,'dari mama','2026-12-20 12:06:30',57,'2026-12-20 12:06:30',NULL,NULL,NULL),
-(333,149,822,0.00,5000.00,'dari mama','2026-12-20 12:06:30',57,'2026-12-20 12:06:30',NULL,NULL,NULL),
-(334,150,844,500.00,0.00,'','2026-12-20 12:11:14',57,'2026-12-20 12:11:14',NULL,NULL,NULL),
-(335,150,823,0.00,500.00,'','2026-12-20 12:11:14',57,'2026-12-20 12:11:14',NULL,NULL,NULL),
-(336,151,845,1500.00,0.00,'','2026-12-20 12:16:02',57,'2026-12-20 12:16:02',NULL,NULL,NULL),
-(337,151,844,0.00,1500.00,'','2026-12-20 12:16:02',57,'2026-12-20 12:16:02',NULL,NULL,NULL);
+(494,230,1167,3000.00,0.00,'','2026-12-27 08:46:29',57,'2026-12-27 08:46:29',NULL,NULL,NULL),
+(495,230,1146,0.00,3000.00,'','2026-12-27 08:46:29',57,'2026-12-27 08:46:29',NULL,NULL,NULL);
 
 /*Table structure for table `tbl_user_subscription` */
 
@@ -487,12 +643,14 @@ CREATE TABLE `tbl_users` (
   PRIMARY KEY (`user_id`),
   UNIQUE KEY `email` (`email`),
   UNIQUE KEY `no_wa` (`no_wa`)
-) ENGINE=InnoDB AUTO_INCREMENT=58 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=63 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 /*Data for the table `tbl_users` */
 
 insert  into `tbl_users`(`user_id`,`nama`,`email`,`no_wa`,`password`,`status_akun`,`email_verified_at`,`wa_verified_at`,`created_at`,`created_by`,`updated_at`,`updated_by`,`deleted_at`,`deleted_by`) values 
-(57,'Jhoni Bambang Sutejo','jhonibambangsutejo@gmail.com','085296071772','$2y$10$o4t.jxrSWwevm0Bq8O11AeqjQgq4SRYthLQYwL1l13b5Urm2ea/1.',1,NULL,NULL,'0000-00-00 00:00:00',159753,NULL,NULL,NULL,NULL);
+(57,'Jhoni Bambang Sutejo','jhonibambangsutejo@gmail.com','085296071772','$2y$10$o4t.jxrSWwevm0Bq8O11AeqjQgq4SRYthLQYwL1l13b5Urm2ea/1.',1,NULL,NULL,'0000-00-00 00:00:00',159753,NULL,NULL,NULL,NULL),
+(60,'Andi','andi@gmail.com','08529641','$2y$10$o4t.jxrSWwevm0Bq8O11AeqjQgq4SRYthLQYwL1l13b5Urm2ea/1.',1,NULL,NULL,'0000-00-00 00:00:00',159753,NULL,NULL,NULL,NULL),
+(62,'Arif','arif@gmail.com','08529641545','$2y$10$o4t.jxrSWwevm0Bq8O11AeqjQgq4SRYthLQYwL1l13b5Urm2ea/1.',1,NULL,NULL,'0000-00-00 00:00:00',159753,NULL,NULL,NULL,NULL);
 
 /*Table structure for table `tbl_wa_report` */
 
