@@ -396,3 +396,37 @@ function showToastAndLog(
     }, duration);
   });
 }
+
+function applyRoleVisibility(currentRole) {
+  const activeRole = String(currentRole || "")
+    .trim()
+    .toLowerCase();
+
+  $(".cek_role").each(function () {
+    const $el = $(this);
+    const rawRole = $el.attr("data-role");
+    let allowedRoles = [];
+
+    if (rawRole) {
+      try {
+        const parsed = JSON.parse(rawRole);
+        if (Array.isArray(parsed)) {
+          allowedRoles = parsed.map((r) => String(r).trim().toLowerCase());
+        }
+      } catch (e) {
+        allowedRoles = rawRole
+          .replace(/[\[\]"']/g, "")
+          .split(",")
+          .map((r) => r.trim().toLowerCase())
+          .filter(Boolean);
+      }
+    }
+
+    const isAllowed =
+      allowedRoles.length > 0 && allowedRoles.includes(activeRole);
+
+    // Bersihkan sisa inline display: none dari .hide() sebelumnya
+    this.style.removeProperty("display");
+    $el.toggleClass("d-none", !isAllowed);
+  });
+}

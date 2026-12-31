@@ -8,6 +8,8 @@
             </a>
             <h5 class="fw-bold text-dark m-0">Kelola Akun Keuangan</h5>
         </div>
+
+        <?= view('home/partials/menu_ganti_room') ?>
     </div>
 
     <!-- Accordion Wrapper -->
@@ -34,7 +36,7 @@
                     <!-- Tombol Tambah Dompet -->
                     <div class="d-flex justify-content-between align-items-center mb-3">
                         <span class="small text-muted fw-bold text-uppercase">Daftar Dompet</span>
-                        <button type="button" class="btn btn-sm btn-primary rounded-pill px-3 d-flex align-items-center gap-1" @click.stop="openHtmxModal({ url: '<?= base_url('account/formulir/1') ?>', title: 'Tambah Dompet Baru', mode:'add_dompet' })">
+                        <button type="button" class="btn btn-sm btn-primary rounded-pill px-3 d-flex align-items-center gap-1 cek_role" data-role='["owner","editor"]' @click.stop="openHtmxModal({ url: '<?= base_url('account/formulir/1') ?>', title: 'Tambah Dompet Baru', mode:'add_dompet' })">
                             <i class="bi bi-plus-lg"></i> Tambah
                         </button>
                     </div>
@@ -66,11 +68,11 @@
                                             <span class="text-success small fw-semibold ms-1">Rp <?= formatRupiahSmart($row_d['saldo']) ?></span>
                                         </div>
                                         <div class="d-flex align-items-center gap-1">
-                                            <button type="button" class="btn btn-sm btn-light text-info p-1.5 rounded-2" title="Edit <?= $nama_akun ?>" @click.stop="openHtmxModal({ url: '<?= base_url('account/formulir/1') ?>', title: 'Form Perbaharui Dompet', mode:'edit', id: '<?= encrypt_url($account_id) ?>' })">
+                                            <button type="button" class="btn btn-sm btn-light text-info p-1.5 rounded-2 cek_role" data-role='["owner","editor"]' title="Edit <?= $nama_akun ?>" @click.stop="openHtmxModal({ url: '<?= base_url('account/formulir/1') ?>', title: 'Form Perbaharui Dompet', mode:'edit', id: '<?= encrypt_url($account_id) ?>' })">
                                                 <i class="bi bi-pencil fs-7"></i>
                                             </button>
                                             <?php if ($row_d['saldo'] == 0) : ?>
-                                                <button class="btn btn-sm btn-light text-danger p-1.5 rounded-2 btn_confirm" hx-delete="<?= base_url($controller . '/delete') ?>" data-title="Hapus dompet <?= $nama_akun ?> ?" data-text="Data  yang sudah dihapus tidak dapat dikembalikan." hx-vals='{"id":"<?= encrypt_url($account_id) ?>"}' hx-target="#htmx_target1" hx-swap="innerHTML">
+                                                <button class="btn btn-sm btn-light text-danger p-1.5 rounded-2 btn_confirm cek_role" data-role='["owner","editor"]' hx-delete="<?= base_url($controller . '/delete') ?>" data-title="Hapus dompet <?= $nama_akun ?> ?" data-text="Data  yang sudah dihapus tidak dapat dikembalikan." hx-vals='{"id":"<?= encrypt_url($account_id) ?>"}' hx-target="#htmx_target1" hx-swap="innerHTML">
                                                     <i class="bi bi-trash"></i>
                                                 </button>
                                             <?php endif ?>
@@ -108,7 +110,7 @@
                     <!-- Tombol Tambah Pendapatan -->
                     <div class="d-flex justify-content-between align-items-center mb-3">
                         <span class="small text-muted fw-bold text-uppercase">Daftar Pendapatan</span>
-                        <button type="button" class="btn btn-sm btn-success rounded-pill px-3 d-flex align-items-center gap-1" @click.stop="openHtmxModal({ url: '<?= base_url('account/formulir/4') ?>', title: 'Tambah Akun Pendapatan', mode:'add_akun_pendapatan' })">
+                        <button type="button" class="btn btn-sm btn-success rounded-pill px-3 d-flex align-items-center gap-1 cek_role" data-role='["owner","editor"]' @click.stop="openHtmxModal({ url: '<?= base_url('account/formulir/4') ?>', title: 'Tambah Akun Pendapatan', mode:'add_akun_pendapatan' })">
                             <i class="bi bi-plus-lg"></i> Tambah
                         </button>
                     </div>
@@ -139,11 +141,11 @@
                                             </h6>
                                         </div>
                                         <div class="d-flex align-items-center gap-1">
-                                            <button type="button" class="btn btn-sm btn-light text-info p-1.5 rounded-2" title="Edit <?= $nama_akun ?>" @click.stop="openHtmxModal({ url: '<?= base_url('account/formulir/4') ?>', title: 'Form Perbaharui Akun Pendapatan', mode:'edit', id: '<?= encrypt_url($account_id) ?>' })">
+                                            <button type="button" class="btn btn-sm btn-light text-info p-1.5 rounded-2 cek_role" data-role='["owner","editor"]' title="Edit <?= $nama_akun ?>" @click.stop="openHtmxModal({ url: '<?= base_url('account/formulir/4') ?>', title: 'Form Perbaharui Akun Pendapatan', mode:'edit', id: '<?= encrypt_url($account_id) ?>' })">
                                                 <i class="bi bi-pencil fs-7"></i>
                                             </button>
                                             <?php if ($row_d['saldo'] == 0) : ?>
-                                                <button class="btn btn-sm btn-light text-danger p-1.5 rounded-2 btn_confirm" hx-delete="<?= base_url($controller . '/delete') ?>" data-title="Hapus akun pendapatan" data-text="Yakin mau hapus akun <?= $nama_akun ?> ?" hx-vals='{"id":"<?= encrypt_url($account_id) ?>"}' hx-target="#htmx_target1" hx-swap="innerHTML">
+                                                <button class="btn btn-sm btn-light text-danger p-1.5 rounded-2 btn_confirm cek_role" data-role='["owner","editor"]' hx-delete="<?= base_url($controller . '/delete') ?>" data-title="Hapus akun pendapatan" data-text="Yakin mau hapus akun <?= $nama_akun ?> ?" hx-vals='{"id":"<?= encrypt_url($account_id) ?>"}' hx-target="#htmx_target1" hx-swap="innerHTML">
                                                     <i class="bi bi-trash"></i>
                                                 </button>
                                             <?php endif ?>
@@ -180,7 +182,7 @@
                     <!-- Tombol Tambah Pengeluaran -->
                     <div class="d-flex justify-content-between align-items-center mb-3">
                         <span class="small text-muted fw-bold text-uppercase">Daftar Pengeluaran</span>
-                        <button type="button" class="btn btn-sm btn-danger rounded-pill px-3 d-flex align-items-center gap-1" @click.stop="openHtmxModal({ url: '<?= base_url('account/formulir/5') ?>', title: 'Tambah Akun Pengeluaran', mode:'add_akun_pendapatan' })">
+                        <button type="button" class="btn btn-sm btn-danger rounded-pill px-3 d-flex align-items-center gap-1 cek_role" data-role='["owner","editor"]' @click.stop="openHtmxModal({ url: '<?= base_url('account/formulir/5') ?>', title: 'Tambah Akun Pengeluaran', mode:'add_akun_pendapatan' })">
                             <i class="bi bi-plus-lg"></i> Tambah
                         </button>
                     </div>
@@ -209,10 +211,10 @@
                                             </h6>
                                         </div>
                                         <div class="d-flex align-items-center gap-1">
-                                            <button type="button" class="btn btn-sm btn-light text-info p-1.5 rounded-2" title="Edit <?= $nama_akun ?>" @click.stop="openHtmxModal({ url: '<?= base_url('account/formulir/5') ?>', title: 'Form Perbaharui Akun Pengeluaran', mode:'edit', id: '<?= encrypt_url($account_id) ?>' })">
+                                            <button type="button" class="btn btn-sm btn-light text-info p-1.5 rounded-2 cek_role" data-role='["owner","editor"]' title="Edit <?= $nama_akun ?>" @click.stop="openHtmxModal({ url: '<?= base_url('account/formulir/5') ?>', title: 'Form Perbaharui Akun Pengeluaran', mode:'edit', id: '<?= encrypt_url($account_id) ?>' })">
                                                 <i class="bi bi-pencil fs-7"></i>
                                             </button>
-                                            <button class="btn btn-sm btn-light text-danger p-1.5 rounded-2 btn_confirm" hx-delete="<?= base_url($controller . '/delete') ?>" data-title="Hapus akun pendapatan" data-text="Yakin mau hapus akun <?= $nama_akun ?> ?" hx-vals='{"id":"<?= encrypt_url($account_id) ?>"}' hx-target="#htmx_target1" hx-swap="innerHTML">
+                                            <button class="btn btn-sm btn-light text-danger p-1.5 rounded-2 btn_confirm cek_role" data-role='["owner","editor"]' hx-delete="<?= base_url($controller . '/delete') ?>" data-title="Hapus akun pendapatan" data-text="Yakin mau hapus akun <?= $nama_akun ?> ?" hx-vals='{"id":"<?= encrypt_url($account_id) ?>"}' hx-target="#htmx_target1" hx-swap="innerHTML">
                                                 <i class="bi bi-trash"></i>
                                             </button>
                                         </div>
@@ -232,9 +234,7 @@
 </div>
 
 <script>
-    function account_view() {
-        return {
-
-        }
+    if (typeof window.account_view === "undefined") {
+        window.account_view = () => ({});
     }
 </script>

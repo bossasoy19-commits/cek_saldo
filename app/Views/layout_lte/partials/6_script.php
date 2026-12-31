@@ -70,4 +70,9 @@
             window.Alpine.initTree(evt.detail.target);
         }
     });
+    $(function() {
+        const currentRole =
+            "<?= esc(strtolower((string) session()->get('member_role')), 'js') ?>";
+        applyRoleVisibility(currentRole);
+    });
 </script>

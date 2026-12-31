@@ -129,13 +129,15 @@
                                 })">
                                     <i class="bi bi-info-circle"></i> Detail
                                 </button>
+                                <div class="cek_role" data-role='["owner","editor"]'>
 
-                                <span class="text-muted">|</span>
 
-                                <!-- TOMBOL HAPUS -->
-                                <button type="button" class="btn btn-link text-danger p-0 fs-8 text-decoration-none d-flex align-items-center gap-1 fw-semibold" @click.stop="confirmAndDelete(item.tr_id)">
-                                    <i class="bi bi-trash"></i> Hapus
-                                </button>
+                                    <!-- TOMBOL HAPUS -->
+                                    <button type="button" class="btn btn-link text-danger p-0 fs-8 text-decoration-none d-flex align-items-center gap-1 fw-semibold " @click.stop="confirmAndDelete(item.tr_id)">
+                                        <span class="text-muted">|</span> &nbsp;<i class="bi bi-trash"></i> Hapus
+                                    </button>
+                                </div>
+
                             </div>
 
                         </div>
