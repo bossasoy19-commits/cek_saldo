@@ -7,6 +7,8 @@ use App\Models\AuthModel;
 use App\Models\room\RoomMemberModel;
 use App\Models\room\RoomModel;
 use App\Models\UserModel;
+use CodeIgniter\HTTP\ResponseInterface;
+
 
 class Auth extends BaseController
 {
@@ -40,6 +42,27 @@ class Auth extends BaseController
         $data['file_view'] = $this->folder_ . '/' . $this->controller . '/' . $form;
         return view('layout_lte/section_auth', $data);
     }
+    public function akses_ditolak(): ResponseInterface
+    {
+        $data = [
+            'title'      => 'Akses Ditolak',
+            'data2'      => [],
+            'controller' => $this->controller,
+            'hx_post'    => 'post',
+            'file_view'  => 'layout_lte/partials/403',
+        ];
+
+        $html = view('layout_lte/section_auth', $data);
+
+        return $this->response
+            ->setStatusCode(403)
+            ->setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0, private')
+            ->setHeader('Pragma', 'no-cache')
+            ->setHeader('Expires', 'Thu, 01 Jan 1970 00:00:00 GMT')
+            ->setBody($html);
+    }
+
+
     public function login()
     {
         return $this->index('login');
@@ -212,6 +235,8 @@ class Auth extends BaseController
         session()->destroy();
         return redirect()->to(base_url('login'));
     }
+
+
 
     public function save_first_time($add_room = 0): string
     {
@@ -650,5 +675,44 @@ class Auth extends BaseController
 
         curl_close($curl);
         echo $response;
+    }
+
+
+
+    public function autocomplete(): ResponseInterface
+    {
+        $q = trim((string) $this->request->getGet('q'));
+        if (mb_strlen($q) < 3) {
+            return $this->response->setJSON(['data' => []]);
+        }
+
+        $model = new UserModel();
+
+        $rows = $model
+            ->select('user_id, nama, email, no_wa, status_akun')
+            ->where('deleted_at', null)
+            ->groupStart()
+            ->like('nama', $q)
+            ->orLike('email', $q)
+            ->orLike('no_wa', $q)
+            ->groupEnd()
+            ->orderBy('nama', 'ASC')
+            ->limit(10)
+            ->findAll();
+
+        $data = array_map(static function (array $row): array {
+            $statusLabel = (int) $row['status_akun'] === 1 ? 'AKTIF' : 'NONAKTIF';
+
+            return [
+                'id'       => encrypt_url($row['user_id']),
+                'value'    => $row['nama'] . ' 🆗',
+                'label'    => $row['nama'],
+                'sublabel' => $row['email'] . ($row['no_wa'] ? ' • ' . $row['no_wa'] : ''),
+                'badge'    => $statusLabel,
+                'raw'      => $row,
+            ];
+        }, $rows);
+
+        return $this->response->setJSON(['data' => $data]);
     }
 }

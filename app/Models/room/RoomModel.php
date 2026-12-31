@@ -61,10 +61,16 @@ class RoomModel extends Model
                 'rm.role AS member_role',
                 'rm.status_akses',
                 'rm.joined_at',
+                'u.nama as nama_user'
             ])
             ->join(
                 'tbl_room_member rm',
                 'rm.room_id = tbl_room.room_id AND rm.user_id = ' . $userId,
+                'left'
+            )
+            ->join(
+                'tbl_users u',
+                'u.user_id = tbl_room.owner_user_id',
                 'left'
             )
             ->groupStart()
@@ -77,6 +83,7 @@ class RoomModel extends Model
     public function room(int $userId): array
     {
         return $this->base_room_query($userId)
+            ->orderBy("FIELD(COALESCE(rm.role, 'OWNER'), 'OWNER', 'EDITOR', 'VIEWER')", 'ASC', false)
             ->orderBy('tbl_room.nama_room', 'ASC')
             ->findAll();
     }
@@ -96,7 +103,7 @@ class RoomModel extends Model
         }
         $room_terpilih_id = $room_terpilih['room_id'];
         session()->set('room_id', $room_terpilih_id);
-        session()->set('nama_room',  $room_terpilih['nama_room']);
+        session()->set('nama_room',  $room_terpilih['nama_room'] . '-' . $room_terpilih['nama_user']);
         session()->set('member_role', $room_terpilih['member_role']);
         session()->set('status_akses', $room_terpilih['status_akses']);
         session()->set('joined_at', $room_terpilih['joined_at']);

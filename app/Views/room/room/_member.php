@@ -112,24 +112,56 @@ $roomEncId = encrypt_url((string) $room['room_id']);
 
     <!-- Form tambah member (HTMX) -->
     <div x-show="showAddForm" x-transition class="tech-card p-3 mb-3">
-        <form hx-post="<?= base_url("room/{$roomEncId}/members/add") ?>" hx-target="#roomMembersContainer" hx-swap="outerHTML" class="row g-2 align-items-end">
-            <?= csrf_field() ?>
-            <div class="col-12 col-md-6">
-                <label class="form-label small mb-1">Email / ID User</label>
-                <input type="text" name="user_identifier" class="form-control form-control-sm tech-input" placeholder="email@contoh.com atau user_id" required>
-            </div>
-            <div class="col-6 col-md-3">
-                <label class="form-label small mb-1">Hak Akses</label>
-                <select name="role" class="form-select form-select-sm tech-input">
-                    <option value="VIEWER">VIEWER</option>
-                    <option value="EDITOR">EDITOR</option>
-                </select>
-            </div>
-            <div class="col-6 col-md-3 d-flex gap-1">
-                <button type="submit" class="btn btn-success btn-sm w-100">Simpan</button>
-                <button type="button" class="btn btn-outline-secondary btn-sm" @click="showAddForm = false">Batal</button>
-            </div>
-        </form>
+        <!-- <form hx-post="<?= base_url("room/{$roomEncId}/members/add") ?>" hx-target="#roomMembersContainer" hx-swap="outerHTML" class="row g-2 align-items-end">
+            <?= csrf_field() ?> -->
+
+        <?php
+        echo form_open(
+            base_url($controller . '/add_member'),
+            [
+                'id'           => 'form_datas',
+                'class'        => 'row g-2 align-items-end needs-validation',
+                'novalidate'   => 'novalidate',
+                'autocomplete' => 'off',
+                'data-title'   => 'Tambahkan Member',
+                'data-text'    => 'Nanti member yang dipilih bisa ikut lihat data room kamu.',
+                'data-icon'    => 'question',
+                'data-confirm' => 'Ya, Tambahkan 👥',
+                'data-cancel'  => 'Cek kembali 🔍',
+                'data-method'  => 'POST',
+                'data-target' => '#member_respon',
+            ]
+        );
+        ?>
+        <div class="col-12">
+            <label for="cari_anggota_x99" class="form-label small fw-semibold mb-1">Pengguna Terdaftar</label>
+            <!-- readonly onfocus="this.removeAttribute('readonly');" onblur="this.setAttribute('readonly', true);" -->
+            <input required type="text" name="cari_anggota_x99" id="cari_anggota_x99" class="form-control form-control-sm tech-input my_autocomplete" autocomplete="off" data-url="<?= base_url('auth/autocomplete') ?>" data-on-select="isiFormUser" data-on-clear="clearFormUser" data-min-chars="3" minlength="3" placeholder="Ketik nama, email, atau no WA (min. 3 huruf)...">
+
+            <input type="hidden" id="user_id" name="user_id">
+            <input type="hidden" id="room_id" name="room_id" value="<?= $roomEncId ?>">
+            <input type="hidden" id="user_email" name="email" readonly>
+        </div>
+
+        <div class="col-12 col-sm-6">
+            <label for="role_select" class="form-label small fw-semibold mb-1">Hak Akses</label>
+            <select required id="role_select" name="role" class="form-select form-select-sm tech-input">
+                <option value="VIEWER">VIEWER</option>
+                <option value="EDITOR">EDITOR</option>
+            </select>
+        </div>
+
+        <div class="col-12 col-sm-6 d-flex gap-2">
+            <button type="submit" class="btn btn-success btn-sm flex-grow-1">
+                Simpan
+            </button>
+            <button type="button" class="btn btn-outline-secondary btn-sm" @click="showAddForm = false">
+                Batal
+            </button>
+        </div>
+        <?= form_close() ?>
+        <hr>
+        <div id="member_respon"></div>
     </div>
 
     <!-- Filter ringan untuk mobile/tablet -->
@@ -254,5 +286,17 @@ $roomEncId = encrypt_url((string) $room['room_id']);
                 .toggleClass('text-success', this.checked)
                 .toggleClass('text-secondary', !this.checked);
         });
+
+        // Daftarkan perlakuan berbeda-beda di halaman/modul terkait
+        AutocompleteHandlers.isiFormUser = function(item) {
+            document.getElementById("user_id").value = item.id;
+            document.getElementById("user_email").value = item.raw?.email ?? "";
+            // showToastAndLog(`User ${item.label} dipilih`);
+        };
+
+        AutocompleteHandlers.clearFormUser = function(input) {
+            document.getElementById("user_id").value = "";
+            document.getElementById("user_email").value = "";
+        };
     });
 </script>

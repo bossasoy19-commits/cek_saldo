@@ -69,37 +69,90 @@ class Home extends BaseCrudController
         return view('layout_lte/section', $data);
     }
 
+    // public function switch_room($room_id_en, $back = true)
+    // {
+    //     $user_id = (int) session()->get('user_id');
+    //     // session()->remove([
+    //     //     'room_id',
+    //     //     'member_role',
+    //     //     'status_akses',
+    //     //     'joined_at',
+    //     // ]);
+
+    //     // Validasi user berhak atas room ini (owner atau member aktif)
+    //     $data_room = session()->get('data_room');
+
+    //     if ($data_room) {
+
+    //         $targetRoomId = decrypt_url($room_id_en);
+    //         $index = array_search($targetRoomId, array_column($data_room, 'room_id'), false);
+    //         $room = $index !== false ? $data_room[$index] : null;
+    //     }
+
+    //     if (!$room) {
+    //         return redirect()->back()
+    //             ->with('error', format_huruf('Room yang kamu pilih tidak ditemukan, kamu di alihkan ke room ' . session()->get('nama_room')));
+    //     }
+    //     session()->set('room', $room);
+    //     $this->RoomModel->set_session_room($room);
+    //     // Kirim pesan sukses
+    //     if (!$back) {
+    //         return  redirect()->to('');
+    //     }
+    //     return redirect()->back()
+    //         ->with('success', format_huruf('Room telah diganti ke ' . session()->get('nama_room')));
+    // }
+
     public function switch_room($room_id_en, $back = true)
     {
         $user_id = (int) session()->get('user_id');
-        // session()->remove([
-        //     'room_id',
-        //     'member_role',
-        //     'status_akses',
-        //     'joined_at',
-        // ]);
+        if ($user_id <= 0) {
+            return redirect()->to(site_url('login'));
+        }
 
-        // Validasi user berhak atas room ini (owner atau member aktif)
-        $data_room = session()->get('data_room');
+        $targetRoomId = decrypt_url($room_id_en);
+        if (!is_numeric($targetRoomId) || (int) $targetRoomId <= 0) {
+            return redirect()->to(site_url('home'))
+                ->with('error', format_huruf('Link room tidak valid.'));
+        }
+        $targetRoomId = (int) $targetRoomId;
 
-        if ($data_room) {
+        // $data_room = session()->get('data_room');
+        $data_room = $this->RoomModel->room($user_id);
 
-            $targetRoomId = decrypt_url($room_id_en);
-            $index = array_search($targetRoomId, array_column($data_room, 'room_id'), false);
-            $room = $index !== false ? $data_room[$index] : null;
+        $room      = null;
+
+        if (is_array($data_room) && $data_room !== []) {
+            foreach ($data_room as $item) {
+                if ((int) ($item['room_id'] ?? 0) === $targetRoomId) {
+                    $room = $item;
+                    break;
+                }
+            }
         }
 
         if (!$room) {
-            return redirect()->back()
-                ->with('error', format_huruf('Room yang kamu pilih tidak ditemukan, kamu di alihkan ke room ' . session()->get('nama_room')));
+            $fallbackName = (string) (session()->get('nama_room') ?? 'utama');
+            return redirect()->to(site_url('home'))
+                ->with('error', format_huruf('Room yang kamu pilih tidak ditemukan, kamu dialihkan ke room ' . $fallbackName));
         }
+
+        // Bersihkan key lama dulu sebelum set ulang agar tidak ada sisa role/room lama
+        session()->remove(['room', 'room_id', 'member_role', 'status_akses', 'joined_at']);
         session()->set('room', $room);
+        session()->set('data_room', $data_room);
         $this->RoomModel->set_session_room($room);
-        // Kirim pesan sukses
-        if (!$back) {
-            return  redirect()->to('');
-        }
-        return redirect()->back()
-            ->with('success', format_huruf('Room telah diganti ke ' . session()->get('nama_room')));
+
+        $referer = (string) ($this->request->getHeaderLine('Referer') ?? '');
+        $isFrom403 = str_contains($referer, '/403');
+
+        $targetRedirect = (!$back || $isFrom403 || $referer === '')
+            ? site_url('home')
+            : $referer;
+
+        $newRoomName = (string) (session()->get('nama_room') ?? ($room['nama_room'] ?? ''));
+
+        return redirect()->to($targetRedirect)
+            ->with('success', format_huruf('Room telah diganti ke ' . $newRoomName));
     }
 }

@@ -1,0 +1,103 @@
+.my-ac-wrapper {
+    position: relative;
+}
+
+.my-ac-menu {
+    position: fixed; /* aman di dalam modal / overflow-hidden / DataTable */
+    z-index: 2000;
+    min-width: 280px;
+    max-height: 320px;
+    overflow-y: auto;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(14, 165, 233, 0.35);
+    box-shadow:
+        0 0 0 3px rgba(14, 165, 233, 0.08),
+        0 14px 30px rgba(15, 23, 42, 0.14);
+    color: #0f172a;
+    padding: 6px;
+}
+
+.my-ac-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #0284c7;
+    padding: 5px 10px 7px;
+    border-bottom: 1px solid #e2e8f0;
+    margin-bottom: 4px;
+}
+
+.my-ac-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 9px 11px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.14s ease;
+}
+
+.my-ac-item:hover,
+.my-ac-item.is-active {
+    background: linear-gradient(90deg, rgba(14, 165, 233, 0.12), rgba(56, 189, 248, 0.05));
+    border-color: rgba(14, 165, 233, 0.45);
+    box-shadow: inset 3px 0 0 #0ea5e9;
+}
+
+.my-ac-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.my-ac-badge {
+    font-size: 0.66rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #e0f2fe;
+    border: 1px solid #7dd3fc;
+    color: #0369a1;
+}
+
+.my-ac-meta {
+    font-size: 0.76rem;
+    color: #64748b;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.my-ac-state {
+    padding: 12px;
+    text-align: center;
+    font-size: 0.82rem;
+    color: #64748b;
+}
+
+.my-ac-mark {
+    background: #bae6fd;
+    color: #0c4a6e;
+    padding: 0 2px;
+    border-radius: 3px;
+}
+.my-ac-footer {
+    font-size: 0.72rem;
+    color: #475569;
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    padding: 7px 10px;
+    margin-top: 4px;
+    border-radius: 0 0 8px 8px;
+}

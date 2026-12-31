@@ -15,7 +15,7 @@
             'data-icon' => 'question',
             'data-confirm' => 'Ya, Simpan 💾',
             'data-cancel' => 'Cek kembali 🔍',
-            'data-method' => 'PUT',
+            'data-method' => 'POST',
         ]
     );
     echo f_input(['name' => 'nama_room', 'label' => 'Nama Room', 'value' => $data_lama['nama_room'] ?? ''], 'required');

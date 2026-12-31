@@ -1,40 +1,3 @@
-// document.body.addEventListener("submit", function (evt) {
-//   const form = evt.target;
-
-//   if (form.id !== "form_datas") return;
-
-//   evt.preventDefault(); // stop submit normal
-
-//   // 1. Bootstrap validation
-//   if (!form.checkValidity()) {
-//     form.classList.add("was-validated");
-//     return;
-//   }
-
-//   // 🔥 ambil semua data form
-//   const formData = new FormData(form);
-
-//   // 🔥 convert ke object biar enak dibaca
-//   const data = Object.fromEntries(formData.entries());
-
-//   console.log("DATA FORM:", data);
-
-//   // 2. Confirm
-//   swall(form.dataset.title, form.dataset.text, form.dataset.icon, {
-//     showCancelButton: true,
-//     confirmButtonText: form.dataset.confirm,
-//     cancelButtonText: form.dataset.cancel,
-//   }).then((result) => {
-//     if (!result.isConfirmed) return;
-
-//     htmx.ajax(form.dataset.method || "POST", form.action, {
-//       source: form,
-//       target: form.dataset.target || "#respon_htmx",
-//       swap: "innerHTML",
-//     });
-//   });
-// });
-
 document.body.addEventListener("submit", function (evt) {
   const form = evt.target;
 
@@ -44,6 +7,7 @@ document.body.addEventListener("submit", function (evt) {
 
   if (!form.checkValidity()) {
     form.classList.add("was-validated");
+    showToastAndLog("Perhatikan form yang tidak valid ❗", "warning");
     return;
   }
 
@@ -119,6 +83,53 @@ document.body.addEventListener("htmx:confirm", function (e) {
       hapus_semua_select_table();
     }
   });
+});
+
+document.body.addEventListener("htmx:responseError", function (event) {
+  const xhr = event.detail.xhr;
+  const target = event.detail.target;
+
+  if (!xhr || xhr.status !== 403) {
+    return;
+  }
+
+  // 1. Modal HTMX
+  if (target && target.id === "globalModalBody") {
+    target.innerHTML = xhr.responseText;
+    const titleEl = document.getElementById("globalModalTitle");
+    if (titleEl) {
+      titleEl.innerText = "Akses Ditolak";
+    }
+    return;
+  }
+
+  // 2. Target aksi/list seperti #htmx_target1 (lebih aman pakai notifikasi daripada menimpa list)
+  const pesan = "Akses ditolak untuk role Anda di room ini.";
+
+  if (typeof Swal !== "undefined") {
+    Swal.fire({
+      icon: "error",
+      title: "Akses Ditolak (403)",
+      text: pesan,
+      confirmButtonText: "Saya Mengerti",
+    }).then((res) => {
+      if (res.isConfirmed) {
+        // window.location.assign("/home");
+      }
+    });
+    return;
+  }
+
+  // Fallback jika tidak pakai Swal
+  if (target && target.id === "htmx_target1") {
+    target.insertAdjacentHTML(
+      "beforebegin",
+      `<div class="alert alert-warning alert-dismissible fade show" role="alert">
+        ${pesan}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>`,
+    );
+  }
 });
 
 function openHtmxModal(options = {}) {

@@ -44,24 +44,15 @@
 </script>
 <!--end::OverlayScrollbars Configure-->
 
-<!--begin::Color Mode Toggle-->
-<!-- The light/dark/auto switcher ships in adminlte.js as the ColorMode
-     module (since 4.1) — no page script needed. Only the no-flash snippet
-     in <head> stays inline, because it must run before first paint. -->
-<!--end::Color Mode Toggle-->
-
 <script src="<?= base_url() ?>assets/js/core/jquery-3.7.1.min.js"></script>
 
-
-
 <!-- Sweet Alert -->
-<!-- <script src="<?= base_url() ?>assets/js/plugin/sweetalert/sweetalert.min.js"></script> -->
-
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 <script src="<?= base_url() ?>assets/js/custom/script_func.js"></script>
 <script src="<?= base_url() ?>assets/js/custom/render.js"></script>
 <script src="<?= base_url() ?>assets/js/custom/swall.js"></script>
+<script src="<?= base_url() ?>assets/js/custom/autocomplete.js"></script>
 
 <?= $this->renderSection('script_datatables'); ?>
 <?= $this->renderSection('script_custom'); ?>
@@ -72,15 +63,7 @@
 
 <!-- Alpine.js Core -->
 <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
-<!-- <script>
-    document.addEventListener("htmx:afterSettle", function(evt) {
-        if (window.Alpine) {
-            window.Alpine.discoverUninitializedComponents(function(el) {
-                window.Alpine.initializeComponent(el);
-            });
-        }
-    });
-</script> -->
+
 <script>
     document.addEventListener("htmx:afterSettle", function(evt) {
         if (window.Alpine && evt.detail.target) {

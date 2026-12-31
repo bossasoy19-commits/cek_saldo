@@ -10,6 +10,7 @@ use App\Models\UserGroupModel;
 use App\Models\UserModel;
 use CodeIgniter\HTTP\Message;
 
+
 class User extends BaseCrudController
 {
     protected string $controller = 'user';
@@ -237,4 +238,6 @@ class User extends BaseCrudController
 
     //     return view('layout_lte/alert/success.php', ['title' => 'Data dihapus  🗑', 'text' => 'Data yang dipilih dihapus']);
     // }
+
+
 }

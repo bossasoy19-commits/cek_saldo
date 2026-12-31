@@ -24,6 +24,7 @@ $routes->group('auth', function ($routes) {
     $routes->post('save_first_time', $controller . '::save_first_time', ['filter' => 'auth']);
     $routes->post('save_first_time/(:segment)', $controller . '::save_first_time/$1', ['filter' => 'auth']);
     $routes->post('proccess', $controller . '::proccess'); // /login/proccess
+    $routes->get('autocomplete', $controller . '::autocomplete');
 });
 
 
@@ -34,6 +35,7 @@ $routes->get('logout', 'auth_saldo\Auth::logout');
 $routes->get('history', 'transaction\transaction::history');
 $routes->get('login', 'auth_saldo\Auth::login');
 $routes->get('setup', 'auth_saldo\Auth::setup');
+$routes->get('403', 'auth_saldo\Auth::akses_ditolak');
 $routes->get('add_room', 'auth_saldo\Auth::add_room');
 $routes->post('webhook/fonnte-status', 'Webhook::fonnteStatus');
 $routes->get(
@@ -56,19 +58,19 @@ $routes->group('home', ['filter' => 'auth'], function ($routes) {
 $routes->group('account', ['filter' => 'auth'], function ($routes) {
     $controller = 'coa\account';
     $routes->get('/', $controller . '::index');        // /login
-    $routes->get('formulir/(:segment)', $controller . '::formulir/$1');
-    $routes->post('save_akun/(:segment)', $controller . '::save_akun/$1');
-    $routes->delete('delete', $controller . '::delete');
+    $routes->get('formulir/(:segment)', $controller . '::formulir/$1', ['filter' => 'role:owner,editor']);
+    $routes->post('save_akun/(:segment)', $controller . '::save_akun/$1', ['filter' => 'role:owner,editor']);
+    $routes->delete('delete', $controller . '::delete', ['filter' => 'role:owner,editor']);
 });
 $routes->group('transaction', ['filter' => 'auth'], function ($routes) {
     $controller = 'transaction\transaction';
     $routes->get('/', $controller . '::index');
-    $routes->get('form/(:segment)', $controller . '::form/$1');
-    $routes->post('save/(:segment)', $controller . '::save/$1');
+    $routes->get('form/(:segment)', $controller . '::form/$1', ['filter' => 'role:owner,editor']);
+    $routes->post('save/(:segment)', $controller . '::save/$1', ['filter' => 'role:owner,editor']);
     $routes->get('history', $controller . '::history');
     $routes->get('loadMore', $controller . '::loadMore');
     $routes->get('detail', $controller . '::detail');
-    $routes->delete('delete_transaksi', $controller . '::delete_transaksi');
+    $routes->delete('delete_transaksi', $controller . '::delete_transaksi', ['filter' => 'role:owner,editor']);
 });
 $routes->group('report', ['filter' => 'auth'], function ($routes) {
     $controller = 'report\report';
@@ -88,6 +90,7 @@ $routes->group('room', ['filter' => 'auth'], function ($routes) {
     $routes->put('update_room', $controller . '::update_room');
     $routes->put('switch_access', $controller . '::switch_access');
     $routes->put('role_update', $controller . '::role_update');
+    $routes->post('add_member', $controller . '::add_member');
 });
 
 // $routes->group('user', ['filter' => 'auth'], function ($routes) {

@@ -6,6 +6,7 @@ use App\Controllers\BaseController;
 use App\Controllers\BaseCrudController;
 use App\Models\room\RoomMemberModel;
 use App\Models\room\RoomModel;
+use PHPUnit\Framework\TestStatus\Warning;
 
 class Room extends BaseCrudController
 {
@@ -368,7 +369,9 @@ class Room extends BaseCrudController
             return th_no_alert($th);
         }
 
-        return '<script>showToastAndLog("✔Akses member diperbarui");</script>';
+        $st = $status_akses ? 'ON' : 'OFF';
+
+        return '<script>showToastAndLog("✔Akses member diperbarui menjadi ' . $st . '");</script>';
     }
     public function role_update(): string
     {
@@ -404,5 +407,77 @@ class Room extends BaseCrudController
         }
 
         return '<script>showToastAndLog("✔Role member #' . $nama_user . ' diperbarui");</script>';
+    }
+
+    public function add_member(): string
+    {
+        $input = $this->request->getPost();
+        // $input = $this->request->getRawInput();
+
+
+
+        // ============================================================
+
+        $cari_anggota_x99   = $input['cari_anggota_x99'];
+        if (!str_contains($cari_anggota_x99, '🆗')) {
+            return swall($cari_anggota_x99 . ' tidak valid', 'Pilih kembali dan pastikan divalidasi dengan tanda 🆗', 'warning');
+        }
+        $user_id = decrypt_url($input['user_id']);
+        $room_id = decrypt_url($input['room_id']);
+        $role = $input['role'] ?? 'VIEWER';
+
+        // validasi
+        $data_member1 = $this->RoomMemberModel
+            ->where('room_id', $room_id)
+            ->where('user_id', $user_id)
+            ->countAllResults();
+        if ($data_member1) {
+            return swall(str_replace('🆗', '', $cari_anggota_x99)  . ' sudah ada', 'Cek lagi ya, satu member nggak boleh ganda di room yang sama.', 'warning');
+        }
+
+        $data = [
+            'room_id' => $room_id,
+            'user_id' => $user_id,
+            'role' => ($role),
+            'joined_at' => date('Y-m-d H:i:s'),
+            'created_at' => time(),
+            'created_by' => session()->get('user_id'),
+        ];
+        // save data
+        try {
+            $result = $this->RoomMemberModel->insert($data);
+            if (!$result) {
+                throw new \Exception('Gagal menyimpan member room: ' . implode(', ', $this->IndexModel->errors()));
+            }
+            service('activitylog')->insert(
+                'Tambah member Room ' . $cari_anggota_x99 . ($result ? ' berhasil' : ' gagal'),
+                $this->controller . '/' . __FUNCTION__
+            );
+            if ($result === false) {
+                $errors = $this->IndexModel->errors();
+                return alert(
+                    implode('<br>', $errors)
+                );
+            }
+        } catch (\Throwable $th) {
+            return th_no_alert($th);
+        }
+
+        $pesanSukses = 'Mantap, ' . $cari_anggota_x99 . ' sekarang udah jadi member.';
+
+        return  swall(
+            $title ?? 'Sukses',
+            $pesanSukses,
+            'success',
+            ['position' => 'top-end', 'showConfirmButton' => false, 'timer' => 1000, 'reload' => false]
+        ) .
+            "<script>
+                openHtmxModal({ url: 'http://localhost:8080/room/member',
+                                title: 'Member Room ' + 'Keuangan Pribadi' ,
+                                static: true,
+                                mode : '',
+                                id : '" . encrypt_url($room_id) . "',
+                                size: 'md' })
+            </script>";
     }
 }

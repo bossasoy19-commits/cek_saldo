@@ -12,9 +12,26 @@ foreach ($rooms as $r) {
 }
 ?>
 <div class="dropdown">
-    <button class="btn btn-outline-secondary btn-sm dropdown-toggle d-flex align-items-center gap-1" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-        <i class="bi bi-door-open"></i>
-        <span class="text-truncate" style="max-width: 130px;"><?= esc($activeRoomName) ?></span>
+    <?php
+    $roomRole  = strtoupper((string) ($r['member_role'] ?? ''));
+    $isOwner   = $roomRole === 'OWNER';
+    $ownerInit = (!$isOwner && !empty($r['nama_user'])) ? inisial_string($r['nama_user']) : '';
+
+    $parts = [trim((string) $activeRoomName)];
+    if ($ownerInit !== '') {
+        $parts[] = $ownerInit;
+    }
+    if ($roomRole !== '' && !$isOwner) {
+        $parts[] = $roomRole;
+    }
+    $labelText = implode(' · ', $parts);
+    ?>
+
+    <button class="btn btn-outline-secondary btn-sm dropdown-toggle d-inline-flex align-items-center gap-1 text-start mw-100" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+        <i class="bi bi-door-open flex-shrink-0"></i>
+        <span class="text-nowrap text-md-truncate" style="max-width: 240px;">
+            <?= esc($labelText) ?>
+        </span>
     </button>
     <ul class="dropdown-menu dropdown-menu-end shadow-sm">
         <li class="dropdown-header">Ganti Room</li>
@@ -22,13 +39,39 @@ foreach ($rooms as $r) {
             <li><span class="dropdown-item-text text-muted small"><i class="bi bi-door-closed-fill"></i> Tidak ada room</span></li>
         <?php else : ?>
             <?php foreach ($rooms as $room) : ?>
-                <?php $isCurrent = (int) $room['room_id'] === $activeRoomId; ?>
+                <?php
+                $isCurrent = (int) $room['room_id'] === $activeRoomId;
+                $role      = strtoupper((string) ($room['member_role'] ?? ''));
+                $isOwner   = $role === 'OWNER';
+                $ownerName = trim((string) ($room['nama_user'] ?? ''));
+                $roomName  = trim((string) ($room['nama_room'] ?? ''));
+                $href      = $isCurrent ? '#' : site_url('home/switch_room/' . encrypt_url($room['room_id']));
+
+                $badgeClass = match ($role) {
+                    'OWNER'  => $isCurrent ? 'bg-light text-dark' : 'bg-primary-subtle text-primary',
+                    'EDITOR' => $isCurrent ? 'bg-light text-dark' : 'bg-info-subtle text-info-emphasis',
+                    default  => $isCurrent ? 'bg-light text-dark' : 'bg-secondary-subtle text-secondary',
+                };
+                ?>
                 <li>
-                    <a class="dropdown-item d-flex justify-content-between align-items-center <?= $isCurrent ? 'active fw-semibold' : '' ?>" href="<?= $isCurrent ? '#' : site_url('home/switch_room/' . encrypt_url($room['room_id'])) ?>">
-                        <span class="me-2"><i class="bi bi-dot fs-5"></i><?= esc($room['nama_room'] ?? ('Room #' . $room['room_id'])) ?></span>
-                        <?php if ($isCurrent) : ?>
-                            <i class="bi bi-check2"></i>
-                        <?php endif; ?>
+                    <a class="dropdown-item d-flex align-items-center justify-content-between gap-3 py-2 px-3 <?= $isCurrent ? 'active fw-semibold' : '' ?>" href="<?= $href ?>" <?= $isCurrent ? 'aria-current="true"' : '' ?>>
+                        <div class="d-flex flex-column min-w-0">
+                            <span class="text-truncate"><?= esc($roomName) ?></span>
+                            <?php if (!$isOwner && $ownerName !== '') : ?>
+                                <small class="<?= $isCurrent ? 'text-white-50' : 'text-muted' ?> text-truncate">
+                                    <i class="bi bi-person me-1"></i><?= esc($ownerName) ?>
+                                </small>
+                            <?php endif; ?>
+                        </div>
+
+                        <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                            <span class="badge rounded-pill <?= $badgeClass ?>" style="font-size: 0.68rem;">
+                                <?= esc($role ?: 'MEMBER') ?>
+                            </span>
+                            <?php if ($isCurrent) : ?>
+                                <i class="bi bi-check2 fs-6"></i>
+                            <?php endif; ?>
+                        </div>
                     </a>
                 </li>
             <?php endforeach; ?>

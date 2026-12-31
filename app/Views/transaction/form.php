@@ -51,7 +51,9 @@ function option_wallet($wallets): string
         <span class="badge px-3 py-2 rounded-pill fw-semibold" :class="badgeClass()">
             <i class="bi me-1" :class="badgeIcon()"></i>
             <span x-text="typeLabel()"></span>
+            #<?= session()->get('nama_room') ?>
         </span>
+
     </div>
 
     <!-- MAIN FORM CARD -->

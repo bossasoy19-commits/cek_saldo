@@ -347,21 +347,39 @@ $(".ribuan").each(function () {
   $(this).val(formatRibuan($(this).val()));
 });
 
-function showToastAndLog(message = "Sukses") {
-  console.log("[Toast]", message);
+function showToastAndLog(
+  message = "Sukses",
+  type = "success",
+  duration = 2500,
+) {
+  console.log(`[Toast:${type}]`, message);
 
+  const colors = {
+    success: { bg: "rgba(25, 135, 84, 0.65)", color: "#fff" },
+    danger: { bg: "rgba(220, 53, 69, 0.65)", color: "#fff" },
+    warning: { bg: "rgba(255, 193, 7, 0.55)", color: "#000" },
+    info: { bg: "rgba(13, 202, 240, 0.60)", color: "#000" },
+    primary: { bg: "rgba(13, 110, 253, 0.65)", color: "#fff" },
+    dark: { bg: "rgba(0, 0, 0, 0.55)", color: "#fff" },
+  };
+
+  const theme = colors[type] || colors.dark;
   const $toast = $("<div>", {
     text: message,
     css: {
       position: "fixed",
+      top: "50%",
       left: "50%",
-      bottom: "5.5rem",
-      transform: "translateX(-50%)",
-      backgroundColor: "rgba(0, 0, 0, 0.78)",
-      color: "#fff",
+      transform: "translate(-50%, -50%)",
+      backgroundColor: theme.bg,
+      color: theme.color,
+      backdropFilter: "blur(6px)",
+      WebkitBackdropFilter: "blur(6px)",
       padding: "0.55rem 1rem",
       borderRadius: "0.5rem",
       fontSize: "0.875rem",
+      fontWeight: "500",
+      boxShadow: "0 4px 12px rgba(0, 0, 0, 0.15)",
       zIndex: 9999,
       pointerEvents: "none",
       display: "none",
@@ -375,6 +393,6 @@ function showToastAndLog(message = "Sukses") {
       $toast.fadeOut(250, function () {
         $(this).remove();
       });
-    }, 2500);
+    }, duration);
   });
 }

@@ -68,6 +68,7 @@
 
     <!--begin::Required Plugin(AdminLTE)-->
     <link rel="stylesheet" href="<?= base_url('admin_lte/css/adminlte.css')  ?>" />
+    <link rel="stylesheet" href="<?= base_url('assets/css/custom_css/autocomplete.css')  ?>" />
     <!--end::Required Plugin(AdminLTE)-->
 
     <!-- apexcharts -->

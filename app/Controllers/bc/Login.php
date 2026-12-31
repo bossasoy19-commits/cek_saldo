@@ -34,8 +34,8 @@ class Login extends BaseController
 
     public function proccess()
     {
-        $username = $this->request->getPost('username');
-        $password = $this->request->getPost('password');
+        $username = (string) $this->request->getPost('username');
+        $password = (string) $this->request->getPost('password');
         if (empty(trim($username)) || empty(trim($password))) {
             $html = 'Lengkapi Username & Password !';
             return '<div class="alert alert-danger">' . $html . '</div>';
