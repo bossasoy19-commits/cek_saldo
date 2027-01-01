@@ -66,9 +66,7 @@ $reportPayload = $report ?? [
             </button>
         </div>
     </div>
-    <div>
-        <?= view('home/partials/flash_data'); ?>
-    </div>
+
     <!-- SUMMARY CARD (CASH FLOW REKAP) -->
     <div class="card border-0 shadow-sm rounded-4 bg-primary text-white mb-3 overflow-hidden position-relative">
         <div class="card-body p-3">

@@ -9,7 +9,7 @@
                             Kode 403 · Batas Peran
                         </span>
                         <span class="small text-secondary">
-                            Room aktif:
+                            Room sekarang:
                             <strong class="text-body">
                                 <?= esc(session()->get('nama_room') ?? 'Tidak diketahui') ?>
                             </strong>
@@ -19,9 +19,10 @@
                         </span>
                     </div>
 
-                    <h1 class="h4 fw-semibold mb-2">Halaman ini butuh akses lebih tinggi</h1>
-                    <p class="text-secondary mb-4">
-                        Akun Anda belum diizinkan membuka fitur ini pada room yang sedang aktif. Anda bisa langsung berpindah ke room lain atau kembali ke halaman utama.
+                    <h1 class="h4 fw-semibold mb-2"><?= $title ?? 'Halaman ini butuh akses lebih tinggi' ?></h1>
+                    <p id="message" class="text-secondary mb-4">
+                        <?= $message ?? 'Akun Anda belum diizinkan membuka fitur ini pada room yang sedang aktif. Anda bisa langsung berpindah ke room lain atau kembali ke halaman utama.' ?>
+
                     </p>
 
                     <div class="p-3 p-sm-4 rounded-3 bg-body-tertiary border mb-4">

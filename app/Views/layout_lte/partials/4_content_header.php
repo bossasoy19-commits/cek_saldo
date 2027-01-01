@@ -21,6 +21,21 @@
                      </div>
                      <div class="col-sm-12" id="htmx_target1" data-controller="<?= $controller ?? '' ?>" data-title="<?= $title ?? '' ?>" data-size_modal="<?= $size_modal ?? 'lg' ?>">
                      </div>
+                     <?php if (session()->getFlashdata('error')) : ?>
+                         <?= alert(esc(session()->getFlashdata('error')))  ?>
+
+                     <?php endif; ?>
+                     <?php if (session()->getFlashdata('warning')) : ?>
+
+                         <?= alert(esc(session()->getFlashdata('warning')))  ?>
+
+                     <?php endif; ?>
+
+                     <?php if (session()->getFlashdata('success')) : ?>
+                         <div class="alert alert-success" role="alert">
+                             <?= esc(session()->getFlashdata('success')) ?>
+                         </div>
+                     <?php endif; ?>
                  </div>
                  <!--end::Row-->
              </div>

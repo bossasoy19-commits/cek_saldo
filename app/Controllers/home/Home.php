@@ -69,39 +69,7 @@ class Home extends BaseCrudController
         return view('layout_lte/section', $data);
     }
 
-    // public function switch_room($room_id_en, $back = true)
-    // {
-    //     $user_id = (int) session()->get('user_id');
-    //     // session()->remove([
-    //     //     'room_id',
-    //     //     'member_role',
-    //     //     'status_akses',
-    //     //     'joined_at',
-    //     // ]);
 
-    //     // Validasi user berhak atas room ini (owner atau member aktif)
-    //     $data_room = session()->get('data_room');
-
-    //     if ($data_room) {
-
-    //         $targetRoomId = decrypt_url($room_id_en);
-    //         $index = array_search($targetRoomId, array_column($data_room, 'room_id'), false);
-    //         $room = $index !== false ? $data_room[$index] : null;
-    //     }
-
-    //     if (!$room) {
-    //         return redirect()->back()
-    //             ->with('error', format_huruf('Room yang kamu pilih tidak ditemukan, kamu di alihkan ke room ' . session()->get('nama_room')));
-    //     }
-    //     session()->set('room', $room);
-    //     $this->RoomModel->set_session_room($room);
-    //     // Kirim pesan sukses
-    //     if (!$back) {
-    //         return  redirect()->to('');
-    //     }
-    //     return redirect()->back()
-    //         ->with('success', format_huruf('Room telah diganti ke ' . session()->get('nama_room')));
-    // }
 
     public function switch_room($room_id_en, $back = true)
     {

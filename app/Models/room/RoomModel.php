@@ -98,14 +98,25 @@ class RoomModel extends Model
 
     public function set_session_room(array $room_terpilih)
     {
+        session()->remove([
+            'room_id',
+            'nama_room',
+            'member_role',
+            'status_akses',
+            'joined_at',
+            'status_room'
+        ]);
         if (empty($room_terpilih)) {
             return;
         }
+
+
         $room_terpilih_id = $room_terpilih['room_id'];
         session()->set('room_id', $room_terpilih_id);
         session()->set('nama_room',  $room_terpilih['nama_room'] . '-' . $room_terpilih['nama_user']);
         session()->set('member_role', $room_terpilih['member_role']);
         session()->set('status_akses', $room_terpilih['status_akses']);
         session()->set('joined_at', $room_terpilih['joined_at']);
+        session()->set('status_room', $room_terpilih['status_room']);
     }
 }

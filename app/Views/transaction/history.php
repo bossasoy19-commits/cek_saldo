@@ -16,9 +16,7 @@
             </button>
         </div>
     </div>
-    <div>
-        <?= view('home/partials/flash_data'); ?>
-    </div>
+
 
     <!-- SEARCH INPUT -->
     <div class="mb-3">

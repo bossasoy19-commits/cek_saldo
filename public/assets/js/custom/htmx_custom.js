@@ -104,12 +104,25 @@ document.body.addEventListener("htmx:responseError", function (event) {
   }
 
   // 2. Target aksi/list seperti #htmx_target1 (lebih aman pakai notifikasi daripada menimpa list)
-  const pesan = "Akses ditolak untuk role Anda di room ini.";
+  let pesan = "Akses ditolak untuk role Anda di room ini.";
+  try {
+    if (xhr.responseText) {
+      const doc = new DOMParser().parseFromString(
+        xhr.responseText,
+        "text/html",
+      );
+      const msgEl = doc.querySelector("#message");
+
+      if (msgEl && msgEl.textContent.trim()) {
+        pesan = msgEl.textContent.trim();
+      }
+    }
+  } catch (error) {}
 
   if (typeof Swal !== "undefined") {
     Swal.fire({
       icon: "error",
-      title: "Akses Ditolak (403)",
+      title: "Akses Ditolak",
       text: pesan,
       confirmButtonText: "Saya Mengerti",
     }).then((res) => {

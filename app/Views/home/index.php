@@ -179,7 +179,6 @@ $nama = $user['nama'] ?? '';
             </div>
         </div>
 
-        <?= view('home/partials/flash_data'); ?>
 
         <!-- Bagian Kontainer Menu Tambahan (Contoh ditaruh di sebelah tulisan "Saldo per Dompet" atau di area atas) -->
         <div x-data="{ openMenu: false }" class="position-relative">

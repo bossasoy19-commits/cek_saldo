@@ -7,6 +7,7 @@ use App\Models\AuthModel;
 use App\Models\room\RoomMemberModel;
 use App\Models\room\RoomModel;
 use App\Models\UserModel;
+use CodeIgniter\HTTP\RedirectResponse;
 use CodeIgniter\HTTP\ResponseInterface;
 
 
@@ -32,8 +33,11 @@ class Auth extends BaseController
         // Load model
 
     }
-    public function index($form = "welcome"): string
+    public function index($form = "welcome"): string|RedirectResponse
     {
+        if (session()->get('isLoggedIn')) {
+            return  redirect()->to(base_url(''));
+        }
         $data['title'] = $this->title;
         $data2 = [];
         $data['data2'] = $data2;
